@@ -1,6 +1,6 @@
 const {exec} = require('child_process');
-const execAsync = util.promisify(exec);
 const util = require('util');
+const execAsync = util.promisify(exec);
 
 require('dotenv').config({ path: require('path').resolve(__dirname, '../../.env') });
 

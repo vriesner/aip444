@@ -133,11 +133,18 @@ async function main() {
 
     } else {
 
-      console.log("\nCOMMIT MESSAGE\n");
+      console.log("\nNORMAl MODE\n");
 
-      const message = await generateCommitMessage(MODEL_ONE, diff);
+      const messageOne = await generateCommitMessage(MODEL_ONE, diff);
+      const messageTwo = await generateCommitMessage(MODEL_TWO, diff);
 
-      console.log(message);
+      console.log(`Model 1 (${MODEL_ONE}):`);
+      console.log(messageOne);
+
+      console.log("\n------------------------------\n");
+
+      console.log(`Model 2 (${MODEL_TWO}):`);
+      console.log(messageTwo);
     }
 
   } catch (error) {

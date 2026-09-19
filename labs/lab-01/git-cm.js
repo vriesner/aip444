@@ -1,36 +1,45 @@
-const {exec} = require('child_process');
-const util = require('util');
+const { exec } = require("child_process");
+const util = require("util");
 const execAsync = util.promisify(exec);
 
-require('dotenv').config({ path: require('path').resolve(__dirname, '../../.env') });
+require("dotenv").config({
+  path: require("path").resolve(__dirname, "../../.env"),
+});
+
+console.log("AIP444 Fall 2026 - Lab 01");
+console.log("Victoria Friesner - 116534249");
+console.log(
+  `Run Date: ${new Date().toISOString().replace("T", " ").substring(0, 19)}`,
+);
+console.log("--------------------------------------------------------------");
 
 // Model configurations
-const MODEL_ONE = 'nvidia/nemotron-3.5-lightning:free';
-const MODEL_TWO = 'deepseek/deepseek-v4-flash';
+const MODEL_ONE = "nvidia/nemotron-3.5-lightning:free";
+const MODEL_TWO = "deepseek/deepseek-v4-flash";
 
-const isCreative = process.argv.includes('--creative');
+const isCreative = process.argv.includes("--creative");
 
 // API Key Validation
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 
 if (!OPENROUTER_API_KEY) {
-  console.log('❌ Error: OPENROUTER_API_KEY not found');
+  console.log("❌ Error: OPENROUTER_API_KEY not found");
   process.exit(1);
 }
 
 // OpenRouter SDK Initialization
-const OpenAI = require('openai');
+const OpenAI = require("openai");
 
 const openai = new OpenAI({
   // Override the baseURL so that we use OpenRouter's API vs. OpenAI
-  baseURL: 'https://openrouter.ai/api/v1',
+  baseURL: "https://openrouter.ai/api/v1",
   apiKey: process.env.OPENROUTER_API_KEY,
 });
 
 // Get Staged Git Changes
 async function getStagedDiff() {
   try {
-    const { stdout } = await execAsync('git diff --staged');
+    const { stdout } = await execAsync("git diff --staged");
 
     const diff = stdout.trim();
 
@@ -42,7 +51,6 @@ async function getStagedDiff() {
     console.log(`✅ Diff found: ${diff.length} characters`);
 
     return diff;
-
   } catch (error) {
     console.log("❌ Not a git repo");
     process.exit(1);
@@ -51,7 +59,6 @@ async function getStagedDiff() {
 
 // Generate Commit Message
 async function generateCommitMessage(model, diff) {
-
   let systemPrompt;
 
   if (isCreative) {
@@ -96,14 +103,14 @@ Do not provide multiple messages.
     temperature: isCreative ? 1.2 : 0.1,
     messages: [
       {
-        role: 'system',
-        content: systemPrompt
+        role: "system",
+        content: systemPrompt,
       },
       {
-        role: 'user',
-        content: diff
-      }
-    ]
+        role: "user",
+        content: diff,
+      },
+    ],
   });
 
   return completion.choices[0].message.content.trim();
@@ -111,13 +118,10 @@ Do not provide multiple messages.
 
 // Main Program
 async function main() {
-
   const diff = await getStagedDiff();
 
   try {
-
     if (isCreative) {
-
       console.log("\nCREATIVE MODE\n");
 
       const messageOne = await generateCommitMessage(MODEL_ONE, diff);
@@ -130,9 +134,7 @@ async function main() {
 
       console.log(`Model 2 (${MODEL_TWO}):`);
       console.log(messageTwo);
-
     } else {
-
       console.log("\nNORMAl MODE\n");
 
       const messageOne = await generateCommitMessage(MODEL_ONE, diff);
@@ -146,9 +148,7 @@ async function main() {
       console.log(`Model 2 (${MODEL_TWO}):`);
       console.log(messageTwo);
     }
-
   } catch (error) {
-
     console.error("❌ Error generating commit message:");
 
     if (error.message) {
@@ -161,4 +161,4 @@ async function main() {
   }
 }
 
-main(); 
+main();

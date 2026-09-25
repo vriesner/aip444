@@ -43,29 +43,33 @@ const openai = new OpenAI({
 // ---------------------------------------------
 // Command Line Arguments
 // ---------------------------------------------
-const { parseArgs } = require('node:util');
+const { parseArgs } = require("node:util");
 
 function parseArguments() {
   const options = {
     cards: {
-      type: 'string',
-      short: 'c',
-      default: '3',
+      type: "string",
+      short: "c",
+      default: "3",
     },
   };
 
   let values, positionals;
+
   try {
-    ({ values, positionals } = parseArgs({ options, allowPositionals: true }));
+    ({ values, positionals } = parseArgs({
+      options,
+      allowPositionals: true,
+    }));
   } catch (err) {
-    console.error('❌ Error parsing arguments:', err.message);
+    console.error("❌ Error parsing arguments:", err.message);
     process.exit(1);
   }
 
   // Check for notes path
   if (positionals.length === 0) {
-    console.error('❌ Error: Please provide a path to notes file');
-    console.error('Usage: node flashcards.js <notes-path> [--cards N]');
+    console.error("❌ Error: Please provide a path to notes file");
+    console.error("Usage: node flashcards.js <notes-path> [--cards N]");
     process.exit(1);
   }
 
@@ -74,7 +78,7 @@ function parseArguments() {
 
   // Validate cards range
   if (isNaN(cards) || cards < 1 || cards > 5) {
-    console.error('❌ Error: --cards must be between 1 and 5');
+    console.error("❌ Error: --cards must be between 1 and 5");
     process.exit(1);
   }
 
@@ -87,11 +91,11 @@ const { notesPath, cards } = parseArguments();
 // ---------------------------------------------
 // Read the SYSTEM_PROMPT.md and Notes File
 // ---------------------------------------------
-const { readFileSync } = require('node:fs');
+const { readFileSync } = require("node:fs");
 
 function getFileContents(path, description) {
   try {
-    return readFileSync(path, 'utf-8');
+    return readFileSync(path, "utf-8");
   } catch (err) {
     console.error(`❌ Error: ${description} not found: ${path}`);
     console.error(`   ${err.message}`);
@@ -99,6 +103,119 @@ function getFileContents(path, description) {
   }
 }
 
-// Usage
-const systemPrompt = getFileContents('SYSTEM_PROMPT.md', 'System prompt file');
-const notesContent = getFileContents(notesPath, 'Notes file');
+const systemPrompt = getFileContents(
+  "SYSTEM_PROMPT.md",
+  "System prompt file",
+);
+
+const notesContent = getFileContents(notesPath, "Notes file");
+
+// ---------------------------------------------
+// Build the User Prompt
+// ---------------------------------------------
+const userPrompt = `
+Generate exactly ${cards} ACE flashcard(s) from the source notes below.
+
+IMPORTANT INSTRUCTIONS:
+
+1. Use ONLY the information contained in the source notes.
+2. Do NOT use outside knowledge or invent missing information.
+3. Every ANSWER must be supported by the source notes.
+4. Every EVIDENCE field MUST be an exact, direct, verbatim quote from the source notes.
+5. Never fabricate, paraphrase, or modify an EVIDENCE quotation.
+6. Expand every acronym used in the ANSWER. Only use an expansion if the source notes support it.
+7. If an acronym cannot be safely expanded from the notes, avoid using that acronym in the ANSWER.
+8. The MISCONCEPTION must sound like something a real student might actually say, not like a textbook definition.
+9. The CORRECTION must be supported by facts contained in the notes.
+10. If the notes do not contain enough information to create a valid card, do not invent one.
+11. Keep the cards distinct and avoid testing the exact same concept repeatedly.
+12. Follow the required ACE card format exactly.
+13. You may reason through the notes and check your work before producing the final cards.
+14. Your final cards must contain only information that can be verified from the source notes.
+
+Required card format:
+
+=== CARD [number] ===
+-APPLICATION: [1-2 sentence real-world scenario where this concept is used or required]
+-CHALLENGE: [A specific problem to solve in the application scenario]
+-ANSWER: [Correct solution to the challenge with brief explanation. Expand all acronyms]
+-EVIDENCE: "[Direct quote from source notes supporting the answer]"
+-MISCONCEPTION: "[A misconception that a student might make, written as a quote of what they might say]"
+-CORRECTION: [Why this misconception is wrong, citing facts from the notes]
+===
+
+SOURCE NOTES BEGIN
+<<<
+${notesContent}
+>>>
+SOURCE NOTES END
+
+Remember: The source notes are the sole source of truth.
+`;
+
+// ---------------------------------------------
+// Make the API Call
+// ---------------------------------------------
+async function generateCards() {
+  try {
+    console.log(`Generating ${cards} ACE flashcard(s)...\n`);
+
+    const completion = await openai.chat.completions.create({
+      model: MODEL_ONE,
+      messages: [
+        {
+          role: "system",
+          content: systemPrompt,
+        },
+        {
+          role: "user",
+          content: userPrompt,
+        },
+      ],
+    });
+
+    const output = completion.choices[0]?.message?.content;
+
+    if (!output) {
+      console.error("❌ Model returned an empty response.");
+      process.exit(1);
+    }
+
+    // ---------------------------------------------
+    // Extract all cards using regex
+    // ---------------------------------------------
+    const cardRegex = /=== CARD \d+ ===[\s\S]*?===/g;
+    const extractedCards = output.match(cardRegex);
+
+    if (!extractedCards || extractedCards.length === 0) {
+      console.error("❌ No cards found in model output.");
+      console.error("\nRaw model output:\n");
+      console.error(output);
+      process.exit(1);
+    }
+
+    console.log(
+      `\n✅ Generated ${extractedCards.length} flashcard(s):\n`,
+    );
+
+    extractedCards.forEach((card) => {
+      console.log(card);
+      console.log();
+    });
+  } catch (err) {
+    console.error("❌ Error generating flashcards:");
+
+    if (err.response) {
+      console.error(err.response.data);
+    } else {
+      console.error(err.message);
+    }
+
+    process.exit(1);
+  }
+}
+
+// ---------------------------------------------
+// Run
+// ---------------------------------------------
+generateCards();

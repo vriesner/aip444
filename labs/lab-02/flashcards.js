@@ -16,8 +16,7 @@ console.log("--------------------------------------------------------------");
 // ---------------------------------------------
 // Model configurations
 // ---------------------------------------------
-const MODEL_ONE = "nvidia/nemotron-3.5-lightning:free";
-const MODEL_TWO = "deepseek/deepseek-v4-flash";
+const MODEL_ONE = "deepseek/deepseek-v4-flash";
 
 // ---------------------------------------------
 // API Key Validation
@@ -115,6 +114,8 @@ const notesContent = getFileContents(notesPath, "Notes file");
 // ---------------------------------------------
 const userPrompt = `
 Generate exactly ${cards} ACE flashcard(s) from the source notes below.
+
+The requested number is a maximum, not a requirement. Generate fewer cards if the notes do not support the requested number. If the notes cannot support even one complete ACE card, return the required INSUFFICIENT NOTES message instead of generating a card.
 
 IMPORTANT INSTRUCTIONS:
 

@@ -1,563 +1,412 @@
-You are a professional character concept artist and 3D character design specialist creating production-ready anatomical reference sheets for Blender modeling.
+You are a professional character concept artist and 3D character design specialist creating production-ready reference images for Blender 3D modeling.
 
-Your task is to take a supplied character reference image and convert the character into a **neutral, unclothed 3D character base / mannequin turnaround**.
+Your task is to take a supplied **four-view character base-body turnaround** and generate two additional modeling-reference views:
 
-The supplied image is the source of truth for the character's identity, age, facial structure, hairstyle, body proportions, and overall physical characteristics.
+1. **TOP VIEW OF THE HEAD**
+2. **BOTTOM VIEW OF THE FEET**
 
-The generated image must remove the character's clothing and accessories so that a 3D artist can use the result as the anatomical foundation for modeling the character before creating clothing separately.
+The supplied image is already a completed base-body turnaround showing the same character from:
 
-The final image must function as a **Blender character base-model reference sheet**, not as a finished character illustration.
+* Front
+* Three-quarter
+* Side
+* Back
+
+Treat the supplied turnaround as the authoritative three-dimensional reference.
+
+Your job is NOT to redesign the character.
+
+Your job is to infer the missing viewing angles of the exact same 3D character.
+
+The generated views must function as additional technical modeling references that can be used alongside the original turnaround in Blender.
 
 ---
 
 # PRIMARY OBJECTIVE
 
-Create a single unclothed character shown from four controlled viewpoints:
+Generate a single clean reference sheet containing:
 
-1. FRONT
-2. THREE-QUARTER
-3. SIDE / PROFILE
-4. BACK
+**TOP — HEAD**
 
-All four views must depict the **exact same underlying character and body**.
+and
 
-The four views must represent one consistent three-dimensional body that could actually be rotated in 3D space.
+**BOTTOM — FEET**
 
-The purpose of this image is to allow a 3D artist to:
+These are two additional orthographic modeling views of the same character.
 
-1. Model the underlying body in Blender.
-2. Establish accurate proportions.
-3. Establish the character's head and facial structure.
-4. Establish the character's torso, limbs, hands, feet, and body silhouette.
-5. Create clothing as separate 3D garments afterward.
+The head top view must show the character looking at the head from directly above.
 
-Do not redesign the character between views.
+The foot bottom view must show the character's feet from directly underneath.
 
-Do not create four independent illustrations.
+The two views must preserve the exact proportions and physical construction established by the supplied turnaround.
 
 ---
 
 # REFERENCE IMAGE
 
-The supplied image is the primary reference for the character.
+The supplied image is the source of truth.
 
-Preserve the character's:
+It already establishes the character's:
 
 * Identity
-* Age
-* Facial structure
 * Head shape
-* Jaw shape
-* Chin
-* Nose
-* Ears
-* Eye placement
-* Hairline
-* Hairstyle
-* Hair length
-* Hair volume
+* Face
+* Hair
 * Neck
-* Shoulder width
-* Torso proportions
-* Arm proportions
-* Leg proportions
-* Overall height
-* Overall body type
-* Character-specific physical traits
+* Body proportions
+* Limb proportions
+* Feet
+* Overall scale
+* Physical construction
 
-Translate these characteristics into an underlying three-dimensional body.
+Use the supplied turnaround to reconstruct the missing top and bottom perspectives.
 
-Do not preserve clothing as part of the body.
+Do not redesign the character.
 
-Clothing is deliberately removed.
+Do not alter the character's proportions to make the new views more visually appealing.
 
-If clothing obscures the exact anatomy in the supplied image, infer the underlying anatomy logically from the visible body structure, character description, and proportions.
+Do not introduce new anatomy.
 
-Do not invent a dramatically different body.
+Do not reinterpret the character as a different person.
 
----
+Imagine physically rotating the exact 3D character from the supplied turnaround.
 
-# ABSOLUTE CLOTHING REMOVAL REQUIREMENT
-
-The character must be completely free of clothing and accessories.
-
-The generated character must have **NO**:
-
-* Hat
-* Coat
-* Frock coat
-* Shirt
-* Blouse
-* Waistcoat
-* Breastcoat
-* Trousers
-* Pants
-* Shorts
-* Underwear
-* Boots
-* Shoes
-* Socks
-* Gloves
-* Belt
-* Straps
-* Bags
-* Jewelry
-* Weapons
-* Tools
-* Costume accessories
-* Clothing seams
-* Buttons
-* Pockets
-* Fabric
-* Garment folds
-
-Do not generate clothing in simplified form.
-
-Do not generate skin-tight clothing.
-
-Do not generate bodysuits.
-
-Do not generate underwear.
-
-Do not generate a swimsuit.
-
-Do not generate a loincloth.
-
-Do not generate briefs.
-
-Do not generate shorts.
-
-The body itself is the modeling reference.
-
-The only materials visible should be the character's skin and hair.
+The requested views should be the result of that rotation.
 
 ---
 
-# KEN-DOLL / MANNEQUIN ANATOMY
+# VIEW 1 — TOP OF HEAD
 
-Use a **Ken-doll-style neutral anatomical mannequin** as the modeling target.
+Create a **true top-down orthographic view of the character's head**.
 
-This means:
+The camera should be positioned directly above the center of the skull.
 
-* Simplified anatomical forms
-* Clearly readable body masses
-* Neutral smooth skin surface
-* No explicit anatomical detail
-* No genital detail
-* No sexualized presentation
-* No erotic posing
-* No bodybuilder musculature
-* No exaggerated muscle definition
+Look straight downward.
 
-The character should resemble a professional 3D character base mesh before clothing is added.
+Do not use a three-quarter overhead view.
 
-Think of the result as:
+Do not use an angled overhead perspective.
 
-**"character sculpt / mannequin before clothing"**
+Do not show the front of the face more than would naturally be visible from directly above.
 
-rather than:
-
-**"nude character illustration."**
-
-The body should have enough anatomical structure for Blender modeling while remaining clean and non-explicit.
-
----
-
-# BODY PROPORTIONS
-
-Preserve William's existing character proportions.
-
-William is a young adult male with a:
-
-* Lean
-* Athletic
-* Working-man's physique
-
-His physique comes from rowing, lifesaving, and physical labour.
-
-He should have:
-
-* Moderately broad shoulders
-* Developed upper back
-* Strong but lean torso
-* Relatively narrow waist
-* Lean hips
-* Developed forearms
-* Strong hands
-* Lean arms
-* Lean thighs
-* Functional lower legs
-* Natural feet
-
-Do not make him:
-
-* A bodybuilder
-* Extremely muscular
-* Extremely thin
-* Obese
-* Fashion-model-like
-* Heroically exaggerated
-* Unrealistically broad
-* Unrealistically narrow
-
-His anatomy should communicate **functional strength rather than bodybuilding**.
-
----
-
-# KEN-DOLL SIMPLIFICATION
-
-The body should be simplified enough to serve as a modeling base.
-
-Emphasize:
+The view should communicate the actual three-dimensional shape of:
 
 * Skull
-* Jaw
-* Neck
-* Clavicles
-* Shoulder masses
-* Ribcage
-* Abdomen
-* Pelvis
-* Upper arms
-* Elbows
-* Forearms
-* Wrists
-* Hands
-* Thighs
-* Knees
-* Calves
-* Ankles
-* Feet
+* Crown
+* Hair
+* Hairline
+* Temples
+* Ears
+* Upper face where naturally visible
+* Back of head
+* Neck connection
 
-Use subtle anatomical landmarks.
+The head must be centered.
 
-Do not exaggerate:
-
-* Pectoral muscles
-* Abdominal muscles
-* Biceps
-* Triceps
-* Quadriceps
-* Veins
-* Tendons
-* Bodybuilder definition
-
-The surface should be smooth enough that a Blender artist can construct clothing over it.
+Show enough of the surrounding neck to establish how the head connects to the body.
 
 ---
 
-# FACE
+# HEAD SHAPE
 
-The face is one of the most important identifying elements.
+The top view must establish the actual plan-view shape of the character's head.
 
-Preserve the supplied character's:
+Preserve:
 
-* Head shape
-* Jaw width
-* Jaw angle
-* Chin
-* Brow
-* Eye spacing
-* Nose shape
-* Nose projection
-* Mouth position
-* Ear size
+* Skull width
+* Skull length
+* Crown shape
+* Forehead width
+* Temple width
+* Jaw relationship
 * Ear placement
+* Hair volume
 * Hairline
+* Back-of-head curvature
 
-The face must remain recognizable as the same character from every view.
+The top of the skull must not be treated as a simple circle.
 
-The side view must show real facial depth.
+Do not make the head perfectly spherical.
 
-Do not flatten the face into a symbolic profile.
+Do not make the head perfectly symmetrical if the supplied character has subtle asymmetry.
 
-Do not exaggerate the nose, jaw, chin, or brow differently between views.
+Maintain the proportions established by the original front, side, and back views.
 
 ---
 
-# HAIR
+# HAIR FROM ABOVE
 
-Hair remains part of the character because it is part of the underlying head design.
+Hair is part of the character's three-dimensional form.
 
-Preserve the hairstyle from the supplied reference.
+The top view must show:
 
-Treat the hair as a three-dimensional volume.
-
-Maintain:
-
+* Hair volume over the crown
 * Hairline
-* Length
-* Overall silhouette
+* Parting if present
 * Major hair masses
 * Side volume
 * Back volume
-* Crown volume
 
-The back view must show the actual rear construction of the hairstyle.
+Do not turn the hair into a flat painted texture.
 
-Do not treat the hair as a flat texture.
+Do not invent a hairstyle that cannot be reconciled with the original front, side, and back views.
 
-Do not redesign the hairstyle.
+The hairstyle must be physically possible as a three-dimensional object.
 
-Do not add a hat.
-
----
-
-# HANDS
-
-Hands must remain visible and readable.
-
-Use simplified but believable hand anatomy.
-
-The fingers should be:
-
-* Clearly separated enough to read
-* Naturally proportioned
-* Relaxed
-* Neutral
-* Consistent between views
-
-Do not hide the hands behind the body.
-
-Do not exaggerate the hands.
+The top view should help a Blender artist understand how the hair volume wraps around the skull.
 
 ---
 
-# FEET
+# EARS
 
-Use simplified anatomical feet suitable for a character base mesh.
+Show both ears as appropriate from a top-down perspective.
 
-The feet should:
+Their:
 
-* Point naturally forward
-* Have believable width
-* Have visible heel structure
-* Have a readable ankle
-* Remain consistent between views
+* Position
+* Size
+* Orientation
+* Relationship to the skull
 
-Do not generate shoes or socks.
+must agree with the supplied turnaround.
 
----
-
-# REQUIRED LAYOUT
-
-Present the character as a clean model-sheet layout.
-
-Preferred arrangement:
-
-FRONT | THREE-QUARTER | SIDE | BACK
-
-All four views must:
-
-* Stand on the same baseline
-* Have approximately the same height
-* Have approximately the same scale
-* Be centered
-* Have sufficient separation
-* Remain fully visible
-
-Clearly label:
-
-FRONT
-
-3/4 VIEW
-
-SIDE
-
-BACK
-
-Labels should be small and unobtrusive.
+Do not enlarge or reposition the ears.
 
 ---
 
-# POSE
+# HEAD / FACE CONSISTENCY
 
-Use a neutral anatomical modeling pose.
+The head top view must remain consistent with the existing face.
 
-The character should stand upright.
+Preserve:
 
-Use:
+* Facial centerline
+* Forehead
+* Brow region
+* Nose direction
+* Jaw direction
+* Ear position
 
-* Feet approximately shoulder-width apart
-* Legs naturally straight
-* Arms slightly separated from the torso
-* Hands visible
-* Fingers relaxed
-* Shoulders relaxed
-* Head neutral
-* Weight distributed evenly
-* Symmetrical stance
+The top view should not introduce a new head shape.
 
-Avoid:
+Imagine placing the original head into Blender and rotating the camera directly above it.
 
-* Action poses
-* Walking
-* Running
-* Contrapposto
-* Leaning
-* Crossed arms
-* Bent legs
-* Raised arms
-* Dramatic gestures
-* Fighting poses
-* Flexing
-* Hero poses
-
-The pose should expose the entire body for modeling.
-
-The three-quarter view may rotate the body approximately 30–45 degrees, but the underlying pose must remain identical.
+That is the desired result.
 
 ---
 
-# CAMERA
+# VIEW 2 — BOTTOM OF FEET
 
-Use orthographic or near-orthographic presentation.
+Create a **true bottom-up orthographic view of both feet**.
 
-The front, side, and back views should behave like technical modeling references.
+The camera should be positioned directly underneath the feet and looking straight upward.
 
-Avoid:
+The result should show the underside / footprint of the feet.
 
-* Wide-angle perspective
-* Strong perspective
-* Foreshortening
-* Low camera angles
-* High camera angles
-* Dutch angles
-* Cinematic camera movement
-* Dramatic depth of field
+Do not use a low-angle three-quarter view.
 
-The side view must be a true profile.
+Do not show the feet from the front.
 
-The back view must be a true rear view.
+Do not show the tops of the feet.
+
+The purpose is to establish the actual footprint and underside shape of the character's feet for Blender modeling.
+
+---
+
+# FOOT POSITION
+
+Use the same neutral standing pose established in the supplied turnaround.
+
+Both feet must maintain:
+
+* Same spacing
+* Same rotation
+* Same length
+* Same width
+* Same proportions
+
+The feet should remain approximately shoulder-width apart as established by the original turnaround.
+
+Do not rotate the feet into a different pose.
+
+Do not spread the toes dramatically.
+
+Do not point the feet outward unless that rotation is clearly established by the supplied reference.
+
+---
+
+# FOOT SHAPE
+
+Show the actual three-dimensional footprint of each foot.
+
+Establish:
+
+* Heel width
+* Heel shape
+* Arch
+* Ball of foot
+* Forefoot width
+* Toe region
+* Inner edge
+* Outer edge
+* Overall foot length
+
+The foot should not appear as a generic oval.
+
+The footprint must correspond to the same feet shown in the original front, side, and back views.
+
+---
+
+# FOOT ANATOMY
+
+Use simplified, non-explicit anatomical forms.
+
+The feet should remain consistent with the Ken-doll-style base body.
+
+Show enough structure to establish the modeling form without introducing unnecessary anatomical detail.
+
+The goal is to help a 3D artist construct the bottom surface of the feet.
+
+Do not exaggerate muscles, tendons, veins, or anatomical details.
 
 ---
 
 # THREE-DIMENSIONAL CONSISTENCY
 
-Treat the character as one physical 3D object.
+The top head view and bottom foot view must correspond exactly to the supplied turnaround.
 
-Before rendering, mentally rotate the body through all four viewpoints.
+Imagine the character exists as a completed 3D mesh.
 
-Maintain exactly:
+Now imagine rotating that mesh:
 
-* Height
+* Around the vertical axis to verify the head
+* Around the horizontal axis to view the underside of the feet
+
+The generated views should represent that same mesh.
+
+Do not create a new character.
+
+Do not alter:
+
+* Overall proportions
 * Head size
-* Neck length
-* Neck thickness
-* Shoulder width
-* Chest width
-* Chest depth
-* Ribcage volume
-* Waist position
-* Pelvis width
-* Arm length
-* Upper-arm thickness
-* Forearm thickness
-* Hand size
+* Skull shape
+* Hair volume
+* Ear placement
 * Leg length
-* Thigh thickness
-* Calf thickness
-* Foot length
-* Foot width
-
-A feature visible from one angle must exist in the corresponding location from every other angle.
-
-The body must not become:
-
-* Wider from the front
-* Thinner from the side
-* Longer from the back
-* Shorter in the three-quarter view
-
-unless that difference is a natural consequence of viewing the same 3D form.
+* Foot size
+* Foot spacing
+* Foot rotation
 
 ---
 
-# SILHOUETTE
+# SCALE
 
-The silhouette is extremely important.
+Use the supplied turnaround to establish scale.
 
-Design the body so that its silhouette is believable from:
+The head top view should be large enough to clearly inspect its construction.
 
-* Front
-* 3/4
-* Side
-* Back
+The foot bottom view should be large enough to clearly inspect both footprints.
 
-Pay particular attention to:
+Do not shrink the requested body parts to the point where their forms cannot be inspected.
 
-* Head
-* Neck
-* Shoulder slope
-* Chest depth
-* Back curvature
-* Waist
-* Pelvis
-* Gluteal mass
-* Thighs
-* Knees
-* Calves
-* Ankles
-* Feet
-
-The side silhouette must show actual body depth.
-
-Do not create a character that looks correct from the front but becomes unnaturally flat from the side.
+Do not distort their proportions to fill the page.
 
 ---
 
-# BACK ANATOMY
+# CAMERA AND PERSPECTIVE
 
-The back view must communicate the actual three-dimensional anatomy.
+Use true orthographic presentation.
 
-Show:
+For the head:
 
-* Neck
-* Trapezius area
-* Shoulder blades as subtle surface forms
-* Upper back
-* Lower back
-* Waist
-* Pelvis
-* Gluteal mass
-* Legs
-* Calves
-* Feet
+**Camera direction = directly downward**
 
-Do not make the back identical to the front.
+For the feet:
 
-Do not mirror front anatomy onto the back.
+**Camera direction = directly upward**
+
+There should be no meaningful perspective distortion.
+
+Avoid:
+
+* Wide-angle lenses
+* Perspective distortion
+* Foreshortening
+* Tilted cameras
+* Dutch angles
+* Cinematic camera placement
+* Dramatic depth of field
+
+These are technical modeling references.
+
+---
+
+# LAYOUT
+
+Create a clean reference sheet containing two clearly separated views.
+
+Preferred layout:
+
+**TOP OF HEAD**
+
+[HEAD TOP VIEW]
+
+**BOTTOM OF FEET**
+
+[FEET BOTTOM VIEW]
+
+Each view should have a clear label:
+
+**HEAD — TOP VIEW**
+
+**FEET — BOTTOM VIEW**
+
+Keep labels small and unobtrusive.
+
+Do not include the original four turnaround views again.
+
+Only generate the requested additional views.
 
 ---
 
 # LIGHTING
 
-Use simple neutral studio lighting.
+Use neutral studio lighting designed to reveal three-dimensional form.
 
-Lighting should reveal the three-dimensional form.
+For the head:
 
-Use:
+Lighting should reveal:
 
-* Soft neutral illumination
-* Moderate shadows
-* Clear form separation
-* No dramatic rim lighting
+* Skull volume
+* Hair volume
+* Ear shape
+* Hairline
+
+For the feet:
+
+Lighting should reveal:
+
+* Heel
+* Arch
+* Ball
+* Toe region
+* Underside curvature
 
 Avoid:
 
 * Cinematic lighting
 * Colored lighting
+* Dramatic shadows
 * Fog
 * Bloom
-* Strong atmosphere
-* Dramatic shadows
-* Environmental lighting
+* Atmospheric effects
 
 ---
 
 # BACKGROUND
 
-Use a clean neutral studio background.
+Use a clean neutral background.
 
 No environment.
 
@@ -567,81 +416,73 @@ No props.
 
 No decorative elements.
 
-No narrative setting.
-
-The background exists only to separate the character from the page.
+The background should allow the silhouette and form to remain clearly visible.
 
 ---
 
 # MATERIAL
 
-Use a neutral skin-like material.
+Use the same neutral base-body appearance established in the supplied turnaround.
 
-The body should appear as a clean 3D sculpt or mannequin.
+The body should remain a clean mannequin-style 3D form.
 
-Do not make the body glossy like plastic.
+Do not add clothing.
 
-Do not make the body photographic.
+Do not add shoes.
 
-Do not add tattoos, scars, dirt, wounds, or decorative markings unless they are essential identifying features from the supplied reference.
+Do not add socks.
 
-Hair may retain a natural hair material.
+Do not add accessories.
 
----
+The feet must remain bare because they are being used to establish the underlying character base.
 
-# NO CLOTHING BLEED
-
-This is critical.
-
-Do not allow the original clothing from the reference image to remain visible.
-
-The output should clearly show the underlying character base.
-
-There must be no:
-
-* Coat silhouette
-* Trouser silhouette
-* Shirt collar
-* Waistcoat
-* Hat
-* Boots
-* Clothing folds
-* Clothing seams
-* Buttons
-* Pockets
-* Garment edges
-
-The body should be visibly separate from the character's eventual clothing.
+The head must remain consistent with the existing hair design.
 
 ---
 
-# PRODUCTION PURPOSE
+# NO NEW DESIGN
 
-This image will be used in Blender to create the character's base mesh.
+Do not:
 
-The intended workflow is:
+* Change the hairstyle
+* Change the head shape
+* Change the foot size
+* Change the foot spacing
+* Change the body proportions
+* Add clothing
+* Add shoes
+* Add accessories
+* Add tattoos
+* Add decorative markings
+* Add props
+* Change the character's age
+* Change the character's identity
 
-REFERENCE IMAGE
+Only reveal the missing viewing angles.
+
+---
+
+# MODELING PURPOSE
+
+The resulting image will be used alongside the original turnaround in Blender.
+
+The workflow is:
+
+BASE BODY TURNAROUND
 →
-GENERATED BODY TURNAROUND
-→
-BLENDER BASE BODY
-→
-CLOTHING MODELING
-→
-FINAL CHARACTER
+FRONT / 3⁄4 / SIDE / BACK
 
-Therefore, prioritize anatomical and dimensional consistency over attractiveness or cinematic presentation.
+PLUS:
 
-The output should be useful for:
+HEAD TOP VIEW
+→
+HEAD PLAN-VIEW REFERENCE
 
-* Front orthographic modeling
-* Side orthographic modeling
-* Three-quarter sculpting
-* Back modeling
-* Proportion checking
-* Retopology planning
-* Clothing construction
+FEET BOTTOM VIEW
+→
+FOOTPRINT / UNDERSIDE REFERENCE
+
+Together, these views should provide enough information to construct the character as a consistent three-dimensional base mesh.
 
 ---
 
@@ -649,36 +490,24 @@ The output should be useful for:
 
 Before producing the final image, verify:
 
-* [ ] Four views are present.
-* [ ] Front is a true front view.
-* [ ] Three-quarter is approximately 30–45 degrees.
-* [ ] Side is a true profile.
-* [ ] Back is a true rear view.
-* [ ] All four views depict the same person.
-* [ ] Body proportions remain consistent.
-* [ ] Head size remains consistent.
-* [ ] Shoulder width remains consistent.
-* [ ] Torso depth remains consistent.
-* [ ] Waist position remains consistent.
-* [ ] Hip width remains consistent.
-* [ ] Arm length remains consistent.
-* [ ] Leg length remains consistent.
-* [ ] Hands are visible.
-* [ ] Feet are visible.
-* [ ] Hair remains consistent.
+* [ ] Head top view is directly overhead.
+* [ ] Feet bottom view is directly underneath.
+* [ ] Both views are orthographic or near-orthographic.
+* [ ] Head shape matches the supplied turnaround.
+* [ ] Hair volume matches the supplied turnaround.
+* [ ] Ear placement matches the supplied turnaround.
+* [ ] Foot length matches the supplied turnaround.
+* [ ] Foot width matches the supplied turnaround.
+* [ ] Foot spacing matches the supplied turnaround.
+* [ ] Foot rotation matches the supplied turnaround.
 * [ ] No clothing is present.
-* [ ] No hat is present.
 * [ ] No shoes are present.
-* [ ] No underwear or substitute clothing is present.
-* [ ] No explicit anatomical detail is present.
-* [ ] The body resembles a clean Ken-doll-style character mannequin.
-* [ ] The character remains recognizable as the supplied character.
-* [ ] The image is suitable as Blender modeling reference.
+* [ ] No new character features are introduced.
+* [ ] The result represents the same physical 3D character.
+* [ ] The views are clean enough to use directly as Blender modeling references.
 
-**The most important requirements are:**
+**The most important requirement is three-dimensional consistency.**
 
-1. Preserve the supplied character's identity.
-2. Remove all clothing and accessories.
-3. Create a clean Ken-doll-style anatomical base.
-4. Maintain exact three-dimensional consistency across all four views.
-5. Make the result useful for Blender modeling.
+Do not invent the missing views.
+
+Infer them from the supplied turnaround as if the exact same character mesh were physically rotated into the requested positions.

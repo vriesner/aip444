@@ -1,145 +1,110 @@
-Create an unclothed base-body turnaround of the character shown in the supplied reference image.
+The supplied image is William's completed four-view **Ken-doll-style base-body turnaround**.
 
-The supplied image is the character identity reference.
+It contains:
 
-The character is William, a young working-class man in his early twenties from Toronto in the early 1860s. He is an experienced oarsman and lifesaver with a lean, athletic working-man's physique developed through rowing and physical labour.
+* Front view
+* Three-quarter view
+* True side/profile view
+* Back view
 
-Use the supplied image to preserve William's identity, facial structure, hairstyle, age, proportions, body type, and recognizable physical characteristics.
+Use this image as the authoritative reference for the exact character and underlying 3D body.
 
-## CRITICAL TRANSFORMATION
+Generate **two additional modeling-reference views** of this same character:
 
-Remove William's entire costume.
+1. **TOP VIEW OF THE HEAD**
+2. **BOTTOM VIEW OF THE FEET**
 
-The generated image must show the underlying character body only.
+Do not regenerate the original four views.
 
-Do NOT include:
+Do not redesign the character.
 
-* Hat
-* Tarpaulin hat
-* Coat
-* Frock coat
-* Blouse
-* Shirt
-* Breastcoat
-* Waistcoat
-* Trousers
-* Pants
-* Boots
-* Shoes
-* Socks
-* Underwear
-* Belt
-* Straps
-* Jewelry
-* Weapons
-* Tools
-* Bags
-* Clothing accessories
+Do not change his proportions.
 
-Do not replace the clothing with a bodysuit, leotard, briefs, shorts, swimwear, or skin-tight clothing.
+Do not change his hairstyle.
 
-The result should be a clean **Ken-doll-style character mannequin** suitable for Blender modeling.
+Do not change his face.
 
-Use simplified, non-explicit anatomical forms.
+Do not change his feet.
 
-The goal is to establish the body underneath the costume so that the clothing can be modeled separately afterward.
+The requested views should look as though the exact same 3D character mesh from the supplied turnaround has simply been rotated into the missing viewing angles.
 
-## BODY
+---
 
-William should have a:
+## HEAD — TOP VIEW
 
-* Lean athletic build
-* Moderately broad shoulders
-* Developed upper back
-* Strong but lean torso
-* Relatively narrow waist
-* Lean hips
-* Strong forearms
-* Strong hands
-* Lean legs
-* Functional working-man physique
+Show William's head from directly above.
 
-Do not make him a bodybuilder.
+This must be a true orthographic top-down view.
 
-Do not exaggerate his muscles.
+Show:
 
-He should look physically capable because of rowing and manual labour, not because of modern bodybuilding proportions.
-
-## FACE AND HAIR
-
-Preserve William's face and hairstyle from the supplied reference.
-
-Maintain:
-
-* Head shape
-* Jaw
-* Chin
-* Nose
-* Eyes
-* Brow
-* Ears
-* Hairline
-* Hair length
+* Skull shape
+* Crown
 * Hair volume
-* Hairstyle
+* Hairline
+* Temples
+* Ears
+* Back of head
+* Neck connection
 
-The hairstyle should remain a three-dimensional hair mass.
+Preserve the exact head and hairstyle proportions established by the supplied turnaround.
+
+The top of the skull should have believable three-dimensional shape rather than appearing as a perfect circle.
+
+The hair must remain a three-dimensional volume.
 
 Do not add a hat.
 
-## TURNAROUND
+Do not redesign the hairstyle.
 
-Show exactly four views:
+---
 
-FRONT | 3/4 VIEW | SIDE | BACK
+## FEET — BOTTOM VIEW
 
-All four views must:
+Show both of William's bare feet from directly underneath.
 
-* Show the same body
-* Use the same proportions
-* Use the same height
-* Use the same baseline
-* Use approximately the same scale
-* Use a neutral modeling pose
-* Use orthographic or near-orthographic presentation
+This must be a true orthographic bottom-up view.
 
-The side view must be a true profile.
+Show the actual footprint of both feet, including:
 
-The back view must show the actual rear anatomy.
+* Heel
+* Arch
+* Ball of foot
+* Forefoot
+* Toe region
+* Inner edge
+* Outer edge
+* Overall foot length
+* Overall foot width
 
-## MODELING POSE
+Preserve the exact foot size, spacing, and rotation established by the supplied turnaround.
 
-Use a neutral mannequin pose:
+Do not add shoes.
 
-* Upright
-* Feet approximately shoulder-width apart
-* Legs straight
-* Arms slightly separated from torso
-* Hands visible
-* Fingers relaxed
-* Shoulders relaxed
-* Head neutral
-* Weight evenly distributed
+Do not add socks.
 
-Do not use a heroic pose, action pose, contrapposto, flexing pose, or cinematic pose.
+Do not change the standing pose.
 
-## MODELING PURPOSE
+---
 
-This is a **Blender base-body reference sheet**.
+## PRESENTATION
 
-The generated character will be modeled first as a body and then clothed separately.
+Create a clean technical reference sheet with two clearly separated views:
 
-Prioritize:
+**HEAD — TOP VIEW**
 
-1. Body proportions
-2. Three-dimensional consistency
-3. Silhouette
-4. Facial structure
-5. Hand and foot proportions
-6. Side depth
-7. Back anatomy
-8. Clean presentation
+**FEET — BOTTOM VIEW**
 
-Do not prioritize cinematic attractiveness.
+Use neutral studio lighting and a simple neutral background.
 
-The final image should look like a professional character base-model turnaround prepared for a 3D artist.
+The result should look like an additional technical sheet created for a Blender character modeler.
+
+The purpose is to fill in the two missing dimensions that cannot be adequately established from the original front / three-quarter / side / back turnaround.
+
+Most importantly:
+
+**These must be the same William.**
+
+Do not invent new anatomy or proportions.
+
+Treat the supplied turnaround as a 3D model and generate the views that would be visible if that exact model were rotated directly above the head and directly underneath the feet.

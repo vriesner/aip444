@@ -12,5 +12,9 @@
   "dependencies": {
     "dotenv": "^18.0.5",
     "openai": "^6.49.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "tsx": "^4.23.15"
   }
 }

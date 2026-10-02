@@ -1,215 +1,145 @@
-Create the character William as a full-body character turnaround using the character design specifications below.
+Create an unclothed base-body turnaround of the character shown in the supplied reference image.
 
-The turnaround itself should remain consistent and production-oriented: show the same character from the **front, three-quarter, true side profile, and back**, with all four views at the same scale and standing on the same baseline. Use a neutral modeling pose and orthographic or near-orthographic presentation. This is a reference sheet for creating a 3D model in Blender, so three-dimensional consistency between views is essential.
+The supplied image is the character identity reference.
 
-## CHARACTER
+The character is William, a young working-class man in his early twenties from Toronto in the early 1860s. He is an experienced oarsman and lifesaver with a lean, athletic working-man's physique developed through rowing and physical labour.
 
-William is a young working-class man in his early twenties living in Toronto in the early 1860s. He is an experienced oarsman and lifesaver who spends significant time outdoors and around the water.
+Use the supplied image to preserve William's identity, facial structure, hairstyle, age, proportions, body type, and recognizable physical characteristics.
 
-He has a **lean, athletic working-man's build**, with naturally developed shoulders, upper back, forearms, and hands from years of rowing and physical labour. He should look strong and capable without having exaggerated modern bodybuilder proportions.
+## CRITICAL TRANSFORMATION
 
-His appearance should be practical, understated, and lived-in. He should look like a working man rather than a wealthy gentleman, military officer, or formally uniformed sailor.
+Remove William's entire costume.
 
-His face is youthful but somewhat weathered from outdoor work. His hands can show subtle signs of manual labour such as rough skin and calluses.
+The generated image must show the underlying character body only.
 
-His hair is medium-short, practical, slightly untidy, and naturally textured.
+Do NOT include:
 
-## HAT — IMPORTANT
+* Hat
+* Tarpaulin hat
+* Coat
+* Frock coat
+* Blouse
+* Shirt
+* Breastcoat
+* Waistcoat
+* Trousers
+* Pants
+* Boots
+* Shoes
+* Socks
+* Underwear
+* Belt
+* Straps
+* Jewelry
+* Weapons
+* Tools
+* Bags
+* Clothing accessories
 
-William **wears a black tarpaulin hat**.
+Do not replace the clothing with a bodysuit, leotard, briefs, shorts, swimwear, or skin-tight clothing.
 
-The hat is:
+The result should be a clean **Ken-doll-style character mannequin** suitable for Blender modeling.
 
-* Black
-* Wide-brimmed
-* Flat-brimmed
-* Low and practical
-* Made from dark tarpaulin or waterproofed material
-* Simple and functional rather than decorative
+Use simplified, non-explicit anatomical forms.
 
-The brim should be **broad and visibly flat**, extending horizontally around the head.
+The goal is to establish the body underneath the costume so that the clothing can be modeled separately afterward.
 
-The hat must be clearly visible in the front, three-quarter, side, and back views.
+## BODY
 
-**Do not omit the hat.**
+William should have a:
 
-Do not replace it with a sailor cap, peaked cap, top hat, bowler hat, knit cap, modern baseball cap, or narrow-brimmed hat.
+* Lean athletic build
+* Moderately broad shoulders
+* Developed upper back
+* Strong but lean torso
+* Relatively narrow waist
+* Lean hips
+* Strong forearms
+* Strong hands
+* Lean legs
+* Functional working-man physique
 
-## BLOUSE — IMPORTANT
+Do not make him a bodybuilder.
 
-William wears a **plain white blouse** underneath his other clothing.
+Do not exaggerate his muscles.
 
-The blouse is:
+He should look physically capable because of rowing and manual labour, not because of modern bodybuilding proportions.
 
-* White or very slightly off-white
-* Made from linen or cotton
-* Loose-fitting
-* Long-sleeved
-* Practical rather than fashionable
-* Slightly wrinkled from regular wear
+## FACE AND HAIR
 
-It has a relatively narrow standing collar and a simple front opening with a small number of buttons.
+Preserve William's face and hairstyle from the supplied reference.
 
-The sleeves are moderately loose and narrow toward the wrists.
+Maintain:
 
-The blouse should be visibly white wherever it is exposed.
+* Head shape
+* Jaw
+* Chin
+* Nose
+* Eyes
+* Brow
+* Ears
+* Hairline
+* Hair length
+* Hair volume
+* Hairstyle
 
-**Do not make the blouse cream, beige, grey, blue, or patterned.**
+The hairstyle should remain a three-dimensional hair mass.
 
-## BREASTCOAT / WAISTCOAT — IMPORTANT
+Do not add a hat.
 
-William wears a **brown breastcoat / waistcoat** over the white blouse.
+## TURNAROUND
 
-The breastcoat is:
+Show exactly four views:
 
-* Clearly brown
-* Dark or muted brown
-* Fitted to the torso
-* Relatively high at the neckline
-* Extending from the chest to the upper hips
-* Fastened with a vertical row of small period-appropriate buttons
+FRONT | 3/4 VIEW | SIDE | BACK
 
-The brown breastcoat should remain visibly distinct from the blue coat and blue trousers.
+All four views must:
 
-It should look like a practical working garment rather than an ornate gentleman's waistcoat.
+* Show the same body
+* Use the same proportions
+* Use the same height
+* Use the same baseline
+* Use approximately the same scale
+* Use a neutral modeling pose
+* Use orthographic or near-orthographic presentation
 
-**Do not make the breastcoat blue, black, charcoal, grey, navy, or the same colour as the frock coat. It must be brown.**
+The side view must be a true profile.
 
-## FROCK COAT — IMPORTANT
+The back view must show the actual rear anatomy.
 
-William wears a **dark blue wool frock coat**.
+## MODELING POSE
 
-The frock coat must be **dark blue**.
+Use a neutral mannequin pose:
 
-Use a muted, deep navy or dark blue wool colour appropriate to the early 1860s.
+* Upright
+* Feet approximately shoulder-width apart
+* Legs straight
+* Arms slightly separated from torso
+* Hands visible
+* Fingers relaxed
+* Shoulders relaxed
+* Head neutral
+* Weight evenly distributed
 
-The coat:
+Do not use a heroic pose, action pose, contrapposto, flexing pose, or cinematic pose.
 
-* Is fitted through the upper torso
-* Has a structured but natural shoulder line
-* Has a relatively high collar
-* Has long sleeves
-* Has simple cuffs
-* Has period-appropriate buttons
-* Has a skirt that hangs naturally below the waist
-* Extends to **just above the knees**
+## MODELING PURPOSE
 
-The coat should be noticeably long. Its lower hem should sit **just above the knee**, not at the waist, hip, or mid-thigh.
+This is a **Blender base-body reference sheet**.
 
-The coat should have enough volume and length to read unmistakably as a nineteenth-century frock coat.
+The generated character will be modeled first as a body and then clothed separately.
 
-The coat may be partially open so that the brown breastcoat and white blouse remain visible, but the blue coat itself must remain clearly identifiable.
+Prioritize:
 
-The coat should appear worn from outdoor work: subtle fading, creasing, dampness, dirt, and minor wear are appropriate.
+1. Body proportions
+2. Three-dimensional consistency
+3. Silhouette
+4. Facial structure
+5. Hand and foot proportions
+6. Side depth
+7. Back anatomy
+8. Clean presentation
 
-**The frock coat must be DARK BLUE. Do not make it black, brown, charcoal, grey, green, or navy-black. It should visibly read as dark blue.**
+Do not prioritize cinematic attractiveness.
 
-## TROUSERS — IMPORTANT
-
-William wears **trousers that match the colour of his frock coat**.
-
-The trousers must therefore be **dark blue**, using the same or extremely similar blue wool colour as the frock coat.
-
-They are:
-
-* High-waisted
-* Straight through the leg
-* Practical
-* Moderately fitted
-* Made from durable wool or heavy cotton
-* Slightly worn and creased from physical work
-
-The trousers should rise to William's natural waist and meet the lower edge of the breastcoat.
-
-They should not resemble modern low-rise trousers, skinny trousers, jeans, or extremely loose trousers.
-
-The trouser legs fall naturally toward the boots with realistic bunching and creasing around the knees and ankles.
-
-**The trousers and frock coat must visually belong to the same dark-blue outfit. Do not make the trousers brown, black, grey, charcoal, beige, or a different colour from the coat.**
-
-## BOOTS
-
-William wears plain, sturdy leather work boots.
-
-They are:
-
-* Dark brown or black
-* Ankle to lower-calf height
-* Simple and practical
-* Thick-soled
-* Worn from regular outdoor work
-
-They should look appropriate for walking on docks, rough ground, snow, and frozen terrain.
-
-Avoid modern boot designs or decorative western-style elements.
-
-## OVERALL COLOUR PALETTE
-
-The clothing colours are deliberately simple and must remain consistent across all four views:
-
-**HAT:** black
-**BLOUSE:** white
-**BREASTCOAT / WAISTCOAT:** brown
-**FROCK COAT:** dark blue
-**TROUSERS:** dark blue, matching the frock coat
-**BOOTS:** dark brown or black
-
-Do not introduce alternative colours for these major garments.
-
-The colour separation between the garments should remain clearly readable in every view.
-
-## SILHOUETTE AND SHAPE
-
-William's overall silhouette should communicate a practical, athletic working man.
-
-His upper body should have a subtly broader silhouette through the shoulders because of his rowing background, while his waist and limbs remain relatively lean.
-
-The frock coat should create the largest secondary silhouette: fitted around the upper torso and shoulders, then falling naturally toward the knees.
-
-The wide, flat black hat should create a distinct horizontal shape around the head.
-
-The trousers should create a clean, relatively straight vertical silhouette from the hips to the ankles.
-
-Avoid exaggerated heroic proportions.
-
-Avoid making William overly muscular, extremely thin, unusually tall, or fashion-model-like.
-
-## HISTORICAL AND CHARACTER DIRECTION
-
-The clothing should feel appropriate to a working-class man in Toronto in the early 1860s.
-
-He is **not wearing a formal sailor's uniform**.
-
-Do not give him:
-
-* Sailor's cap
-* Neckerchief
-* Striped sailor shirt
-* Naval jacket
-* Military uniform
-* Officer's coat
-* Decorative nautical costume
-
-His connection to the water comes from his occupation, physical build, practical clothing, and equipment—not from a stereotypical sailor costume.
-
-He should look like a **Toronto Island working man who is an experienced oarsman and lifesaver**.
-
-## 3D MODELING REQUIREMENT
-
-Every garment and accessory must be constructed as a believable three-dimensional object.
-
-The hat must have real thickness and volume.
-
-The frock coat must have real thickness, sleeves, collar, front panels, and a long skirt reaching just above the knees.
-
-The breastcoat must wrap around the torso.
-
-The trousers must have believable front, side, and rear construction.
-
-The blouse must exist as a physical garment beneath the breastcoat.
-
-Ensure that clothing, hair, hat, hands, feet, and body proportions remain consistent when viewed from all four angles.
-
-The final image should function as a **Blender character modeling reference sheet**, not as a cinematic character illustration.
-
-Most importantly, preserve the exact clothing colour assignments and garment lengths specified above.
+The final image should look like a professional character base-model turnaround prepared for a 3D artist.

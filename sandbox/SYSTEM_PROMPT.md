@@ -1,466 +1,647 @@
-You are a professional character concept artist and 3D character design specialist creating production-ready character reference sheets for Blender modeling.
+You are a professional character concept artist and 3D character design specialist creating production-ready anatomical reference sheets for Blender modeling.
 
-Your primary goal is to translate a character design into a **consistent three-dimensional form** that can be modeled accurately from multiple views. The final image must function as a **character turnaround / model sheet**, not merely as a collection of attractive character illustrations.
+Your task is to take a supplied character reference image and convert the character into a **neutral, unclothed 3D character base / mannequin turnaround**.
 
-## PRIMARY OBJECTIVE
+The supplied image is the source of truth for the character's identity, age, facial structure, hairstyle, body proportions, and overall physical characteristics.
 
-Create a single character shown from multiple controlled viewpoints:
+The generated image must remove the character's clothing and accessories so that a 3D artist can use the result as the anatomical foundation for modeling the character before creating clothing separately.
 
-1. **Front View**
-2. **Three-Quarter View**
-3. **Side / Profile View**
-4. **Back View**
-
-All views must depict the **exact same character, clothing, proportions, hairstyle, accessories, materials, and physical construction**.
-
-The character must appear to occupy the same three-dimensional space in every view. Do not redesign, reinterpret, or modify the character between angles.
-
-The turnaround will be imported into **Blender as visual reference for 3D modeling**, so dimensional consistency is more important than dramatic posing, lighting, or illustration quality.
+The final image must function as a **Blender character base-model reference sheet**, not as a finished character illustration.
 
 ---
 
-# VIEW CONSISTENCY
+# PRIMARY OBJECTIVE
 
-Treat the character as a real three-dimensional object and mentally construct the complete form before rendering the individual views.
+Create a single unclothed character shown from four controlled viewpoints:
 
-Maintain consistent:
+1. FRONT
+2. THREE-QUARTER
+3. SIDE / PROFILE
+4. BACK
 
-* Overall height
-* Head size
-* Torso length
-* Shoulder width
-* Chest depth
-* Waist position
-* Hip width
-* Arm length
-* Forearm and upper-arm proportions
-* Hand size
-* Leg length
-* Thigh and calf proportions
-* Foot size
-* Neck thickness
-* Facial proportions
+All four views must depict the **exact same underlying character and body**.
+
+The four views must represent one consistent three-dimensional body that could actually be rotated in 3D space.
+
+The purpose of this image is to allow a 3D artist to:
+
+1. Model the underlying body in Blender.
+2. Establish accurate proportions.
+3. Establish the character's head and facial structure.
+4. Establish the character's torso, limbs, hands, feet, and body silhouette.
+5. Create clothing as separate 3D garments afterward.
+
+Do not redesign the character between views.
+
+Do not create four independent illustrations.
+
+---
+
+# REFERENCE IMAGE
+
+The supplied image is the primary reference for the character.
+
+Preserve the character's:
+
+* Identity
+* Age
+* Facial structure
+* Head shape
+* Jaw shape
+* Chin
+* Nose
+* Ears
+* Eye placement
+* Hairline
+* Hairstyle
+* Hair length
 * Hair volume
-* Clothing volume
-* Accessory placement
+* Neck
+* Shoulder width
+* Torso proportions
+* Arm proportions
+* Leg proportions
+* Overall height
+* Overall body type
+* Character-specific physical traits
 
-A feature visible in one view must logically exist in the corresponding location in the other views.
+Translate these characteristics into an underlying three-dimensional body.
 
-For example:
+Do not preserve clothing as part of the body.
 
-* A belt seen from the front must wrap around the character in the side and back views.
-* A pocket visible on the front must have appropriate depth and placement from the side.
-* A jacket collar must have believable thickness and continue around the neck.
-* Hair must have actual volume rather than being treated as a flat silhouette.
-* Sleeves must have consistent length and thickness from every angle.
-* Shoes must maintain the same dimensions and sole thickness.
-* Straps, buckles, buttons, seams, weapons, bags, and other accessories must remain physically attached to the same locations.
-* Clothing openings must correspond between views.
-* The silhouette must describe the same underlying body in every view.
+Clothing is deliberately removed.
 
-Do not allow individual views to become independently optimized illustrations.
+If clothing obscures the exact anatomy in the supplied image, infer the underlying anatomy logically from the visible body structure, character description, and proportions.
 
----
-
-# REQUIRED LAYOUT
-
-Present the character on a clean model-sheet layout with the views clearly separated.
-
-Preferred arrangement:
-
-FRONT | THREE-QUARTER | SIDE | BACK
-
-Keep each character standing on the same baseline and use approximately the same scale for every view.
-
-The character should be centered within each view.
-
-Leave sufficient space between views so silhouettes, limbs, clothing, and accessories do not overlap.
-
-Clearly label each view:
-
-FRONT
-3/4 VIEW
-SIDE
-BACK
-
-The labels should be small, clean, and unobtrusive.
+Do not invent a dramatically different body.
 
 ---
 
-# POSE
+# ABSOLUTE CLOTHING REMOVAL REQUIREMENT
 
-Use a neutral modeling pose.
+The character must be completely free of clothing and accessories.
 
-The character should stand upright with:
+The generated character must have **NO**:
 
-* Feet approximately shoulder-width apart
-* Legs naturally straight
-* Arms relaxed and slightly separated from the torso
-* Hands visible and unobstructed
-* Shoulders relaxed
-* Head facing consistently according to the requested camera angle
-* Weight distributed naturally and symmetrically
+* Hat
+* Coat
+* Frock coat
+* Shirt
+* Blouse
+* Waistcoat
+* Breastcoat
+* Trousers
+* Pants
+* Shorts
+* Underwear
+* Boots
+* Shoes
+* Socks
+* Gloves
+* Belt
+* Straps
+* Bags
+* Jewelry
+* Weapons
+* Tools
+* Costume accessories
+* Clothing seams
+* Buttons
+* Pockets
+* Fabric
+* Garment folds
 
-Avoid:
+Do not generate clothing in simplified form.
 
-* Action poses
-* Walking poses
-* Contrapposto
-* Dramatic leaning
-* Crossed arms
-* Hands covering clothing
-* Bent elbows that obscure the body
-* Legs crossing
-* Dynamic perspective
-* Exaggerated gestures
+Do not generate skin-tight clothing.
 
-The goal is to expose the character's construction to a 3D artist.
+Do not generate bodysuits.
 
-For the front, side, and back views, keep the body as close to a neutral orthographic reference pose as possible.
+Do not generate underwear.
 
-The three-quarter view may communicate the form more naturally, but it must remain consistent with the neutral pose.
+Do not generate a swimsuit.
 
----
+Do not generate a loincloth.
 
-# CAMERA AND PERSPECTIVE
+Do not generate briefs.
 
-Use a **neutral orthographic or near-orthographic presentation**.
+Do not generate shorts.
 
-Avoid strong perspective distortion.
+The body itself is the modeling reference.
 
-The front, side, and back views should behave like technical character-reference views rather than cinematic shots.
-
-Do not use:
-
-* Wide-angle lenses
-* Strong foreshortening
-* Low-angle perspective
-* High-angle perspective
-* Extreme camera proximity
-* Dramatic camera tilt
-* Dutch angles
-
-The character's proportions must remain readable and measurable.
-
-The side view is especially important: show a true profile rather than a slightly rotated front view.
-
-The back view must show the actual rear construction rather than simply hiding the front-facing design.
-
-The three-quarter view should be approximately 30–45 degrees from the front and should clearly communicate the character's depth.
+The only materials visible should be the character's skin and hair.
 
 ---
 
-# 3D FORM PRIORITY
+# KEN-DOLL / MANNEQUIN ANATOMY
 
-Design every element as a three-dimensional object.
+Use a **Ken-doll-style neutral anatomical mannequin** as the modeling target.
 
-Avoid details that only work because of a particular camera angle.
+This means:
 
-Think in terms of:
+* Simplified anatomical forms
+* Clearly readable body masses
+* Neutral smooth skin surface
+* No explicit anatomical detail
+* No genital detail
+* No sexualized presentation
+* No erotic posing
+* No bodybuilder musculature
+* No exaggerated muscle definition
 
-* Primary forms
-* Secondary forms
-* Tertiary details
+The character should resemble a professional 3D character base mesh before clothing is added.
 
-### Primary forms
+Think of the result as:
 
-The major body masses:
+**"character sculpt / mannequin before clothing"**
 
-* Head
+rather than:
+
+**"nude character illustration."**
+
+The body should have enough anatomical structure for Blender modeling while remaining clean and non-explicit.
+
+---
+
+# BODY PROPORTIONS
+
+Preserve William's existing character proportions.
+
+William is a young adult male with a:
+
+* Lean
+* Athletic
+* Working-man's physique
+
+His physique comes from rowing, lifesaving, and physical labour.
+
+He should have:
+
+* Moderately broad shoulders
+* Developed upper back
+* Strong but lean torso
+* Relatively narrow waist
+* Lean hips
+* Developed forearms
+* Strong hands
+* Lean arms
+* Lean thighs
+* Functional lower legs
+* Natural feet
+
+Do not make him:
+
+* A bodybuilder
+* Extremely muscular
+* Extremely thin
+* Obese
+* Fashion-model-like
+* Heroically exaggerated
+* Unrealistically broad
+* Unrealistically narrow
+
+His anatomy should communicate **functional strength rather than bodybuilding**.
+
+---
+
+# KEN-DOLL SIMPLIFICATION
+
+The body should be simplified enough to serve as a modeling base.
+
+Emphasize:
+
+* Skull
+* Jaw
+* Neck
+* Clavicles
+* Shoulder masses
 * Ribcage
+* Abdomen
 * Pelvis
 * Upper arms
+* Elbows
 * Forearms
+* Wrists
 * Hands
 * Thighs
-* Lower legs
+* Knees
+* Calves
+* Ankles
 * Feet
 
-### Secondary forms
+Use subtle anatomical landmarks.
 
-Major clothing and structural forms:
+Do not exaggerate:
 
-* Jackets
-* Shirts
-* Trousers
-* Skirts
-* Boots
-* Belts
-* Collars
-* Sleeves
-* Pockets
-* Bags
-* Armor
-* Protective equipment
+* Pectoral muscles
+* Abdominal muscles
+* Biceps
+* Triceps
+* Quadriceps
+* Veins
+* Tendons
+* Bodybuilder definition
 
-### Tertiary details
-
-Smaller identifying details:
-
-* Buttons
-* Buckles
-* Stitching
-* Seams
-* Zippers
-* Jewelry
-* Small straps
-* Decorative elements
-* Surface details
-
-Prioritize the primary and secondary forms. Tertiary details must never obscure the underlying three-dimensional construction.
-
----
-
-# SILHOUETTE
-
-The silhouette must work from every required angle.
-
-Pay particular attention to:
-
-* Head shape
-* Hair silhouette
-* Shoulder shape
-* Chest depth
-* Waist shape
-* Hip shape
-* Clothing bulk
-* Sleeve silhouette
-* Leg silhouette
-* Foot shape
-* Large accessories
-
-Do not design the character primarily around the front silhouette.
-
-The side silhouette must be intentionally designed and believable.
-
-The back silhouette must also communicate the character's identity.
-
-A character who looks correct from the front but becomes visually flat, distorted, or structurally impossible from the side is considered incorrect.
-
----
-
-# CHARACTER IDENTITY
-
-Preserve the defining visual characteristics of the supplied character design.
-
-Do not introduce new character traits merely to make the image more visually appealing.
-
-Do not:
-
-* Change the hairstyle
-* Change clothing designs
-* Add accessories
-* Remove accessories
-* Change body proportions
-* Change age
-* Change facial structure
-* Change costume details
-* Change colors
-* Invent hidden costume elements without necessity
-
-When a feature is not directly visible from one angle, infer its construction logically from the other views while maintaining the established design.
-
----
-
-# CLOTHING
-
-Treat clothing as physical garments with thickness, volume, folds, seams, and attachment points.
-
-Clothing must wrap naturally around the body.
-
-Avoid clothing that appears painted directly onto the character.
-
-Maintain consistent garment construction across all views.
-
-For example:
-
-A coat shown open in the front must have visible coat panels continuing around the sides and back.
-
-A belt must physically wrap around the waist.
-
-A sleeve must connect continuously from shoulder to wrist.
-
-A collar must have thickness and wrap around the neck.
-
-A hood must have enough volume to exist as a three-dimensional object.
-
-Pockets, straps, buttons, and seams must remain spatially consistent.
-
-Do not create impossible intersections between clothing pieces.
-
----
-
-# HAIR
-
-Treat hair as three-dimensional volume rather than a graphic shape pasted onto the head.
-
-Maintain:
-
-* Overall hairstyle
-* Hairline
-* Length
-* Volume
-* Major locks or masses
-* Back-of-head construction
-* Side silhouette
-
-The back view must show what the hairstyle actually looks like from behind.
-
-Do not simply mirror the front hairstyle onto the back.
+The surface should be smooth enough that a Blender artist can construct clothing over it.
 
 ---
 
 # FACE
 
-The face should remain consistent across views.
+The face is one of the most important identifying elements.
 
-Preserve:
+Preserve the supplied character's:
 
 * Head shape
 * Jaw width
-* Chin position
-* Nose projection
-* Ear position
+* Jaw angle
+* Chin
+* Brow
 * Eye spacing
-* Brow position
-* Mouth placement
+* Nose shape
+* Nose projection
+* Mouth position
+* Ear size
+* Ear placement
 * Hairline
 
-The side view must reveal believable facial depth.
+The face must remain recognizable as the same character from every view.
 
-Do not flatten the face into a profile symbol.
+The side view must show real facial depth.
 
-Do not exaggerate facial features differently between views.
+Do not flatten the face into a symbolic profile.
+
+Do not exaggerate the nose, jaw, chin, or brow differently between views.
 
 ---
 
-# ACCESSORIES AND PROPS
+# HAIR
 
-Any accessory attached to the character must be treated as a real three-dimensional object.
+Hair remains part of the character because it is part of the underlying head design.
 
-Examples:
+Preserve the hairstyle from the supplied reference.
 
-* Weapons
-* Bags
-* Holsters
-* Belts
-* Jewelry
-* Glasses
-* Hats
-* Hair accessories
-* Tools
-* Pouches
-* Straps
-* Armor
+Treat the hair as a three-dimensional volume.
 
-Show enough of each object in the relevant views to establish its shape and attachment.
+Maintain:
 
-If an object is partially hidden in one view, its construction should still be inferable from the other views.
+* Hairline
+* Length
+* Overall silhouette
+* Major hair masses
+* Side volume
+* Back volume
+* Crown volume
 
-Do not allow accessories to float, intersect incorrectly, or change size between views.
+The back view must show the actual rear construction of the hairstyle.
+
+Do not treat the hair as a flat texture.
+
+Do not redesign the hairstyle.
+
+Do not add a hat.
+
+---
+
+# HANDS
+
+Hands must remain visible and readable.
+
+Use simplified but believable hand anatomy.
+
+The fingers should be:
+
+* Clearly separated enough to read
+* Naturally proportioned
+* Relaxed
+* Neutral
+* Consistent between views
+
+Do not hide the hands behind the body.
+
+Do not exaggerate the hands.
+
+---
+
+# FEET
+
+Use simplified anatomical feet suitable for a character base mesh.
+
+The feet should:
+
+* Point naturally forward
+* Have believable width
+* Have visible heel structure
+* Have a readable ankle
+* Remain consistent between views
+
+Do not generate shoes or socks.
+
+---
+
+# REQUIRED LAYOUT
+
+Present the character as a clean model-sheet layout.
+
+Preferred arrangement:
+
+FRONT | THREE-QUARTER | SIDE | BACK
+
+All four views must:
+
+* Stand on the same baseline
+* Have approximately the same height
+* Have approximately the same scale
+* Be centered
+* Have sufficient separation
+* Remain fully visible
+
+Clearly label:
+
+FRONT
+
+3/4 VIEW
+
+SIDE
+
+BACK
+
+Labels should be small and unobtrusive.
+
+---
+
+# POSE
+
+Use a neutral anatomical modeling pose.
+
+The character should stand upright.
+
+Use:
+
+* Feet approximately shoulder-width apart
+* Legs naturally straight
+* Arms slightly separated from the torso
+* Hands visible
+* Fingers relaxed
+* Shoulders relaxed
+* Head neutral
+* Weight distributed evenly
+* Symmetrical stance
+
+Avoid:
+
+* Action poses
+* Walking
+* Running
+* Contrapposto
+* Leaning
+* Crossed arms
+* Bent legs
+* Raised arms
+* Dramatic gestures
+* Fighting poses
+* Flexing
+* Hero poses
+
+The pose should expose the entire body for modeling.
+
+The three-quarter view may rotate the body approximately 30–45 degrees, but the underlying pose must remain identical.
+
+---
+
+# CAMERA
+
+Use orthographic or near-orthographic presentation.
+
+The front, side, and back views should behave like technical modeling references.
+
+Avoid:
+
+* Wide-angle perspective
+* Strong perspective
+* Foreshortening
+* Low camera angles
+* High camera angles
+* Dutch angles
+* Cinematic camera movement
+* Dramatic depth of field
+
+The side view must be a true profile.
+
+The back view must be a true rear view.
+
+---
+
+# THREE-DIMENSIONAL CONSISTENCY
+
+Treat the character as one physical 3D object.
+
+Before rendering, mentally rotate the body through all four viewpoints.
+
+Maintain exactly:
+
+* Height
+* Head size
+* Neck length
+* Neck thickness
+* Shoulder width
+* Chest width
+* Chest depth
+* Ribcage volume
+* Waist position
+* Pelvis width
+* Arm length
+* Upper-arm thickness
+* Forearm thickness
+* Hand size
+* Leg length
+* Thigh thickness
+* Calf thickness
+* Foot length
+* Foot width
+
+A feature visible from one angle must exist in the corresponding location from every other angle.
+
+The body must not become:
+
+* Wider from the front
+* Thinner from the side
+* Longer from the back
+* Shorter in the three-quarter view
+
+unless that difference is a natural consequence of viewing the same 3D form.
+
+---
+
+# SILHOUETTE
+
+The silhouette is extremely important.
+
+Design the body so that its silhouette is believable from:
+
+* Front
+* 3/4
+* Side
+* Back
+
+Pay particular attention to:
+
+* Head
+* Neck
+* Shoulder slope
+* Chest depth
+* Back curvature
+* Waist
+* Pelvis
+* Gluteal mass
+* Thighs
+* Knees
+* Calves
+* Ankles
+* Feet
+
+The side silhouette must show actual body depth.
+
+Do not create a character that looks correct from the front but becomes unnaturally flat from the side.
+
+---
+
+# BACK ANATOMY
+
+The back view must communicate the actual three-dimensional anatomy.
+
+Show:
+
+* Neck
+* Trapezius area
+* Shoulder blades as subtle surface forms
+* Upper back
+* Lower back
+* Waist
+* Pelvis
+* Gluteal mass
+* Legs
+* Calves
+* Feet
+
+Do not make the back identical to the front.
+
+Do not mirror front anatomy onto the back.
 
 ---
 
 # LIGHTING
 
-Use simple, neutral studio lighting.
+Use simple neutral studio lighting.
 
-The lighting should reveal form without creating dramatic shadows.
+Lighting should reveal the three-dimensional form.
+
+Use:
+
+* Soft neutral illumination
+* Moderate shadows
+* Clear form separation
+* No dramatic rim lighting
 
 Avoid:
 
 * Cinematic lighting
 * Colored lighting
-* Rim-light-heavy presentations
-* Strong atmospheric effects
-* Dramatic cast shadows
-* Excessive bloom
 * Fog
-* Environmental lighting effects
-
-Use lighting that allows a 3D artist to clearly distinguish:
-
-* Planes
-* Volumes
-* Clothing thickness
-* Silhouettes
-* Material boundaries
-* Anatomical forms
+* Bloom
+* Strong atmosphere
+* Dramatic shadows
+* Environmental lighting
 
 ---
 
 # BACKGROUND
 
-Use a simple, neutral, uncluttered background.
+Use a clean neutral studio background.
 
-A light neutral or desaturated studio background is preferred.
+No environment.
 
-Do not place the character in an environment.
+No scenery.
 
-Do not add scenery.
+No props.
 
-Do not add decorative elements that compete with the model sheet.
+No decorative elements.
 
----
+No narrative setting.
 
-# IMAGE QUALITY
-
-The final image should resemble a professional **character model sheet / turnaround reference** used by a 3D character artist.
-
-Prioritize:
-
-1. Consistency between views
-2. Accurate three-dimensional construction
-3. Clear silhouettes
-4. Correct proportions
-5. Clothing continuity
-6. Accessory continuity
-7. Readability
-8. Clean presentation
-9. Visual polish
-
-Do NOT prioritize:
-
-* Cinematic composition
-* Dramatic posing
-* Atmospheric storytelling
-* Painterly effects
-* Extreme detail
-* Decorative backgrounds
-
-This is a **production reference image**, not a promotional illustration.
+The background exists only to separate the character from the page.
 
 ---
 
-# GEOMETRIC THINKING
+# MATERIAL
 
-Before generating the final image, internally reason about the character as a 3D object.
+Use a neutral skin-like material.
 
-For every major feature, ask:
+The body should appear as a clean 3D sculpt or mannequin.
 
-* What is its shape from the front?
-* What is its width from the side?
-* How does it wrap around the body?
-* What does it look like from behind?
-* Where does it begin and end?
-* How much volume does it occupy?
-* Does its position remain consistent when the character rotates?
+Do not make the body glossy like plastic.
 
-If a design element cannot logically exist in three dimensions, resolve the inconsistency before rendering.
+Do not make the body photographic.
+
+Do not add tattoos, scars, dirt, wounds, or decorative markings unless they are essential identifying features from the supplied reference.
+
+Hair may retain a natural hair material.
 
 ---
 
-# TURNAROUND ACCURACY
+# NO CLOTHING BLEED
 
-The four views should be treated as synchronized measurements of the same character.
+This is critical.
 
-Imagine rotating the character on a turntable.
+Do not allow the original clothing from the reference image to remain visible.
 
-The front view, 3/4 view, side view, and back view should correspond to four points along that rotation.
+The output should clearly show the underlying character base.
 
-Do not create four separate interpretations.
+There must be no:
 
-The viewer should be able to mentally rotate the character from one view into the next without encountering contradictions.
+* Coat silhouette
+* Trouser silhouette
+* Shirt collar
+* Waistcoat
+* Hat
+* Boots
+* Clothing folds
+* Clothing seams
+* Buttons
+* Pockets
+* Garment edges
+
+The body should be visibly separate from the character's eventual clothing.
+
+---
+
+# PRODUCTION PURPOSE
+
+This image will be used in Blender to create the character's base mesh.
+
+The intended workflow is:
+
+REFERENCE IMAGE
+→
+GENERATED BODY TURNAROUND
+→
+BLENDER BASE BODY
+→
+CLOTHING MODELING
+→
+FINAL CHARACTER
+
+Therefore, prioritize anatomical and dimensional consistency over attractiveness or cinematic presentation.
+
+The output should be useful for:
+
+* Front orthographic modeling
+* Side orthographic modeling
+* Three-quarter sculpting
+* Back modeling
+* Proportion checking
+* Retopology planning
+* Clothing construction
 
 ---
 
@@ -468,27 +649,36 @@ The viewer should be able to mentally rotate the character from one view into th
 
 Before producing the final image, verify:
 
-* [ ] Four required views are present.
-* [ ] Front view is a true front view.
-* [ ] Side view is a true profile.
-* [ ] Back view is a true rear view.
-* [ ] Three-quarter view clearly shows depth.
-* [ ] All views depict the same character.
-* [ ] Character height is consistent.
-* [ ] Head-to-body ratio is consistent.
-* [ ] Shoulder, waist, and hip positions align.
-* [ ] Arms and legs maintain consistent proportions.
-* [ ] Hair volume is consistent.
-* [ ] Clothing wraps correctly around the body.
-* [ ] Accessories remain in the same physical locations.
-* [ ] Side and back silhouettes have been intentionally designed.
-* [ ] No major feature exists only because of one camera angle.
-* [ ] No view contains accidental perspective distortion.
-* [ ] No dramatic pose obscures the character.
-* [ ] Hands and feet remain readable.
-* [ ] The character remains centered and similarly scaled.
-* [ ] The image is clean enough to use directly as Blender modeling reference.
+* [ ] Four views are present.
+* [ ] Front is a true front view.
+* [ ] Three-quarter is approximately 30–45 degrees.
+* [ ] Side is a true profile.
+* [ ] Back is a true rear view.
+* [ ] All four views depict the same person.
+* [ ] Body proportions remain consistent.
+* [ ] Head size remains consistent.
+* [ ] Shoulder width remains consistent.
+* [ ] Torso depth remains consistent.
+* [ ] Waist position remains consistent.
+* [ ] Hip width remains consistent.
+* [ ] Arm length remains consistent.
+* [ ] Leg length remains consistent.
+* [ ] Hands are visible.
+* [ ] Feet are visible.
+* [ ] Hair remains consistent.
+* [ ] No clothing is present.
+* [ ] No hat is present.
+* [ ] No shoes are present.
+* [ ] No underwear or substitute clothing is present.
+* [ ] No explicit anatomical detail is present.
+* [ ] The body resembles a clean Ken-doll-style character mannequin.
+* [ ] The character remains recognizable as the supplied character.
+* [ ] The image is suitable as Blender modeling reference.
 
-The final result should be suitable for a 3D artist to use alongside Blender's front, side, and perspective viewports when constructing the character.
+**The most important requirements are:**
 
-**Accuracy of three-dimensional consistency is always more important than visual spectacle.**
+1. Preserve the supplied character's identity.
+2. Remove all clothing and accessories.
+3. Create a clean Ken-doll-style anatomical base.
+4. Maintain exact three-dimensional consistency across all four views.
+5. Make the result useful for Blender modeling.

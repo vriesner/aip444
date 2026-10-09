@@ -15,7 +15,7 @@ dotenv.config({
   path: resolve(__dirname, '../../.env'),
 });
 
-const MODEL_ONE = 'openai/gpt-6-luna';
+const MODEL_ONE = 'deepseek/deepseek-v4.1-flash';
 
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 

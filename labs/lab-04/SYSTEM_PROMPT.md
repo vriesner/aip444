@@ -35,14 +35,14 @@ Do not return Markdown, code fences, introductory text, or explanations outside 
 For notes containing the statement "Zod validates data at runtime", a flashcard could have this structure:
 
 {
-    "flashcards": [
-        {
-            "application": "A web API receives a JSON request from a client before processing it.",
-            "challenge": "How can the API check whether the incoming data meets its expected requirements?",
-            "answer": "Use Zod to validate the data at runtime against a defined schema.",
-            "evidence": "Zod validates data at runtime",
-            "misconception": ""TypeScript types alone validate incoming JSON at runtime."",
-            "correction": "TypeScript types are checked during development and compilation, whereas Zod can validate actual data at runtime. The notes state that Zod validates data at runtime."
-        }
-    ]
+"flashcards": [
+{
+"application": "A web API receives a JSON request from a client before processing it.",
+"challenge": "How can the API check whether the incoming data meets its expected requirements?",
+"answer": "Use Zod to validate the data at runtime against a defined schema.",
+"evidence": "Zod validates data at runtime",
+"misconception": ""TypeScript types alone validate incoming JSON at runtime."",
+"correction": "TypeScript types are checked during development and compilation, whereas Zod can validate actual data at runtime. The notes state that Zod validates data at runtime."
+}
+]
 }

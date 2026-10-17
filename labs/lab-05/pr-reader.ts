@@ -5,6 +5,9 @@ const { exec } = require("child_process");
 const util = require("util");
 const execAsync = util.promisify(exec);
 const readline = require("readline/promises");
+import { z } from "zod";
+import { zodFunction } from "openai/helpers/zod";
+import { readGitHubFiles } from "./tools.js";
 
 require("dotenv").config({
   path: require("path").resolve(__dirname, "../../.env"),
@@ -110,7 +113,39 @@ interface PullRequestInfo {
   author: string;
   createdAt: string;
   url: string;
+
+  // Repository and commit used to fetch additional source files.
+  file_context: {
+    owner: string;
+    repo: string;
+    ref: string;
+  };
 }
+
+const GitHubFileSchema = z.object({
+  owner: z.string().min(1).describe("GitHub repository owner."),
+  repo: z.string().min(1).describe("GitHub repository name."),
+  path: z.string().min(1).describe("Path to the file in the repository."),
+  ref: z.string().min(1).describe("Branch, tag, or commit SHA to read from."),
+  start_line: z.number().int().positive().nullable()
+    .describe("1-based starting line number, or null to start at line 1."),
+  max_lines: z.number().int().min(1).max(5000).nullable()
+    .describe("Maximum number of lines to return, or null to use the default of 500."),
+}).strict();
+
+const ReadGitHubFilesSchema = z.object({
+  files: z.array(GitHubFileSchema).min(1)
+    .describe("Files to read. Each file has its own revision and line range."),
+}).strict();
+
+const tools = [
+  zodFunction({
+    name: "read_github_files",
+    description:
+      "Read relevant sections of one or more GitHub files. Use when the supplied diff and discussion omit code needed to investigate the student's question or check their interpretation. Prefer focused line ranges and request more context if needed.",
+    parameters: ReadGitHubFilesSchema,
+  }),
+];
 
 interface Comment {
   username: string;
@@ -133,7 +168,7 @@ async function fetchPullRequest(
   repo: string,
   issueNum: number,
 ): Promise<PullRequestInfo> {
-  const url = `https://api.github.com/repos/${owner}/${repo}/issues/${issueNum}`;
+  const url = `https://api.github.com/repos/${owner}/${repo}/pulls/${issueNum}`;
   console.log(`GitHub API URL: ${url}`);
 
   const response = await fetch(url, {
@@ -154,6 +189,12 @@ async function fetchPullRequest(
     author: data.user.login,
     createdAt: data.created_at,
     url: data.html_url,
+    
+    file_context: {
+      owner: data.head.repo.owner.login,
+      repo: data.head.repo.name,
+      ref: data.head.sha,
+    },
   };
 }
 

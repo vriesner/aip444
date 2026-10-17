@@ -446,6 +446,7 @@ ${studentUnderstanding.question}
 // ---------------------------------------------
 // LLM Analysis
 // ---------------------------------------------
+
 async function analyzePullRequest(
   pullRequest: PullRequestInfo,
   diff: string,
@@ -464,21 +465,113 @@ async function analyzePullRequest(
     studentUnderstanding,
   );
 
-  const completion = await openai.chat.completions.create({
-    model: MODEL_ONE,
-    messages: [
-      {
-        role: "system",
-        content: systemPrompt,
-      },
-      {
-        role: "user",
-        content: userPrompt,
-      },
-    ],
-  });
+  // Keep the conversation history so the model can see tool results.
+  const messages: import("openai/resources/chat/completions").ChatCompletionMessageParam[] = [
+    {
+      role: "system",
+      content: systemPrompt,
+    },
+    {
+      role: "user",
+      content: userPrompt,
+    },
+  ];
 
-  return completion.choices[0]?.message?.content ?? "No response generated.";
+  // Allow up to five rounds of tool calls, followed by a final response.
+  const maxIterations = 6;
+
+  for (let iteration = 1; iteration <= maxIterations; iteration++) {
+    console.log(`Analysis request ${iteration}/${maxIterations}`);
+
+    const completion = await openai.chat.completions.create({
+      model: MODEL_ONE,
+      messages,
+      tools,
+      tool_choice: "auto",
+    });
+
+    const message = completion.choices[0]?.message;
+
+    if (!message) {
+      return "Error: The model returned no message.";
+    }
+
+    // If the model has not requested a tool, its response is the report.
+    if (!message.tool_calls || message.tool_calls.length === 0) {
+      return message.content ?? "No response generated.";
+    }
+
+    // Save the assistant's tool-call message before adding tool results.
+    messages.push(message);
+
+    if (iteration === maxIterations) {
+      return (
+        "Error: The model reached the tool-calling limit without " +
+        "producing a final report. Please try again."
+      );
+    }
+
+    for (const toolCall of message.tool_calls) {
+      if (toolCall.type !== "function") {
+        continue;
+      }
+
+      if (toolCall.function.name !== "read_github_files") {
+        console.warn(
+          `Ignoring unsupported tool: ${toolCall.function.name}`,
+        );
+
+        messages.push({
+          role: "tool",
+          tool_call_id: toolCall.id,
+          content: `Error: Unsupported tool "${toolCall.function.name}".`,
+        });
+
+        continue;
+      }
+
+      console.log("Tool requested: read_github_files");
+
+      let toolResult: string;
+
+      try {
+        // Parse the JSON arguments and validate them against the schema.
+        const parsedArguments = ReadGitHubFilesSchema.parse(
+          JSON.parse(toolCall.function.arguments),
+        );
+
+        // Apply the defaults documented for tools.ts.
+        const files = parsedArguments.files.map((file) => ({
+          ...file,
+          start_line: file.start_line ?? 1,
+          max_lines: file.max_lines ?? 500,
+        }));
+
+        console.log(`Reading ${files.length} GitHub file(s)...`);
+
+        // Fetch the requested source lines.
+        toolResult = await readGitHubFiles({ files });
+
+        console.log("GitHub file request completed.");
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : String(error);
+
+        toolResult = `Error reading GitHub files: ${message}`;
+
+        console.error(toolResult);
+      }
+
+      // Return the tool result to the model using the matching call ID.
+      messages.push({
+        role: "tool",
+        tool_call_id: toolCall.id,
+        content: toolResult,
+      });
+    }
+  }
+
+  return "Error: Analysis ended before a final report was generated.";
 }
 
 // ---------------------------------------------

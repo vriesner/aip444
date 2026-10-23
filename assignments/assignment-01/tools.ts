@@ -1,178 +1,183 @@
-// AIP444 - Lab 05
-// Fetch selected source lines from a GitHub repository.
-// The tool returns numbered lines and revision metadata so the LLM
-// can refer to specific code evidence in its analysis.
+// AIP444 Assignment 01
+// tools.ts
 
-export interface GitHubFileRequest {
-  owner: string;
-  repo: string;
-  path: string;
-  ref: string;
-  start_line: number | null;
-  max_lines: number | null;
+import fs from "node:fs/promises";
+import path from "node:path";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+
+const execFileAsync = promisify(execFile);
+
+const MAX_FILE_CHARS = 12_000;
+const MAX_FILE_LINES = 200;
+const MAX_SEARCH_CHARS = 12_000;
+
+type ReadFileArgs = {
+  file_path: string;
+  start_line?: number;
+  end_line?: number;
+};
+
+type RipgrepArgs = {
+  search_pattern: string;
+};
+
+function isInsideProject(filePath: string): boolean {
+  const relativePath = path.relative(process.cwd(), filePath);
+
+  return (
+    relativePath !== "" &&
+    !relativePath.startsWith(`..${path.sep}`) &&
+    relativePath !== ".." &&
+    !path.isAbsolute(relativePath)
+  );
 }
 
-/**
- * Fetches one or more GitHub files and returns numbered source lines.
- *
- * Design decisions:
- * - `ref` identifies the exact commit or revision to inspect. The main
- *   application supplies the PR's head commit SHA so the model reads the
- *   version associated with that PR, rather than a potentially newer branch.
- * - Line numbers are 1-based because that is how developers normally refer
- *   to source code in editors, GitHub reviews, and error messages.
- * - Each request has a line limit to reduce the amount of source returned
- *   to the LLM and help keep its context focused on relevant code.
- */
-export async function readGitHubFiles({
-  files,
-}: {
-  files: GitHubFileRequest[];
-}): Promise<string> {
-  // Reject empty or invalid file lists before attempting network requests.
-  if (!Array.isArray(files) || files.length === 0) {
-    return "Error: files must be a non-empty array.";
+// --------------------------------------------------
+// Tool 1: read_file
+// --------------------------------------------------
+export async function read_file(
+  args: ReadFileArgs,
+): Promise<string> {
+  const filePath = path.resolve(process.cwd(), args.file_path);
+
+  if (!isInsideProject(filePath)) {
+    return "Error: The requested file must be inside the project directory.";
   }
 
-  // Fetch requested files concurrently rather than waiting for each request
-  // to finish one at a time. Each result retains its own error information.
-  const results = await Promise.all(
-    files.map(async (file) => {
-      const {
-        owner,
-        repo,
-        path,
-        ref,
-        start_line,
-        max_lines,
-      } = file;
+  if (
+    args.start_line !== undefined &&
+    (!Number.isInteger(args.start_line) || args.start_line < 1)
+  ) {
+    return "Error: start_line must be a positive integer.";
+  }
 
-      // Validate the repository identity and file revision before building
-      // the URL. The revision is supplied by the main PR-fetching function.
-      if (!owner || !repo || !path || !ref) {
-        return `Error: owner, repo, path, and ref are required.`;
-      }
+  if (
+    args.end_line !== undefined &&
+    (!Number.isInteger(args.end_line) || args.end_line < 1)
+  ) {
+    return "Error: end_line must be a positive integer.";
+  }
 
-      // Default to the beginning of the file and at most 500 lines when
-      // the caller supplies null. These defaults help avoid oversized output.
-      const startLine = start_line ?? 1;
-      const maxLines = max_lines ?? 500;
+  if (
+    args.start_line !== undefined &&
+    args.end_line !== undefined &&
+    args.end_line < args.start_line
+  ) {
+    return "Error: end_line cannot be before start_line.";
+  }
 
-      // Line numbers must be positive whole numbers. A 1-based start line
-      // of 1 means the first line of the file.
-      if (!Number.isInteger(startLine) || startLine < 1) {
-        return `Error reading ${path}: start_line must be a positive integer.`;
-      }
+  try {
+    const content = await fs.readFile(filePath, "utf8");
+    const lines = content.split(/\r?\n/);
 
-      // Enforce an upper bound of 5,000 lines per file request. This prevents
-      // a single tool call from returning an unnecessarily large source range.
-      if (
-        !Number.isInteger(maxLines) ||
-        maxLines < 1 ||
-        maxLines > 5000
-      ) {
-        return `Error reading ${path}: max_lines must be between 1 and 5000.`;
-      }
+    const start = args.start_line ?? 1;
+    const end = Math.min(
+      args.end_line ?? start + MAX_FILE_LINES - 1,
+      start + MAX_FILE_LINES - 1,
+      lines.length,
+    );
 
-      // Encode each path segment so filenames containing spaces or other
-      // special characters can be represented safely in the URL.
-      const encodedPath = path
-        .split("/")
-        .map((segment) => encodeURIComponent(segment))
-        .join("/");
+    const selectedLines = lines
+      .slice(start - 1, end)
+      .map((line, index) => `${start + index}: ${line}`)
+      .join("\n");
 
-      // Use raw.githubusercontent.com to retrieve plain file contents rather
-      // than an HTML page. The ref can be a commit SHA, branch, or tag.
-      const url =
-        `https://raw.githubusercontent.com/` +
-        `${owner}/${repo}/${ref}/${encodedPath}`;
+    if (!selectedLines) {
+      return `No lines found. The file contains ${lines.length} lines.`;
+    }
 
-      try {
-        // Network failures are caught below. HTTP errors are handled by
-        // checking response.ok because fetch does not reject for HTTP 404,
-        // 429, or other non-success status codes.
-        const response = await fetch(url);
+    let result = selectedLines;
 
-        if (!response.ok) {
-          // A 404 can mean the file or requested revision does not exist
-          // at this repository and ref.
-          if (response.status === 404) {
-            return (
-              `Error reading ${owner}/${repo}/${path}: ` +
-              `file or revision not found (HTTP 404).`
-            );
-          }
+    if (result.length > MAX_FILE_CHARS) {
+      result =
+        result.substring(0, MAX_FILE_CHARS) +
+        "\n...[truncated: file output limit reached]";
+    }
 
-          // Other HTTP failures receive a status-specific message. This
-          // includes rate limiting (such as HTTP 429) and server errors.
-          // The function reports these errors; it does not retry automatically.
-          return (
-            `Error reading ${owner}/${repo}/${path}: ` +
-            `GitHub returned HTTP ${response.status} ${response.statusText}.`
-          );
-        }
+    return [
+      `File: ${path.relative(process.cwd(), filePath)}`,
+      `Lines: ${start}-${Math.min(end, lines.length)} of ${lines.length}`,
+      result,
+    ].join("\n");
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : String(error);
 
-        // Read the source text and split it into individual lines.
-        // Note: the complete file is downloaded before selecting a range.
-        // The line limit restricts returned output, not download size.
-        const content = await response.text();
-        const lines = content.split(/\r?\n/);
+    return `Error reading file: ${message}`;
+  }
+}
 
-        // Convert the 1-based line number to a 0-based array index.
-        // For example, startLine 1 becomes index 0.
+// --------------------------------------------------
+// Tool 2: ripgrep
+// --------------------------------------------------
+export async function ripgrep(
+  args: RipgrepArgs,
+): Promise<string> {
+  if (!args.search_pattern.trim()) {
+    return "Error: search_pattern cannot be empty.";
+  }
 
-        // slice() ends before its second index, so subtracting 1 from the
-        // starting line and adding maxLines selects at most the requested
-        // number of lines.
-        const selectedLines = lines.slice(
-          startLine - 1,
-          startLine - 1 + maxLines,
-        );
+  try {
+    const { stdout } = await execFileAsync(
+      "rg",
+      [
+        "--line-number",
+        "--column",
+        "--no-heading",
+        "--color",
+        "never",
+        "--max-count",
+        "20",
+        "--glob",
+        "!.git/**",
+        "--glob",
+        "!node_modules/**",
+        "--glob",
+        "!dist/**",
+        "--glob",
+        "!build/**",
+        "--",
+        args.search_pattern,
+        ".",
+      ],
+      {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        maxBuffer: 2 * 1024 * 1024,
+        windowsHide: true,
+      },
+    );
 
-        // If the requested starting line is beyond the end of the file,
-        // return a helpful message instead of an empty source block.
-        if (selectedLines.length === 0) {
-          return (
-            `File ${owner}/${repo}/${path} has ${lines.length} lines. ` +
-            `Requested start line ${startLine} is outside the file.`
-          );
-        }
+    const output = stdout.trim();
 
-        // Calculate the actual line range returned. The final line can be
-        // earlier than startLine + maxLines - 1 if the file ends first.
-        const actualStart = startLine;
-        const actualEnd = actualStart + selectedLines.length - 1;
+    if (!output) {
+      return "No matches found.";
+    }
 
-        // Prefix every source line with its original 1-based line number.
-        // This lets the LLM cite concrete locations in its final report.
-        const numberedLines = selectedLines
-          .map((line, index) => `${actualStart + index}: ${line}`)
-          .join("\n");
+    if (output.length > MAX_SEARCH_CHARS) {
+      return (
+        output.substring(0, MAX_SEARCH_CHARS) +
+        "\n...[truncated: search output limit reached]"
+      );
+    }
 
-        // Include repository, revision, path, and returned line range so the
-        // model can identify the evidence it used.
-        return [
-          `<file repo="${owner}/${repo}" ref="${ref}"`,
-          ` path="${path}" lines="${actualStart}-${actualEnd}"`,
-          ` total-lines="${lines.length}">`,
-          numberedLines,
-          `</file>`,
-        ].join("\n");
-      } catch (error) {
-        // Catch network errors and other exceptions raised while fetching
-        // or reading the response. Return the message to the model so it
-        // can acknowledge missing evidence instead of inventing file contents.
-        const message =
-          error instanceof Error ? error.message : String(error);
+    return output;
+  } catch (error: unknown) {
+    const result = error as {
+      code?: number | string;
+      stdout?: string;
+      message?: string;
+    };
 
-        return (
-          `Error fetching ${owner}/${repo}/${path}: ${message}`
-        );
-      }
-    }),
-  );
+    // ripgrep exits with code 1 when no matches are found.
+    if (result.code === 1) {
+      return "No matches found.";
+    }
 
-  // Return every requested file's content or error, separated for readability.
-  // Promise.all preserves the order of results relative to the input list.
-  return results.join("\n\n");
+    return (
+      `Error running ripgrep: ${result.message ?? String(error)}\n` +
+      "Check that ripgrep (rg) is installed and available on PATH."
+    );
+  }
 }

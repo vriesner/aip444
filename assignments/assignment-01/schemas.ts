@@ -66,5 +66,35 @@ export const RipgrepArgsSchema = z.object({
     .describe("Text or regular expression to search for in the project."),
 });
 
+export const REVIEW_JSON_SCHEMA = {
+  name: "review",
+  strict: true,
+  schema: {
+    type: "object",
+    properties: {
+      findings: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            path: { type: "string" },
+            line: { type: "integer" },
+            severity: { type: "string", enum: ["info", "warn", "critical"] },
+            category: {
+              type: "string",
+              enum: ["security", "style", "correctness", "maintainability"],
+            },
+            issue: { type: "string" },
+          },
+          required: ["path", "line", "severity", "category", "issue"],
+          additionalProperties: false,
+        },
+      },
+    },
+    required: ["findings"],
+    additionalProperties: false,
+  },
+};
+
 export type ReadFileArgs = z.infer<typeof ReadFileArgsSchema>;
 export type RipgrepArgs = z.infer<typeof RipgrepArgsSchema>;

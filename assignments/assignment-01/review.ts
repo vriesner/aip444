@@ -7,8 +7,16 @@ import path from "node:path";
 import fs from "node:fs/promises";
 import { exec } from "node:child_process";
 import { promisify } from "node:util";
-import { z } from "zod";
-import { zodFunction } from "openai/helpers/zod";
+
+import { read_file, ripgrep } from "./tools.js";
+
+import {
+  ReadFileArgsSchema,
+  RipgrepArgsSchema,
+  ReviewResultSchema,
+  type Finding,
+  type ReviewResult,
+} from "./schemas.js";
 
 const execAsync = promisify(exec);
 
@@ -48,7 +56,7 @@ const openai = new OpenAI({
 });
 
 // ---------------------------------------------
-// Argument Parsing 
+// Argument Parsing
 // ---------------------------------------------
 
 type ReviewInput = {
@@ -82,8 +90,7 @@ Options:
 function getDefaultOutputPath(): string {
   const now = new Date();
 
-  const pad = (value: number): string =>
-    String(value).padStart(2, "0");
+  const pad = (value: number): string => String(value).padStart(2, "0");
 
   const timestamp = [
     pad(now.getDate()),
@@ -143,11 +150,9 @@ function parseArguments(args: string[]): {
 }
 
 // ---------------------------------------------
-// Input Loading 
+// Input Loading
 // ---------------------------------------------
-async function loadReviewInput(
-  args: string[],
-): Promise<ReviewInput | null> {
+async function loadReviewInput(args: string[]): Promise<ReviewInput | null> {
   const options = parseArguments(args);
 
   if (options.help) {
@@ -161,10 +166,7 @@ async function loadReviewInput(
   );
 
   if (options.filePath) {
-    const filePath = path.resolve(
-      process.cwd(),
-      options.filePath,
-    );
+    const filePath = path.resolve(process.cwd(), options.filePath);
 
     logDebug(options.debug, `Reading file: ${filePath}`);
 
@@ -173,8 +175,7 @@ async function loadReviewInput(
     try {
       source = await fs.readFile(filePath, "utf8");
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : String(error);
+      const message = error instanceof Error ? error.message : String(error);
 
       throw new Error(`Cannot read file "${filePath}": ${message}`);
     }
@@ -183,10 +184,7 @@ async function loadReviewInput(
       throw new Error(`File "${filePath}" is empty.`);
     }
 
-    logDebug(
-      options.debug,
-      `Loaded ${source.length} characters from file.`,
-    );
+    logDebug(options.debug, `Loaded ${source.length} characters from file.`);
 
     return {
       mode: "file",
@@ -202,28 +200,24 @@ async function loadReviewInput(
   let source: string;
 
   try {
-    const result = await execAsync(
-      "git diff --cached --no-ext-diff",
-      {
-        maxBuffer: 10 * 1024 * 1024,
-      },
-    );
+    const result = await execAsync("git diff --cached --no-ext-diff", {
+      maxBuffer: 10 * 1024 * 1024,
+    });
 
     source = result.stdout;
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : String(error);
+    const message = error instanceof Error ? error.message : String(error);
 
     throw new Error(
       `Could not retrieve staged Git changes. ` +
-      `Make sure you are inside a Git repository. Details: ${message}`,
+        `Make sure you are inside a Git repository. Details: ${message}`,
     );
   }
 
   if (!source.trim()) {
     throw new Error(
       "No staged changes to review. Stage your changes with " +
-      '"git add <file>", or use "--file filename".',
+        '"git add <file>", or use "--file filename".',
     );
   }
 
@@ -241,11 +235,293 @@ async function loadReviewInput(
   };
 }
 
+// ---------------------------------------------
+// Prompts for Reviewers
+// ---------------------------------------------
+const REVIEW_TOOLS: OpenAI.Chat.Completions.ChatCompletionTool[] = [
+  {
+    type: "function",
+    function: {
+      name: "read_file",
+      description:
+        "Read a project's source file with line numbers. " +
+        "Use start_line and end_line to inspect a specific section.",
+      parameters: {
+        type: "object",
+        properties: {
+          file_path: {
+            type: "string",
+            description: "Path to a file relative to the project directory.",
+          },
+          start_line: {
+            type: "integer",
+            minimum: 1,
+            description: "Optional first line to read, starting at 1.",
+          },
+          end_line: {
+            type: "integer",
+            minimum: 1,
+            description: "Optional last line to read, inclusive.",
+          },
+        },
+        required: ["file_path"],
+        additionalProperties: false,
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "ripgrep",
+      description:
+        "Search project files for text or a regular expression. " +
+        "Use this to find related code, usages, or potentially unsafe patterns.",
+      parameters: {
+        type: "object",
+        properties: {
+          search_pattern: {
+            type: "string",
+            description: "Text or regular expression to search for.",
+          },
+        },
+        required: ["search_pattern"],
+        additionalProperties: false,
+      },
+    },
+  },
+];
+
+const SECURITY_REVIEWER_PROMPT = `
+You are a senior application security auditor.
+
+Review the supplied code for security vulnerabilities, including:
+- Hardcoded credentials, API keys, and secrets
+- Injection vulnerabilities
+- Unsafe file, path, and command handling
+- Authentication and authorization weaknesses
+- Sensitive data exposure
+- Insecure error handling and unsafe dependencies where evidence is available
+
+Use read_file and ripgrep to inspect relevant code when needed.
+Do not report speculative issues as confirmed vulnerabilities.
+Only report actionable findings supported by code evidence.
+
+Return a JSON object with a "findings" array. Every finding must contain:
+- path: file path
+- line: one-based line number
+- severity: "info", "warn", or "critical"
+- category: "security", "style", "correctness", or "maintainability"
+- issue: specific explanation and practical fix
+
+Use "critical" only for serious, well-supported risks.
+Return an empty findings array if no actionable issues are found.
+`;
+
+const MAINTAINABILITY_REVIEWER_PROMPT = `
+You are a senior software engineer conducting a code quality review.
+
+Review the supplied code for:
+- Logic errors and incorrect behavior
+- Poor error handling
+- Duplication and unnecessary complexity
+- Confusing names or difficult-to-maintain structures
+- Fragile assumptions and edge cases
+- Style problems that materially affect readability or reliability
+
+Use read_file and ripgrep to inspect relevant code and usages when needed.
+Avoid subjective nitpicks and do not invent problems.
+Only report actionable findings supported by code evidence.
+
+Return a JSON object with a "findings" array. Every finding must contain:
+- path: file path
+- line: one-based line number
+- severity: "info", "warn", or "critical"
+- category: "security", "style", "correctness", or "maintainability"
+- issue: specific explanation and practical fix
+
+Use "critical" only for serious, well-supported issues.
+Return an empty findings array if no actionable issues are found.
+`;
+
+// ---------------------------------------------
+// Tool Execution
+// ---------------------------------------------
+async function executeReviewerTool(
+  toolName: string,
+  rawArguments: string,
+  debug: boolean,
+): Promise<string> {
+  logDebug(debug, `Tool call: ${toolName}`);
+  logDebug(debug, `Tool arguments: ${rawArguments}`);
+
+  let args: unknown;
+
+  try {
+    args = JSON.parse(rawArguments);
+  } catch {
+    return "Error: Tool arguments were not valid JSON.";
+  }
+
+  let result: string;
+
+  switch (toolName) {
+    case "read_file": {
+      const parsed = ReadFileArgsSchema.safeParse(args);
+
+      if (!parsed.success) {
+        return `Invalid read_file arguments: ${parsed.error.message}`;
+      }
+
+      result = await read_file({
+        file_path: parsed.data.file_path,
+        ...(parsed.data.start_line != null
+          ? { start_line: parsed.data.start_line }
+          : {}),
+        ...(parsed.data.end_line != null
+          ? { end_line: parsed.data.end_line }
+          : {}),
+      });
+      break;
+    }
+
+    case "ripgrep": {
+      const parsed = RipgrepArgsSchema.safeParse(args);
+
+      if (!parsed.success) {
+        return `Invalid ripgrep arguments: ${parsed.error.message}`;
+      }
+
+      result = await ripgrep(parsed.data);
+      break;
+    }
+
+    default:
+      return `Error: Unknown tool "${toolName}".`;
+  }
+
+  logDebug(debug, `Tool output (${toolName}):\n${result}`);
+  return result;
+}
+
+async function runReviewer(
+  reviewerName: string,
+  systemPrompt: string,
+  reviewInput: ReviewInput,
+): Promise<ReviewResult> {
+  const { debug, source, filePath } = reviewInput;
+
+  logDebug(debug, `${reviewerName}: started`);
+
+  const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
+    {
+      role: "system",
+      content: systemPrompt,
+    },
+    {
+      role: "user",
+      content: [
+        `Review mode: ${reviewInput.mode}`,
+        `Source path: ${filePath}`,
+        "",
+        "Review the following code or Git diff.",
+        "Use tools when additional context is needed.",
+        "Do not assume that a diff contains the entire file.",
+        "",
+        source,
+      ].join("\n"),
+    },
+  ];
+
+  const maxTurns = 8;
+
+  try {
+    for (let turn = 1; turn <= maxTurns; turn++) {
+      logDebug(debug, `${reviewerName}: model request ${turn}/${maxTurns}`);
+
+      const response = await openai.chat.completions.create({
+        model: REVIEWER_MODEL,
+        messages,
+        tools: REVIEW_TOOLS,
+        tool_choice: "auto",
+        temperature: 0,
+        response_format: { type: "json_object" },
+      });
+
+      const message = response.choices[0]?.message;
+
+      if (!message) {
+        throw new Error(`${reviewerName} returned an empty response.`);
+      }
+
+      messages.push(message);
+
+      if (message.tool_calls?.length) {
+        for (const toolCall of message.tool_calls) {
+          if (toolCall.type !== "function") continue;
+
+          const toolResult = await executeReviewerTool(
+            toolCall.function.name,
+            toolCall.function.arguments,
+            debug,
+          );
+
+          messages.push({
+            role: "tool",
+            tool_call_id: toolCall.id,
+            content: toolResult,
+          });
+        }
+
+        continue;
+      }
+
+      const rawContent = message.content;
+
+      if (!rawContent) {
+        throw new Error(`${reviewerName} returned no JSON content.`);
+      }
+
+      logDebug(
+        debug,
+        `${reviewerName} raw JSON before Judge:\n` +
+          JSON.stringify(JSON.parse(rawContent), null, 2),
+      );
+
+      const json: unknown = JSON.parse(rawContent);
+      const validated = ReviewResultSchema.safeParse(json);
+
+      if (!validated.success) {
+        throw new Error(
+          `${reviewerName} returned invalid findings:\n` +
+            validated.error.message,
+        );
+      }
+
+      logDebug(
+        debug,
+        `${reviewerName}: finished with ` +
+          `${validated.data.findings.length} finding(s)`,
+      );
+
+      return validated.data;
+    }
+
+    throw new Error(
+      `${reviewerName} exceeded the maximum of ${maxTurns} model requests.`,
+    );
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    logDebug(debug, `${reviewerName}: failed — ${message}`);
+    throw error;
+  }
+}
+
+// ---------------------------------------------
+// Main Function
+// ---------------------------------------------
 async function main(): Promise<void> {
   try {
-    const reviewInput = await loadReviewInput(
-      process.argv.slice(2),
-    );
+    const reviewInput = await loadReviewInput(process.argv.slice(2));
 
     if (!reviewInput) {
       return;
@@ -258,8 +534,7 @@ async function main(): Promise<void> {
     console.log(`Report destination: ${reviewInput.outputPath}`);
     console.log(`Debug mode: ${reviewInput.debug}`);
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : String(error);
+    const message = error instanceof Error ? error.message : String(error);
 
     console.error(`Error: ${message}`);
     process.exitCode = 1;

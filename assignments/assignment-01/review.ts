@@ -1,3 +1,6 @@
+// AIP444 Assignment 01
+// review.ts
+
 import OpenAI from "openai";
 import dotenv from "dotenv";
 import path from "node:path";

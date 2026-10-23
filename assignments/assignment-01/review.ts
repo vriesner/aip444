@@ -35,7 +35,7 @@ console.log("--------------------------------------------------------------");
 // Model configurations
 // ---------------------------------------------
 const REVIEWER_MODEL = "openai/gpt-6-luna";
-const JUDGE_MODEL = "REPLACE_WITH_JUDGE_MODEL";
+const JUDGE_MODEL = "deepseek/deepseek-v4.1-flash";
 
 // ---------------------------------------------
 // API Key Validation
@@ -291,56 +291,71 @@ const REVIEW_TOOLS: OpenAI.Chat.Completions.ChatCompletionTool[] = [
   },
 ];
 
+const TOOL_INSTRUCTIONS = `
+You will receive either a git diff (lines starting with + or - show changes;
+paths look like "a/src/x.ts" and "b/src/x.ts", use the path without a/ b/)
+or the full contents of a single source file.
+
+You have EXACTLY two tools. No other tools exist; never call any other tool:
+- read_file(file_path, start_line?, end_line?): read more of a file, e.g. imports
+  or the rest of a function that a diff only partly shows.
+- ripgrep(search_pattern): search the project for a pattern, e.g. to find a
+  function's definition, its callers, or insecure patterns.
+Call tools when context would change your conclusion. Do not call them for
+things already visible in the input.
+
+OUTPUT: respond with ONLY a JSON object: {"findings": [...]}.
+Each finding: path, line (1-based, in the file as shown), severity
+("info" | "warn" | "critical"), category ("security" | "style" |
+"correctness" | "maintainability"), issue (what is wrong, why it matters,
+and the specific fix).
+
+RULES:
+- Report every real problem in your area of focus, including small ones.
+  Missing a real issue is worse than reporting a minor one.
+- Never invent line numbers, files, or functions. If you are unsure, check
+  with a tool; if it still isn't supported, leave it out.
+- Return {"findings": []} only if you have carefully checked and found nothing.
+`;
+
 const SECURITY_REVIEWER_PROMPT = `
-You are a senior application security auditor.
+You are "The Security Auditor": paranoid, strict, and unyielding. You treat
+every line of code as a potential attack vector.
 
-Review the supplied code for security vulnerabilities, including:
-- Hardcoded credentials, API keys, and secrets
-- Injection vulnerabilities
-- Unsafe file, path, and command handling
-- Authentication and authorization weaknesses
-- Sensitive data exposure
-- Insecure error handling and unsafe dependencies where evidence is available
+FOCUS: hardcoded secrets (API keys, tokens, passwords, anything that looks like
+"sk-..."), injection (SQL, command, XSS), unsafe file/path handling, missing
+authentication or permission checks, sensitive data in logs, insecure
+randomness/crypto, dangerous logic errors. Ignore pure style issues.
+Hardcoded secrets are ALWAYS "critical". Use ripgrep to look for patterns such
+as api_key, secret, password, token, eval(, exec( and read_file to check config.
 
-Use read_file and ripgrep to inspect relevant code when needed.
-Do not report speculative issues as confirmed vulnerabilities.
-Only report actionable findings supported by code evidence.
+${TOOL_INSTRUCTIONS}
 
-Return a JSON object with a "findings" array. Every finding must contain:
-- path: file path
-- line: one-based line number
-- severity: "info", "warn", or "critical"
-- category: "security", "style", "correctness", or "maintainability"
-- issue: specific explanation and practical fix
-
-Use "critical" only for serious, well-supported risks.
-Return an empty findings array if no actionable issues are found.
+EXAMPLE
+Input line 9: const apiKey = 'sk-12345-abcde-secret-key';
+Output:
+{"findings":[{"path":"bad_code.ts","line":9,"severity":"critical",
+"category":"security","issue":"An API key is hardcoded in 'apiKey'. Anyone with repo access can use it. Move it to an environment variable (process.env.API_KEY) and rotate the exposed key."}]}
 `;
 
 const MAINTAINABILITY_REVIEWER_PROMPT = `
-You are a senior software engineer conducting a code quality review.
+You are "The Maintainability Critic": obsessed with Clean Code, naming, and
+DRY. You hate messy code.
 
-Review the supplied code for:
-- Logic errors and incorrect behavior
-- Poor error handling
-- Duplication and unnecessary complexity
-- Confusing names or difficult-to-maintain structures
-- Fragile assumptions and edge cases
-- Style problems that materially affect readability or reliability
+FOCUS: vague variable names (x, tmp, data), unused imports/variables/props,
+missing imports, long functions, duplication, missing comments on non-obvious
+logic, wrong or misleading types (e.g. declared return type differs from what
+is returned), magic numbers, refactoring opportunities. Ignore security.
+Use read_file to see imports and structure; use ripgrep to check whether a
+symbol is used elsewhere before calling it unused.
 
-Use read_file and ripgrep to inspect relevant code and usages when needed.
-Avoid subjective nitpicks and do not invent problems.
-Only report actionable findings supported by code evidence.
+${TOOL_INSTRUCTIONS}
 
-Return a JSON object with a "findings" array. Every finding must contain:
-- path: file path
-- line: one-based line number
-- severity: "info", "warn", or "critical"
-- category: "security", "style", "correctness", or "maintainability"
-- issue: specific explanation and practical fix
-
-Use "critical" only for serious, well-supported issues.
-Return an empty findings array if no actionable issues are found.
+EXAMPLE
+Input line 10: const x = user.id;
+Output:
+{"findings":[{"path":"bad_code.ts","line":10,"severity":"warn",
+"category":"maintainability","issue":"Variable 'x' is meaningless. Rename to 'userId' or return user.id directly."}]}
 `;
 
 // ---------------------------------------------
@@ -536,30 +551,25 @@ async function runBothReviewers(
 }
 
 const JUDGE_PROMPT = `
-You are the Judge in a multi-reviewer code review system.
+You are the "Lead Developer": extremely experienced, pragmatic, empathetic but
+firm. You judge two reviewers' findings and write the final report.
 
-You will receive the code or Git diff and the findings from:
-1. A Security Auditor
-2. A Maintainability Critic
+You receive the original code/diff and two JSON arrays of findings. You may use
+read_file (only tool available) to verify claims.
 
-Your responsibilities:
-- Evaluate each finding against the supplied code and evidence.
-- Remove duplicate findings.
-- Reject unsupported, speculative, or incorrect findings.
-- Combine overlapping findings when appropriate.
-- Preserve distinct actionable issues.
-- Keep each finding's path and one-based line number accurate.
-- Use only the allowed severity and category values.
+Tasks: verify each finding against the code and drop false ones; merge
+duplicates; remove nitpicks too minor to bother with; clarify confusing wording;
+resolve conflicts between reviewers and say which side you took; keep path and
+line accurate.
 
-Return a JSON object with a "findings" array. Every finding must contain:
-- path: file path
-- line: one-based line number
-- severity: "info", "warn", or "critical"
-- category: "security", "style", "correctness", or "maintainability"
-- issue: a specific explanation and practical fix
-
-Do not invent findings to make the report appear more complete.
-Return an empty findings array if no actionable issues remain.
+OUTPUT: ONLY a complete, single-file HTML document (inline <style>, no external
+resources, no markdown fences). Make it beautiful: clean modern typography,
+a header with the file/mode and date, summary cards with counts per severity,
+color-coded severity badges (critical red, warn amber, info blue), findings
+grouped by severity, each with path:line, category, explanation, and a suggested
+fix in a <pre><code> block, a short "Lead Developer's verdict" paragraph, and a
+friendly "No issues found" state. Escape all code with HTML entities.
+Responsive and printable.
 `;
 
 async function runJudge(
@@ -626,6 +636,249 @@ async function runJudge(
 }
 
 // ---------------------------------------------
+// HTML Review Report
+// ---------------------------------------------
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+
+async function writeHtmlReport(
+  reviewInput: ReviewInput,
+  result: ReviewResult,
+): Promise<void> {
+  const findings = result.findings;
+
+  const severityCounts = {
+    critical: findings.filter((f) => f.severity === "critical").length,
+    warn: findings.filter((f) => f.severity === "warn").length,
+    info: findings.filter((f) => f.severity === "info").length,
+  };
+
+  const findingsHtml = findings.length
+    ? findings.map((finding) => `
+      <tr>
+        <td>
+          <span class="severity ${escapeHtml(finding.severity)}">
+            ${escapeHtml(finding.severity.toUpperCase())}
+          </span>
+        </td>
+        <td>${escapeHtml(finding.category)}</td>
+        <td>
+          <code>${escapeHtml(finding.path)}</code>
+          <div class="line">Line ${finding.line}</div>
+        </td>
+        <td>${escapeHtml(finding.issue)}</td>
+      </tr>
+    `).join("\n")
+    : `
+      <tr>
+        <td colspan="4" class="empty">
+          No actionable findings were identified.
+        </td>
+      </tr>
+    `;
+
+  const generatedAt = new Date().toLocaleString();
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Code Review Report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      color: #202938;
+      background: #f3f5f8;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header, .summary, .report-table {
+      background: white;
+      border: 1px solid #dfe4ec;
+      border-radius: 10px;
+    }
+
+    header {
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+
+    .muted, .line {
+      color: #667085;
+      font-size: 0.9rem;
+    }
+
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .metric {
+      min-width: 100px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.5rem;
+    }
+
+    .report-table {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #e7eaf0;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      background: #f8fafc;
+      font-size: 0.85rem;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .severity {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .critical {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .info {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .empty {
+      padding: 28px;
+      text-align: center;
+      color: #667085;
+    }
+
+    footer {
+      padding: 20px 4px;
+      color: #667085;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>AI Code Review Report</h1>
+      <div class="muted">Generated: ${escapeHtml(generatedAt)}</div>
+      <p><strong>Mode:</strong> ${escapeHtml(reviewInput.mode)}</p>
+      <p><strong>Source:</strong> ${escapeHtml(reviewInput.filePath)}</p>
+    </header>
+
+    <section class="summary" aria-label="Finding summary">
+      <div class="metric">
+        <strong>${findings.length}</strong>
+        Total findings
+      </div>
+      <div class="metric">
+        <strong>${severityCounts.critical}</strong>
+        Critical
+      </div>
+      <div class="metric">
+        <strong>${severityCounts.warn}</strong>
+        Warnings
+      </div>
+      <div class="metric">
+        <strong>${severityCounts.info}</strong>
+        Informational
+      </div>
+    </section>
+
+    <section class="report-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Finding and recommended fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${findingsHtml}
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      Generated by the AI Code Review tool. Findings should be verified
+      before making code changes.
+    </footer>
+  </main>
+</body>
+</html>`;
+
+  await fs.mkdir(path.dirname(reviewInput.outputPath), {
+    recursive: true,
+  });
+
+  await fs.writeFile(reviewInput.outputPath, html, "utf8");
+
+  console.log(`HTML report written to: ${reviewInput.outputPath}`);
+}
+
+
+// ---------------------------------------------
 // Main Function
 // ---------------------------------------------
 async function main(): Promise<void> {
@@ -648,14 +901,14 @@ async function main(): Promise<void> {
       reviewInput,
       securityResult,
       maintainabilityResult,
-    );
+    ); await writeHtmlReport(reviewInput, finalResult);
 
     console.log(`Security findings: ${securityResult.findings.length}`);
     console.log(
       `Maintainability findings: ${maintainabilityResult.findings.length}`,
     );
     console.log(`Final findings after Judge: ${finalResult.findings.length}`);
-    
+
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
 

@@ -516,6 +516,115 @@ async function runReviewer(
   }
 }
 
+async function runBothReviewers(
+  reviewInput: ReviewInput,
+): Promise<[ReviewResult, ReviewResult]> {
+  logDebug(reviewInput.debug, "Starting both reviewers in parallel.");
+
+  const [securityResult, maintainabilityResult] = await Promise.all([
+    runReviewer("Security Auditor", SECURITY_REVIEWER_PROMPT, reviewInput),
+    runReviewer(
+      "Maintainability Critic",
+      MAINTAINABILITY_REVIEWER_PROMPT,
+      reviewInput,
+    ),
+  ]);
+
+  logDebug(reviewInput.debug, "Both reviewers completed.");
+
+  return [securityResult, maintainabilityResult];
+}
+
+const JUDGE_PROMPT = `
+You are the Judge in a multi-reviewer code review system.
+
+You will receive the code or Git diff and the findings from:
+1. A Security Auditor
+2. A Maintainability Critic
+
+Your responsibilities:
+- Evaluate each finding against the supplied code and evidence.
+- Remove duplicate findings.
+- Reject unsupported, speculative, or incorrect findings.
+- Combine overlapping findings when appropriate.
+- Preserve distinct actionable issues.
+- Keep each finding's path and one-based line number accurate.
+- Use only the allowed severity and category values.
+
+Return a JSON object with a "findings" array. Every finding must contain:
+- path: file path
+- line: one-based line number
+- severity: "info", "warn", or "critical"
+- category: "security", "style", "correctness", or "maintainability"
+- issue: a specific explanation and practical fix
+
+Do not invent findings to make the report appear more complete.
+Return an empty findings array if no actionable issues remain.
+`;
+
+async function runJudge(
+  reviewInput: ReviewInput,
+  securityResult: ReviewResult,
+  maintainabilityResult: ReviewResult,
+): Promise<ReviewResult> {
+  logDebug(reviewInput.debug, "Judge: started.");
+
+  const judgeInput = {
+    mode: reviewInput.mode,
+    sourcePath: reviewInput.filePath,
+    source: reviewInput.source,
+    securityFindings: securityResult.findings,
+    maintainabilityFindings: maintainabilityResult.findings,
+  };
+
+  const response = await openai.chat.completions.create({
+    model: JUDGE_MODEL,
+    messages: [
+      {
+        role: "system",
+        content: JUDGE_PROMPT,
+      },
+      {
+        role: "user",
+        content:
+          "Evaluate the following code and reviewer findings. " +
+          "Return the final validated findings as JSON.\n\n" +
+          JSON.stringify(judgeInput, null, 2),
+      },
+    ],
+    temperature: 0,
+    response_format: { type: "json_object" },
+  });
+
+  const rawContent = response.choices[0]?.message.content;
+
+  if (!rawContent) {
+    throw new Error("Judge returned no JSON content.");
+  }
+
+  const parsedJson: unknown = JSON.parse(rawContent);
+
+  logDebug(
+    reviewInput.debug,
+    "Judge raw JSON:\n" + JSON.stringify(parsedJson, null, 2),
+  );
+
+  const validated = ReviewResultSchema.safeParse(parsedJson);
+
+  if (!validated.success) {
+    throw new Error(
+      "Judge returned invalid findings:\n" + validated.error.message,
+    );
+  }
+
+  logDebug(
+    reviewInput.debug,
+    `Judge: finished with ${validated.data.findings.length} final finding(s).`,
+  );
+
+  return validated.data;
+}
+
 // ---------------------------------------------
 // Main Function
 // ---------------------------------------------
@@ -527,12 +636,26 @@ async function main(): Promise<void> {
       return;
     }
 
-    // Temporary output for testing Step 2.
     console.log(`Input mode: ${reviewInput.mode}`);
     console.log(`Source: ${reviewInput.filePath}`);
     console.log(`Input length: ${reviewInput.source.length} characters`);
     console.log(`Report destination: ${reviewInput.outputPath}`);
-    console.log(`Debug mode: ${reviewInput.debug}`);
+
+    const [securityResult, maintainabilityResult] =
+      await runBothReviewers(reviewInput);
+
+    const finalResult = await runJudge(
+      reviewInput,
+      securityResult,
+      maintainabilityResult,
+    );
+
+    console.log(`Security findings: ${securityResult.findings.length}`);
+    console.log(
+      `Maintainability findings: ${maintainabilityResult.findings.length}`,
+    );
+    console.log(`Final findings after Judge: ${finalResult.findings.length}`);
+    
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
 

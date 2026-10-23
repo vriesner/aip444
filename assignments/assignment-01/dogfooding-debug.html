@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Review Report — assignments/assignment-01/README.md</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #14181f;
+    --ink-soft: #4b5563;
+    --ink-faint: #6b7280;
+    --line: #e3e6ea;
+    --critical: #c0392b;
+    --critical-bg: #fdecea;
+    --warn: #b06a00;
+    --warn-bg: #fff5e0;
+    --info: #1d5fbf;
+    --info-bg: #e8f1fd;
+    --accent: #2f3a4b;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 40px 20px 72px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  header.page {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 34px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.05);
+  }
+  header.page h1 {
+    margin: 0 0 6px;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .subtitle { color: var(--ink-soft); margin: 0 0 20px; font-size: 1rem; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    font-size: .88rem;
+    color: var(--ink-faint);
+  }
+  .meta span strong { color: var(--ink-soft); font-weight: 600; }
+  code, pre, .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  .meta code { font-size: .86rem; background: #f1f3f6; padding: 1px 6px; border-radius: 5px; color: var(--accent); }
+
+  h2.section {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--ink-faint);
+    margin: 40px 0 16px;
+    font-weight: 700;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .card.stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 18px 16px;
+    text-align: left;
+  }
+  .card.stat .num { font-size: 1.9rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+  .card.stat .label { font-size: .78rem; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-faint); margin-top: 6px; font-weight: 600; }
+  .stat.total .num { color: var(--accent); }
+  .stat.critical .num { color: var(--critical); }
+  .stat.warn .num { color: var(--warn); }
+  .stat.info .num { color: var(--info); }
+
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot.critical { background: var(--critical); }
+  .dot.warn { background: var(--warn); }
+  .dot.info { background: var(--info); }
+
+  article.finding {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.03);
+  }
+  article.finding.critical { border-left-color: var(--critical); }
+  article.finding.warn { border-left-color: var(--warn); }
+  article.finding.info { border-left-color: var(--info); }
+
+  .finding-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-bottom: 12px;
+  }
+  .badge {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.critical { background: var(--critical-bg); color: var(--critical); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.info { background: var(--info-bg); color: var(--info); }
+  .tag {
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    background: #f1f3f6;
+    border: 1px solid var(--line);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .loc {
+    font-size: .84rem;
+    color: var(--ink-soft);
+    background: #f1f3f6;
+    border-radius: 6px;
+    padding: 2px 8px;
+    word-break: break-all;
+  }
+  .finding h3 { margin: 0 0 8px; font-size: 1.02rem; line-height: 1.45; }
+  .finding p { margin: 0 0 12px; color: var(--ink-soft); }
+  .finding p:last-child { margin-bottom: 0; }
+  .fix-label {
+    font-size: .74rem;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    font-weight: 700;
+    color: var(--ink-faint);
+    margin: 0 0 6px;
+  }
+  pre {
+    margin: 0;
+    background: #1c2230;
+    color: #e7ecf3;
+    padding: 14px 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: .86rem;
+    line-height: 1.55;
+  }
+  pre code { white-space: pre; }
+
+  section.verdict {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-top: 18px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+  }
+  section.verdict h3 { margin: 22px 0 8px; font-size: 1rem; }
+  section.verdict h3:first-of-type { margin-top: 0; }
+  section.verdict p, section.verdict li { color: var(--ink-soft); }
+  section.verdict ul { margin: 8px 0 0; padding-left: 20px; }
+  section.verdict li { margin-bottom: 8px; }
+  .callout {
+    background: #f1f3f6;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0 0;
+    font-size: .93rem;
+    color: var(--ink-soft);
+  }
+  .empty {
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 26px;
+    text-align: center;
+    color: var(--ink-faint);
+  }
+  footer.page {
+    margin-top: 36px;
+    text-align: center;
+    font-size: .82rem;
+    color: var(--ink-faint);
+  }
+
+  @media (max-width: 720px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    header.page, section.verdict { padding: 22px 20px; }
+    body { padding: 22px 14px 56px; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 12pt; }
+    header.page, article.finding, section.verdict, .card.stat {
+      box-shadow: none;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    pre { background: #f1f3f6; color: #14181f; border: 1px solid var(--line); }
+    .cards { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <h1>Code Review Report</h1>
+    <p class="subtitle">Documentation review of the Assignment 01 CLI README — consistency between the docs and the tool's actual behaviour.</p>
+    <div class="meta">
+      <span><strong>Reviewed:</strong> <code>assignments/assignment-01/README.md</code></span>
+      <span><strong>Mode:</strong> git (staged changes)</span>
+      <span><strong>Date:</strong> 2026-10-23, 1:51:22 p.m.</span>
+    </div>
+  </header>
+
+  <h2 class="section">Summary</h2>
+  <div class="cards">
+    <div class="card stat total">
+      <div class="num">3</div>
+      <div class="label">Findings</div>
+    </div>
+    <div class="card stat critical">
+      <div class="num">0</div>
+      <div class="label">Critical</div>
+    </div>
+    <div class="card stat warn">
+      <div class="num">2</div>
+      <div class="label">Warn</div>
+    </div>
+    <div class="card stat info">
+      <div class="num">1</div>
+      <div class="label">Info</div>
+    </div>
+  </div>
+
+  <div class="group-title"><span class="dot critical"></span> Critical <span class="tag">0</span></div>
+  <div class="empty">No critical findings. Nothing here blocks the change.</div>
+
+  <div class="group-title"><span class="dot warn"></span> Warning <span class="tag">2</span></div>
+
+  <article class="finding warn">
+    <div class="finding-head">
+      <span class="badge warn">Warn</span>
+      <span class="tag">Correctness</span>
+      <span class="loc mono">assignments/assignment-01/README.md:20</span>
+    </div>
+    <h3>The docs say "the project's <code>.env</code>", but the tool reads the repository-root <code>.env</code></h3>
+    <p>
+      The README tells users to place <code>OPENROUTER_API_KEY</code> in "the project's <code>.env</code> file",
+      which reads naturally as <code>assignments/assignment-01/.env</code>. The script does something else:
+      <code>review.ts</code> resolves the file relative to its own location, so it loads the
+      <em>repository root</em> <code>.env</code>. A user who follows the README literally will create the
+      key in the wrong place and hit the startup error.
+    </p>
+    <p class="fix-label">Suggested fix — make the location explicit in the Requirements section</p>
+    <pre><code>- An OpenRouter API key configured as `OPENROUTER_API_KEY` in the project's `.env` file
++ An OpenRouter API key configured as `OPENROUTER_API_KEY` in the
++ repository-root `.env` file (the script resolves `../../.env`
++ relative to `review.ts`).</code></pre>
+  </article>
+
+  <article class="finding warn">
+    <div class="finding-head">
+      <span class="badge warn">Warn</span>
+      <span class="tag">Maintainability</span>
+      <span class="loc mono">assignments/assignment-01/README.md:22–24</span>
+    </div>
+    <h3>The Usage section never tells users to install dependencies first</h3>
+    <p>
+      Every command in the README is an <code>npx tsx …</code> invocation, but <code>review.ts</code> imports
+      <code>openai</code>, <code>dotenv</code> and <code>zod</code>. On a fresh clone these are not present, so the
+      documented commands fail immediately. The Requirements list mentions Node.js, npm and <code>tsx</code>, but
+      never says to run <code>npm install</code>. Add it as the first setup step, right where the README says to
+      run commands from the assignment directory.
+    </p>
+    <p class="fix-label">Suggested fix — add a setup step before the usage commands</p>
+    <pre><code>## Usage
+
+Run commands from the assignment directory.
+
+Install dependencies first:
+
+```powershell
+npm install
+```
+
+Review staged Git changes:</code></pre>
+  </article>
+
+  <div class="group-title"><span class="dot info"></span> Info <span class="tag">1</span></div>
+
+  <article class="finding info">
+    <div class="finding-head">
+      <span class="badge info">Info</span>
+      <span class="tag">Style</span>
+      <span class="loc mono">assignments/assignment-01/README.md:58</span>
+    </div>
+    <h3>File has no trailing newline</h3>
+    <p>
+      The staged diff ends with <code>\ No newline at end of file</code>. Appending a final newline keeps the
+      Markdown consistent with the rest of the repository and avoids noisy future diffs.
+    </p>
+    <p class="fix-label">Suggested fix</p>
+    <pre><code># Ensure the last line ends with a newline (POSIX convention):
+printf '\n' &gt;&gt; assignments/assignment-01/README.md</code></pre>
+  </article>
+
+  <h2 class="section">Lead Developer's Verdict</h2>
+  <section class="verdict">
+    <p>
+      This is a clean, well-structured README for a new file — the Security Auditor returned nothing, and rightly
+      so: there is no code here, no secrets, and no injection surface. The Maintainability Critic's two warnings
+      are both real and both about the same underlying thing: <strong>the docs don't quite match the tool</strong>.
+      That is a documentation accuracy problem, not a design problem, and it's cheap to fix.
+    </p>
+
+    <h3>Fix first</h3>
+    <ul>
+      <li>
+        <strong>The <code>.env</code> path (README:20).</strong> Highest impact, lowest effort — one sentence.
+        I verified the claim in the source rather than taking it on faith: <code>review.ts:23–25</code> calls
+        <code>dotenv.config({ path: path.resolve(__dirname, "../../.env") })</code>, and line 45 even prints
+        <code>"Error: OPENROUTER_API_KEY not found in ../../.env"</code>. So the key must live at the repository
+        root, and the README should say so. The script's clear failure message softens the blow, but the doc
+        should still be corrected.
+      </li>
+      <li>
+        <strong>The missing <code>npm install</code> step (README:22–24).</strong> Also a one-line addition.
+        Anyone cloning this fresh will otherwise hit module-not-found errors on the very first command.
+      </li>
+      <li>
+        <strong>Trailing newline (README:58).</strong> Trivial; fold it into the same commit and move on.
+      </li>
+    </ul>
+
+    <h3>Edits I made to the findings</h3>
+    <ul>
+      <li>
+        <strong>Verified, then kept</strong> the <code>.env</code> finding. It is the only claim here that
+        depended on reading another file, so I checked <code>review.ts</code> directly; it holds.
+      </li>
+      <li>
+        <strong>Corrected a line number.</strong> The dependency-install finding pointed at line 25, which is a
+        blank line. I re-anchored it to lines 22–24 (the <code>## Usage</code> heading and its "run commands from
+        the assignment directory" instruction), which is where the setup step belongs.
+      </li>
+      <li>
+        <strong>No merges or removals.</strong> The three findings describe three distinct problems and none were
+        hallucinations or nitpicks below the reporting threshold. The severity split (warn/warn/info) is
+        appropriate as submitted — nothing here rises to critical.
+      </li>
+    </ul>
+
+    <div class="callout">
+      <strong>Bottom line:</strong> Mergeable once the two wording fixes land. None of these findings should
+      hold up the change; they're a quick documentation tidy-up, not a rewrite.
+    </div>
+  </section>
+
+  <footer class="page">Generated by the AI Code Review CLI · Judge: Lead Developer</footer>
+
+</div>
+</body>
+</html>

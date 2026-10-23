@@ -14,7 +14,7 @@ import {
   ReadFileArgsSchema,
   RipgrepArgsSchema,
   ReviewResultSchema,
-  type Finding,
+  REVIEW_JSON_SCHEMA,
   type ReviewResult,
 } from "./schemas.js";
 
@@ -24,12 +24,11 @@ dotenv.config({
   path: path.resolve(__dirname, "../../.env"),
 });
 
-console.log("AIP444 Fall 2026 - Assignment 01");
-console.log("Victoria Friesner - 116534249");
-console.log(
-  `Run Date: ${new Date().toISOString().replace("T", " ").substring(0, 19)}`,
-);
-console.log("--------------------------------------------------------------");
+const localTime = new Date().toLocaleString("sv-SE");
+console.error("AIP444 Fall 2026 - Assignment 01");
+console.error("Victoria Friesner - 116534249");
+console.error(`Run Date: ${localTime}`);
+console.error("--------------------------------------------------------------");
 
 // ---------------------------------------------
 // Model configurations
@@ -53,6 +52,7 @@ if (!OPENROUTER_API_KEY) {
 const openai = new OpenAI({
   baseURL: "https://openrouter.ai/api/v1",
   apiKey: OPENROUTER_API_KEY,
+  maxRetries: 0, // we handle retries ourselves in withRetry()
 });
 
 // ---------------------------------------------
@@ -68,9 +68,7 @@ type ReviewInput = {
 };
 
 function logDebug(enabled: boolean, message: string): void {
-  if (enabled) {
-    console.error(`[Debug] ${message}`);
-  }
+  if (enabled) console.error(message);
 }
 
 function printUsage(): void {
@@ -150,6 +148,125 @@ function parseArguments(args: string[]): {
 }
 
 // ---------------------------------------------
+// Retry with exponential backoff
+// ---------------------------------------------
+const MAX_ATTEMPTS = 5;
+
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+function retryAfterMs(err: unknown): number | undefined {
+  const h = (err as { headers?: unknown }).headers;
+  let value: string | null | undefined;
+  if (h && typeof (h as Headers).get === "function") {
+    value = (h as Headers).get("retry-after");
+  } else if (h) {
+    value = (h as Record<string, string>)["retry-after"];
+  }
+  const seconds = Number(value);
+  return Number.isFinite(seconds) && seconds > 0 ? seconds * 1000 : undefined;
+}
+
+async function withRetry<T>(
+  tag: string,
+  debug: boolean,
+  fn: () => Promise<T>,
+): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      const e = err as { status?: number; message?: string };
+      const status = e.status;
+      // No status = connection error or timeout, which is also worth retrying.
+      const retryable =
+        status === undefined ||
+        status === 408 ||
+        status === 429 ||
+        status >= 500;
+
+      if (!retryable || attempt >= MAX_ATTEMPTS) {
+        throw new Error(
+          `[${tag}] API request failed after ${attempt} attempt(s) ` +
+            `(status ${status ?? "network error"}): ${e.message ?? String(err)}`,
+        );
+      }
+
+      const backoff = Math.min(30_000, 1000 * 2 ** (attempt - 1));
+      const delay = (retryAfterMs(err) ?? backoff) + Math.random() * 250;
+      logDebug(
+        debug,
+        `[${tag}] API error ${status ?? "network"}; ` +
+          `retry ${attempt}/${MAX_ATTEMPTS - 1} in ${Math.round(delay)}ms`,
+      );
+      await sleep(delay);
+    }
+  }
+}
+
+// ---------------------------------------------
+// Token usage and cost tracking
+// ---------------------------------------------
+type UsageTotals = {
+  requests: number;
+  prompt: number;
+  completion: number;
+  cost: number;
+};
+
+const usageByModel = new Map<string, UsageTotals>();
+
+function recordUsage(
+  tag: string,
+  debug: boolean,
+  model: string,
+  usage: OpenAI.CompletionUsage | undefined,
+): void {
+  const u = usage as (OpenAI.CompletionUsage & { cost?: number }) | undefined;
+  const prompt = u?.prompt_tokens ?? 0;
+  const completion = u?.completion_tokens ?? 0;
+  const cost = typeof u?.cost === "number" ? u.cost : 0;
+
+  const totals = usageByModel.get(model) ?? {
+    requests: 0,
+    prompt: 0,
+    completion: 0,
+    cost: 0,
+  };
+  totals.requests++;
+  totals.prompt += prompt;
+  totals.completion += completion;
+  totals.cost += cost;
+  usageByModel.set(model, totals);
+
+  logDebug(
+    debug,
+    `[${tag}] tokens: ${prompt} in / ${completion} out` +
+      (cost ? ` (cost $${cost.toFixed(6)})` : ""),
+  );
+}
+
+function logUsageSummary(debug: boolean): void {
+  if (!debug) return;
+  let total = 0;
+  logDebug(debug, "---------------- Usage summary ----------------");
+  for (const [model, t] of usageByModel) {
+    total += t.cost;
+    logDebug(
+      debug,
+      `${model}: ${t.requests} request(s), ${t.prompt} in / ` +
+        `${t.completion} out tokens, $${t.cost.toFixed(6)}`,
+    );
+  }
+  logDebug(debug, `Estimated total cost of this review: $${total.toFixed(6)}`);
+}
+
+// Extra OpenRouter request fields (not in the OpenAI SDK types, so they are
+// spread into the request to avoid excess-property errors).
+const OPENROUTER_EXTRAS = {
+  usage: { include: true }, // return the real cost in response.usage.cost
+};
+
+// ---------------------------------------------
 // Input Loading
 // ---------------------------------------------
 async function loadReviewInput(args: string[]): Promise<ReviewInput | null> {
@@ -160,14 +277,19 @@ async function loadReviewInput(args: string[]): Promise<ReviewInput | null> {
     return null;
   }
 
+  // Save the directory where the user ran the command.
+  // File Mode paths should be resolved relative to this directory.
+  const invocationDirectory = process.cwd();
   const outputPath = path.resolve(
     process.cwd(),
     options.outputPath ?? getDefaultOutputPath(),
   );
 
-  if (options.filePath) {
-    const filePath = path.resolve(process.cwd(), options.filePath);
+  const { stdout: root } = await execAsync("git rev-parse --show-toplevel");
+  process.chdir(root.trim());
 
+  if (options.filePath) {
+    const filePath = path.resolve(invocationDirectory, options.filePath);
     logDebug(options.debug, `Reading file: ${filePath}`);
 
     let source: string;
@@ -189,7 +311,7 @@ async function loadReviewInput(args: string[]): Promise<ReviewInput | null> {
     return {
       mode: "file",
       source,
-      filePath,
+      filePath: path.relative(process.cwd(), filePath),
       outputPath,
       debug: options.debug,
     };
@@ -200,9 +322,13 @@ async function loadReviewInput(args: string[]): Promise<ReviewInput | null> {
   let source: string;
 
   try {
-    const result = await execAsync("git diff --cached --no-ext-diff", {
-      maxBuffer: 10 * 1024 * 1024,
-    });
+    const result = await execAsync(
+      "git diff --cached --no-ext-diff --no-prefix",
+      {
+        cwd: root.trim(),
+        maxBuffer: 10 * 1024 * 1024,
+      },
+    );
 
     source = result.stdout;
   } catch (error) {
@@ -331,6 +457,9 @@ as api_key, secret, password, token, eval(, exec( and read_file to check config.
 
 ${TOOL_INSTRUCTIONS}
 
+Before finalizing, you MUST run at least one ripgrep search for secret patterns, 
+and use read_file to confirm the line number of anything you report.
+
 EXAMPLE
 Input line 9: const apiKey = 'sk-12345-abcde-secret-key';
 Output:
@@ -362,12 +491,12 @@ Output:
 // Tool Execution
 // ---------------------------------------------
 async function executeReviewerTool(
+  tag: string, // "Security", "Maintainability", "Judge"
   toolName: string,
   rawArguments: string,
   debug: boolean,
 ): Promise<string> {
-  logDebug(debug, `Tool call: ${toolName}`);
-  logDebug(debug, `Tool arguments: ${rawArguments}`);
+  logDebug(debug, `[${tag}] Calling ${toolName}(${rawArguments})`);
 
   let args: unknown;
 
@@ -414,7 +543,12 @@ async function executeReviewerTool(
       return `Error: Unknown tool "${toolName}".`;
   }
 
-  logDebug(debug, `Tool output (${toolName}):\n${result}`);
+  const preview = result.split("\n").slice(0, 15).join("\n");
+  logDebug(
+    debug,
+    `[Tool] ${toolName} returned ${result.length} chars, ` +
+      `${result.split("\n").length} lines:\n${preview}`,
+  );
   return result;
 }
 
@@ -425,13 +559,10 @@ async function runReviewer(
 ): Promise<ReviewResult> {
   const { debug, source, filePath } = reviewInput;
 
-  logDebug(debug, `${reviewerName}: started`);
+  logDebug(debug, `[${reviewerName}] started`);
 
   const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
-    {
-      role: "system",
-      content: systemPrompt,
-    },
+    { role: "system", content: systemPrompt },
     {
       role: "user",
       content: [
@@ -449,86 +580,88 @@ async function runReviewer(
 
   const maxTurns = 8;
 
-  try {
-    for (let turn = 1; turn <= maxTurns; turn++) {
-      logDebug(debug, `${reviewerName}: model request ${turn}/${maxTurns}`);
+  for (let turn = 1; turn <= maxTurns; turn++) {
+    logDebug(debug, `[${reviewerName}] model request ${turn}/${maxTurns}`);
 
-      const response = await openai.chat.completions.create({
+    const response = await withRetry(reviewerName, debug, () =>
+      openai.chat.completions.create({
         model: REVIEWER_MODEL,
         messages,
         tools: REVIEW_TOOLS,
         tool_choice: "auto",
         temperature: 0,
-        response_format: { type: "json_object" },
-      });
+        response_format: {
+          type: "json_schema",
+          json_schema: REVIEW_JSON_SCHEMA,
+        },
+        ...OPENROUTER_EXTRAS,
+      }),
+    );
+    recordUsage(reviewerName, debug, REVIEWER_MODEL, response.usage);
 
-      const message = response.choices[0]?.message;
-
-      if (!message) {
-        throw new Error(`${reviewerName} returned an empty response.`);
-      }
-
-      messages.push(message);
-
-      if (message.tool_calls?.length) {
-        for (const toolCall of message.tool_calls) {
-          if (toolCall.type !== "function") continue;
-
-          const toolResult = await executeReviewerTool(
-            toolCall.function.name,
-            toolCall.function.arguments,
-            debug,
-          );
-
-          messages.push({
-            role: "tool",
-            tool_call_id: toolCall.id,
-            content: toolResult,
-          });
-        }
-
-        continue;
-      }
-
-      const rawContent = message.content;
-
-      if (!rawContent) {
-        throw new Error(`${reviewerName} returned no JSON content.`);
-      }
-
-      logDebug(
-        debug,
-        `${reviewerName} raw JSON before Judge:\n` +
-          JSON.stringify(JSON.parse(rawContent), null, 2),
-      );
-
-      const json: unknown = JSON.parse(rawContent);
-      const validated = ReviewResultSchema.safeParse(json);
-
-      if (!validated.success) {
-        throw new Error(
-          `${reviewerName} returned invalid findings:\n` +
-            validated.error.message,
-        );
-      }
-
-      logDebug(
-        debug,
-        `${reviewerName}: finished with ` +
-          `${validated.data.findings.length} finding(s)`,
-      );
-
-      return validated.data;
+    const message = response.choices[0]?.message;
+    if (!message) {
+      throw new Error(`[${reviewerName}] returned an empty response.`);
     }
 
-    throw new Error(
-      `${reviewerName} exceeded the maximum of ${maxTurns} model requests.`,
+    messages.push(message);
+
+    if (message.tool_calls?.length) {
+      for (const toolCall of message.tool_calls) {
+        if (toolCall.type !== "function") continue;
+
+        const toolResult = await executeReviewerTool(
+          reviewerName,
+          toolCall.function.name,
+          toolCall.function.arguments,
+          debug,
+        );
+
+        messages.push({
+          role: "tool",
+          tool_call_id: toolCall.id,
+          content: toolResult,
+        });
+      }
+      continue;
+    }
+
+    const rawContent = message.content;
+    if (!rawContent) {
+      throw new Error(`[${reviewerName}] returned no JSON content.`);
+    }
+
+    let json: unknown;
+    try {
+      json = JSON.parse(rawContent);
+    } catch {
+      throw new Error(
+        `[${reviewerName}] returned invalid JSON: ${rawContent.slice(0, 200)}`,
+      );
+    }
+
+    logDebug(
+      debug,
+      `[${reviewerName}] raw JSON before Judge:\n${JSON.stringify(json, null, 2)}`,
     );
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    logDebug(debug, `${reviewerName}: failed — ${message}`);
-    throw error;
+
+    const validated = ReviewResultSchema.safeParse(json);
+    if (!validated.success) {
+      throw new Error(
+        `[${reviewerName}] returned invalid findings:\n${validated.error.message}`,
+      );
+    }
+
+    logDebug(
+      debug,
+      `[${reviewerName}] finished with ${validated.data.findings.length} finding(s)`,
+    );
+    return validated.data;
   }
+
+  throw new Error(
+    `[${reviewerName}] exceeded the maximum of ${maxTurns} model requests.`,
+  );
 }
 
 async function runBothReviewers(
@@ -551,33 +684,63 @@ async function runBothReviewers(
 }
 
 const JUDGE_PROMPT = `
-You are the "Lead Developer": extremely experienced, pragmatic, empathetic but
-firm. You judge two reviewers' findings and write the final report.
+You are the "Lead Developer" (the Judge): extremely experienced, pragmatic,
+empathetic but firm. You are interested in moving the project forward.
 
-You receive the original code/diff and two JSON arrays of findings. You may use
-read_file (only tool available) to verify claims.
+You receive the original code or git diff, plus two JSON arrays of findings:
+one from a Security Auditor and one from a Maintainability Critic.
+You have exactly ONE tool: read_file(file_path, start_line?, end_line?).
+Use it only when you need to verify a claim. No other tools exist.
 
-Tasks: verify each finding against the code and drop false ones; merge
-duplicates; remove nitpicks too minor to bother with; clarify confusing wording;
-resolve conflicts between reviewers and say which side you took; keep path and
-line accurate.
+YOUR TASKS
+- Review and qualify: check every finding against the code; remove false ones.
+- De-duplicate: merge findings that describe the same problem.
+- Filter: drop hallucinations, bad advice, and nitpicks too minor to bother with.
+- Clarify: rewrite confusing wording.
+- Resolve conflicts: if reviewers disagree, decide, and say why.
+- Keep path and line numbers accurate.
+- Before accepting any claim that something is unused or never called, verify it 
+with read_file.
 
-OUTPUT: ONLY a complete, single-file HTML document (inline <style>, no external
-resources, no markdown fences). Make it beautiful: clean modern typography,
-a header with the file/mode and date, summary cards with counts per severity,
-color-coded severity badges (critical red, warn amber, info blue), findings
-grouped by severity, each with path:line, category, explanation, and a suggested
-fix in a <pre><code> block, a short "Lead Developer's verdict" paragraph, and a
-friendly "No issues found" state. Escape all code with HTML entities.
-Responsive and printable.
+OUTPUT
+Respond with ONLY one complete HTML document: <!DOCTYPE html> through </html>.
+No markdown fences, no commentary before or after. All CSS in one inline
+<style> tag. No external resources, fonts, scripts, or images.
+
+DESIGN GUIDANCE (make it beautiful)
+- Modern system font stack, generous spacing, max-width ~960px, centered.
+- Header: title, reviewed file/mode, date.
+- Summary cards: total findings and counts for critical / warn / info.
+- Findings grouped by severity (critical first). Each is a card with a
+  color-coded badge (critical red, warn amber, info blue), path:line in
+  monospace, category tag, a clear explanation, and a suggested fix in a
+  <pre><code> block.
+- A short "Lead Developer's Verdict" section: overall assessment, what to fix
+  first, and any findings you removed or merged and why.
+- A friendly "No issues found" state if nothing remains.
+- Responsive and print-friendly.
+- Escape code in HTML entities (&lt; &gt; &amp;).
 `;
+
+const JUDGE_TOOLS = REVIEW_TOOLS.filter(
+  (t) => t.type === "function" && t.function.name === "read_file",
+);
+
+function stripCodeFence(text: string): string {
+  return text
+    .trim()
+    .replace(/^```(?:html)?\s*/i, "")
+    .replace(/\s*```$/, "")
+    .trim();
+}
 
 async function runJudge(
   reviewInput: ReviewInput,
   securityResult: ReviewResult,
   maintainabilityResult: ReviewResult,
-): Promise<ReviewResult> {
-  logDebug(reviewInput.debug, "Judge: started.");
+): Promise<string> {
+  const { debug } = reviewInput;
+  logDebug(debug, "[Judge] started");
 
   const judgeInput = {
     mode: reviewInput.mode,
@@ -585,298 +748,84 @@ async function runJudge(
     source: reviewInput.source,
     securityFindings: securityResult.findings,
     maintainabilityFindings: maintainabilityResult.findings,
+    reportDate: new Date().toLocaleString(),
   };
 
-  const response = await openai.chat.completions.create({
-    model: JUDGE_MODEL,
-    messages: [
-      {
-        role: "system",
-        content: JUDGE_PROMPT,
-      },
-      {
-        role: "user",
-        content:
-          "Evaluate the following code and reviewer findings. " +
-          "Return the final validated findings as JSON.\n\n" +
-          JSON.stringify(judgeInput, null, 2),
-      },
-    ],
-    temperature: 0,
-    response_format: { type: "json_object" },
-  });
+  const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
+    { role: "system", content: JUDGE_PROMPT },
+    {
+      role: "user",
+      content:
+        "Evaluate this code and the reviewer findings, then write the final HTML report.\n\n" +
+        JSON.stringify(judgeInput, null, 2),
+    },
+  ];
 
-  const rawContent = response.choices[0]?.message.content;
+  const maxTurns = 6;
 
-  if (!rawContent) {
-    throw new Error("Judge returned no JSON content.");
-  }
+  for (let turn = 1; turn <= maxTurns; turn++) {
+    logDebug(debug, `[Judge] model request ${turn}/${maxTurns}`);
 
-  const parsedJson: unknown = JSON.parse(rawContent);
-
-  logDebug(
-    reviewInput.debug,
-    "Judge raw JSON:\n" + JSON.stringify(parsedJson, null, 2),
-  );
-
-  const validated = ReviewResultSchema.safeParse(parsedJson);
-
-  if (!validated.success) {
-    throw new Error(
-      "Judge returned invalid findings:\n" + validated.error.message,
+    const response = await withRetry("Judge", debug, () =>
+      openai.chat.completions.create({
+        model: JUDGE_MODEL,
+        messages,
+        tools: JUDGE_TOOLS,
+        tool_choice: "auto",
+        temperature: 0.2,
+        ...OPENROUTER_EXTRAS,
+      }),
     );
+    recordUsage("Judge", debug, JUDGE_MODEL, response.usage);
+
+    const message = response.choices[0]?.message;
+    if (!message) throw new Error("[Judge] returned an empty response.");
+
+    messages.push(message);
+
+    if (message.tool_calls?.length) {
+      for (const toolCall of message.tool_calls) {
+        if (toolCall.type !== "function") continue;
+        const toolResult = await executeReviewerTool(
+          "Judge", // <-- tag was missing
+          toolCall.function.name,
+          toolCall.function.arguments,
+          debug,
+        );
+        messages.push({
+          role: "tool",
+          tool_call_id: toolCall.id,
+          content: toolResult,
+        });
+      }
+      continue;
+    }
+
+    if (!message.content) throw new Error("Judge returned no HTML.");
+
+    const html = stripCodeFence(message.content);
+    if (!/<html[\s>]/i.test(html)) {
+      throw new Error("Judge output did not look like an HTML document.");
+    }
+
+    logDebug(debug, `[Judge] finished (${html.length} characters of HTML)`);
+    return html;
   }
 
-  logDebug(
-    reviewInput.debug,
-    `Judge: finished with ${validated.data.findings.length} final finding(s).`,
-  );
-
-  return validated.data;
+  throw new Error(`Judge exceeded the maximum of ${maxTurns} model requests.`);
 }
 
 // ---------------------------------------------
 // HTML Review Report
 // ---------------------------------------------
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-
 async function writeHtmlReport(
   reviewInput: ReviewInput,
-  result: ReviewResult,
+  html: string,
 ): Promise<void> {
-  const findings = result.findings;
-
-  const severityCounts = {
-    critical: findings.filter((f) => f.severity === "critical").length,
-    warn: findings.filter((f) => f.severity === "warn").length,
-    info: findings.filter((f) => f.severity === "info").length,
-  };
-
-  const findingsHtml = findings.length
-    ? findings.map((finding) => `
-      <tr>
-        <td>
-          <span class="severity ${escapeHtml(finding.severity)}">
-            ${escapeHtml(finding.severity.toUpperCase())}
-          </span>
-        </td>
-        <td>${escapeHtml(finding.category)}</td>
-        <td>
-          <code>${escapeHtml(finding.path)}</code>
-          <div class="line">Line ${finding.line}</div>
-        </td>
-        <td>${escapeHtml(finding.issue)}</td>
-      </tr>
-    `).join("\n")
-    : `
-      <tr>
-        <td colspan="4" class="empty">
-          No actionable findings were identified.
-        </td>
-      </tr>
-    `;
-
-  const generatedAt = new Date().toLocaleString();
-
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Code Review Report</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        sans-serif;
-      color: #202938;
-      background: #f3f5f8;
-    }
-
-    body {
-      margin: 0;
-      padding: 32px 16px;
-    }
-
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    header, .summary, .report-table {
-      background: white;
-      border: 1px solid #dfe4ec;
-      border-radius: 10px;
-    }
-
-    header {
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 1.8rem;
-    }
-
-    .muted, .line {
-      color: #667085;
-      font-size: 0.9rem;
-    }
-
-    .summary {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
-    }
-
-    .metric {
-      min-width: 100px;
-    }
-
-    .metric strong {
-      display: block;
-      font-size: 1.5rem;
-    }
-
-    .report-table {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    th, td {
-      padding: 14px 16px;
-      text-align: left;
-      vertical-align: top;
-      border-bottom: 1px solid #e7eaf0;
-      overflow-wrap: anywhere;
-    }
-
-    th {
-      background: #f8fafc;
-      font-size: 0.85rem;
-    }
-
-    tr:last-child td {
-      border-bottom: 0;
-    }
-
-    code {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    .severity {
-      display: inline-block;
-      padding: 4px 8px;
-      border-radius: 5px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .critical {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .warn {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .info {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .empty {
-      padding: 28px;
-      text-align: center;
-      color: #667085;
-    }
-
-    footer {
-      padding: 20px 4px;
-      color: #667085;
-      font-size: 0.85rem;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <header>
-      <h1>AI Code Review Report</h1>
-      <div class="muted">Generated: ${escapeHtml(generatedAt)}</div>
-      <p><strong>Mode:</strong> ${escapeHtml(reviewInput.mode)}</p>
-      <p><strong>Source:</strong> ${escapeHtml(reviewInput.filePath)}</p>
-    </header>
-
-    <section class="summary" aria-label="Finding summary">
-      <div class="metric">
-        <strong>${findings.length}</strong>
-        Total findings
-      </div>
-      <div class="metric">
-        <strong>${severityCounts.critical}</strong>
-        Critical
-      </div>
-      <div class="metric">
-        <strong>${severityCounts.warn}</strong>
-        Warnings
-      </div>
-      <div class="metric">
-        <strong>${severityCounts.info}</strong>
-        Informational
-      </div>
-    </section>
-
-    <section class="report-table">
-      <table>
-        <thead>
-          <tr>
-            <th>Severity</th>
-            <th>Category</th>
-            <th>Location</th>
-            <th>Finding and recommended fix</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${findingsHtml}
-        </tbody>
-      </table>
-    </section>
-
-    <footer>
-      Generated by the AI Code Review tool. Findings should be verified
-      before making code changes.
-    </footer>
-  </main>
-</body>
-</html>`;
-
-  await fs.mkdir(path.dirname(reviewInput.outputPath), {
-    recursive: true,
-  });
-
+  await fs.mkdir(path.dirname(reviewInput.outputPath), { recursive: true });
   await fs.writeFile(reviewInput.outputPath, html, "utf8");
-
   console.log(`HTML report written to: ${reviewInput.outputPath}`);
 }
-
 
 // ---------------------------------------------
 // Main Function
@@ -889,26 +838,26 @@ async function main(): Promise<void> {
       return;
     }
 
-    console.log(`Input mode: ${reviewInput.mode}`);
-    console.log(`Source: ${reviewInput.filePath}`);
-    console.log(`Input length: ${reviewInput.source.length} characters`);
-    console.log(`Report destination: ${reviewInput.outputPath}`);
+    console.error(`Input mode: ${reviewInput.mode}`);
+    console.error(`Source: ${reviewInput.filePath}`);
+    console.error(`Input length: ${reviewInput.source.length} characters`);
+    console.error(`Report destination: ${reviewInput.outputPath}`);
 
     const [securityResult, maintainabilityResult] =
       await runBothReviewers(reviewInput);
 
-    const finalResult = await runJudge(
+    const finalHtml = await runJudge(
       reviewInput,
       securityResult,
       maintainabilityResult,
-    ); await writeHtmlReport(reviewInput, finalResult);
+    );
+    await writeHtmlReport(reviewInput, finalHtml);
 
-    console.log(`Security findings: ${securityResult.findings.length}`);
-    console.log(
+    console.error(`Security findings: ${securityResult.findings.length}`);
+    console.error(
       `Maintainability findings: ${maintainabilityResult.findings.length}`,
     );
-    console.log(`Final findings after Judge: ${finalResult.findings.length}`);
-
+    logUsageSummary(reviewInput.debug);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
 

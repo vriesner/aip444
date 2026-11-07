@@ -2,6 +2,36 @@
 // utils.ts
 
 import { readFile } from "fs/promises";
+import dotenv from "dotenv";
+import OpenAI from "openai";
+import path from "path";
+
+// Load environment variables
+dotenv.config({
+  path: path.resolve(__dirname, "../../.env"),
+});
+
+// Model and search configuration
+const EMBEDDING_MODEL = "openai/text-embedding-3-small";
+const MIN_SIMILARITY_SCORE = 0.17;
+const MAX_RESULTS = 5;
+const CANDIDATE_LIMIT = 20;
+
+// OpenRouter SDK initialization
+const client = new OpenAI({
+  apiKey: process.env.OPENROUTER_API_KEY,
+  baseURL: "https://openrouter.ai/api/v1",
+});
+
+// Generate an embedding for the search query
+async function generateQueryEmbedding(query: string): Promise<number[]> {
+  const response = await client.embeddings.create({
+    model: EMBEDDING_MODEL,
+    input: query,
+  });
+
+  return response.data[0].embedding;
+}
 
 export interface Product {
   id: number;
@@ -136,4 +166,53 @@ export async function loadDatabase(): Promise<ProductEntry[]> {
     product,
     embedding: vectors[index],
   }));
+}
+
+// ---------------------------------------------
+// Search the product database
+// ---------------------------------------------
+export async function searchProducts(
+  query: string,
+  database: Awaited<ReturnType<typeof loadDatabase>>,
+  minScore: number = MIN_SIMILARITY_SCORE,
+) {
+  // 1. Generate the query embedding
+  const queryEmbedding = await generateQueryEmbedding(query);
+
+  // 2. Calculate similarity against every product
+  const results = database.map((entry) => ({
+    ...entry,
+    similarityScore: dotProduct(queryEmbedding, entry.embedding),
+  }));
+
+  // 3. Sort from highest similarity to lowest
+  results.sort((a, b) => b.similarityScore - a.similarityScore);
+
+  /**
+  // TEMPORARY: Inspect the top three vector matches before filtering
+  console.log("\nTop 3 vector matches (before threshold):");
+
+  results.slice(0, 3).forEach((result, index) => {
+    console.log(
+      `${index + 1}. ${result.product.title} - ` +
+        `Score: ${result.similarityScore.toFixed(4)}`,
+    );
+  });
+   */
+
+  // 4. Remove results below the minimum similarity threshold
+  const filteredResults = results.filter(
+    (result) => result.similarityScore >= minScore,
+  );
+
+  // 5. Retrieve the top 20 candidates
+  const candidates = filteredResults.slice(0, CANDIDATE_LIMIT);
+
+  // 6. Return an empty array if no candidates were found
+  if (candidates.length === 0) {
+    return [];
+  }
+
+  // 7. Rerank candidates and return the top five
+  return await rerankResults(query, candidates, MAX_RESULTS);
 }

@@ -19,8 +19,66 @@ export interface ProductEntry {
     embedding: number[];
 }
 
+// A product with its original vector similarity and reranking scores
+export interface RerankedProduct {
+    product: Product;
+    embedding: number[];
+    similarityScore: number;
+    rerankScore: number;
+}
+
 export function serializeProduct(product: Product): string {
     return `Title: ${product.title} | Category: ${product.category} | Description: ${product.description} | Tags: ${product.tags.join(", ")} | Brand: ${product.brand ?? "Unknown"}`;
+}
+
+// ---------------------------------------------
+// Rerank search candidates using OpenRouter
+// ---------------------------------------------
+export async function rerankResults(
+    query: string,
+    candidates: (ProductEntry & { similarityScore: number })[],
+    topN: number = 5
+): Promise<(ProductEntry & { similarityScore: number; rerankScore: number })[]> {
+
+    // Convert candidate products into document strings
+    const documents = candidates.map(candidate =>
+        serializeProduct(candidate.product)
+    );
+
+    // Send the query and documents to OpenRouter
+    const response = await fetch("https://openrouter.ai/api/v1/rerank", {
+        method: "POST",
+        headers: {
+            Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            model: "cohere/rerank-4-pro",
+            query,
+            documents,
+            top_n: topN
+        })
+    });
+
+    // Check whether the API request succeeded
+    if (!response.ok) {
+        const error = await response.text();
+        throw new Error(`Reranking failed (${response.status}): ${error}`);
+    }
+
+    // Read the reranking response
+    const data: {
+        results: {
+            index: number;
+            relevance_score: number;
+        }[];
+    } = await response.json();
+
+    // Attach the reranking score to each matching product
+    return data.results.map(result => ({
+        ...candidates[result.index],
+        rerankScore: result.relevance_score
+    }));
 }
 
 // ---------------------------------------------

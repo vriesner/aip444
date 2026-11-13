@@ -1,4 +1,4 @@
-// AIP444 Lab-06
+// AIP444 Lab-07
 // search.ts
 
 import { createInterface } from "readline/promises";

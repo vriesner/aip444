@@ -1,4 +1,4 @@
-// AIP444 Lab-06
+// AIP444 Lab-07
 // indexer.ts
 
 import dotenv from "dotenv";

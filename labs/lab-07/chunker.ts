@@ -1,4 +1,4 @@
-// AIP444NBB lab07
+// AIP444 Lab-07
 // chunker.ts
 
 export interface Chunk {

@@ -9,7 +9,7 @@ import { ChromaClient, type EmbeddingFunction } from "chromadb";
 dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 
 export const EMBEDDING_MODEL = "openai/text-embedding-3-small";
-export const RERANK_MODEL = "cohere/rerank-v3.5"; // Part 3 of the lab uses this one
+export const RERANK_MODEL = "cohere/rerank-v3.5";
 export const CHAT_MODEL = "google/gemini-3.1-flash-lite-preview";
 export const COLLECTION_NAME = "node-docs";
 

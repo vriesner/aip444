@@ -37,6 +37,7 @@ async function main(): Promise<void> {
   // 1. Retrieve  2. Rerank
   const candidates = await retrieve(question, 25);
   const topChunks = await rerank(question, candidates, TOP_K);
+  //console.error(topChunks.map((c) => c.content).join("\n\n=====\n\n"));
 
   // Sources -> stderr (transparency/debugging)
   console.error("Sources:");

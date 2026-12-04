@@ -66,7 +66,18 @@ export async function readUrl(url: string): Promise<string> {
       );
     }
 
-    const text = await response.text();
+        let text = await response.text();
+
+    // Jina returns HTTP 200 even when the target site failed, and puts the
+    // real status in a "Warning:" line. Surface it so the agent can react.
+    const warn = text.match(/^Warning: Target URL returned error (\d+)[^\n]*/m);
+    if (warn) {
+      text =
+        `NOTE: The target site reported an error (${warn[1]}). The content below may be ` +
+        `incomplete or a cached copy. Treat it with caution and say so in your limitations.\n\n` +
+        text;
+    }
+    
     if (!text.trim()) {
       return `ERROR: ${url} returned no readable content.`;
     }

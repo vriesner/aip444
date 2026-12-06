@@ -1,104 +1,101 @@
-# Credibility Report: Flu (seasonal influenza): Symptoms and treatment — Public Health Agency of Canada (canada.ca)
+# Credibility Report: Flu (seasonal influenza): Symptoms and treatment — canada.ca (Public Health Agency of Canada)
 
-- **URL:** https://www.canada.ca/en/public-health/services/diseases/flu-influenza.html
-- **Date analyzed:** 2026-12-08
-- **Overall credibility:** **High**
+- **URL**: https://www.canada.ca/en/public-health/services/diseases/flu-influenza.html
+- **Date analyzed**: 2026-12-08
+- **Overall credibility**: **high**
 
 ## Verdict
-This is an official Government of Canada page from the Public Health Agency of Canada (PHAC), the federal agency legally mandated to prevent and control infectious diseases. Its factual claims — incubation period, contagiousness window, typical recovery time, complications, and the warning against over-the-counter cough/cold medicine for children under 6 — match independent guidance from the US CDC, WHO, and Health Canada's own regulatory decisions. The main weaknesses are transparency-related (no named author or medical reviewer, no citations on the page) and some omitted safety detail, none of which rise to an accuracy problem. No credible source contradicting its claims was found.
+This is an official Government of Canada health-topic page published by the Public Health Agency of Canada on canada.ca, the government's own domain. Every substantive claim I could check — incubation period, contagiousness window, complication list, antiviral use for severe/high-risk cases, and the warning against over-the-counter cough/cold medicine for children under 6 — matches independent authoritative sources (US CDC, WHO) and Health Canada advisories, and I found no credible source contradicting any of it. The main caveats are structural rather than factual: no named author, no external reference list, no visible revision date in the text I retrieved, and a mild institutional interest in promoting vaccination and the Agency's own FluWatchers program.
 
 ## Source Summary
-- **What it is:** A consumer-facing health information page, "Flu (seasonal influenza): Symptoms and treatment," part of a six-page PHAC flu section (Symptoms and treatment; Spread, prevention and risks; Get your flu vaccine; Monitoring; Travel health advice; For health professionals).
-- **Author:** No individual byline. Institutionally authored by PHAC.
-- **Main claims:**
-  1. Flu is a contagious viral respiratory illness; symptoms generally appear 1–4 days after exposure and usually include sudden fever, cough and muscle aches.
-  2. Possible serious complications: worsening of chronic conditions, heart complications, pneumonia/respiratory failure, hospitalization, death.
-  3. An infected person can spread the virus from 1 day before symptoms to about 5 days after; most contagious in the first 3 days; children and immunocompromised people may be contagious longer. Advises staying home at least the first 3 days, ideally up to 5 days.
-  4. Flu is hard to distinguish from COVID-19; diagnosis by symptoms and swab.
-  5. Most people recover in 7–10 days; rest, fluids, acetaminophen/ibuprofen; antivirals for severe cases or high-risk people; OTC cough and flu medicine must **not** be given to children under 6 unless a provider advises.
-  6. Promotes the voluntary FluWatchers surveillance program.
-- **Cited sources on page:** None. The page links to other PHAC pages and to a "personal protective measures" page, but includes no reference list or study citations.
+A public-facing explainer from the Public Health Agency of Canada (PHAC) covering: flu symptoms (onset 1–4 days after exposure; sudden fever, cough, muscle aches; children may also have GI symptoms); complications (worsening chronic conditions, heart complications, pneumonia/respiratory failure, hospitalization, death); infection control (contagious from 1 day before to about 5 days after symptom onset, most contagious in the first 3 days); diagnosis (symptoms, nose/throat swab); treatment (rest, fluids, acetaminophen/ibuprofen; antivirals for severe or high-risk cases; **no** OTC cough/cold medicine for children under 6 unless a provider advises it); and a promotion of the voluntary FluWatchers surveillance program. It is one page of a six-part flu section (symptoms/treatment, spread/prevention, vaccination, monitoring, travel advice, health professionals).
+
+No individual author byline is present. No publication date or "Date modified" stamp appeared in the retrieved text; the only timestamp returned was a fetch timestamp of 28 Oct 2026. The page carries no external reference list, though it links extensively to other PHAC/Health Canada pages.
 
 ## Author Investigation
-- No byline, no named reviewer, no author bio appears in any render I could retrieve (standard render, and `?wbdisable=true` basic-HTML render).
-- Institutional author verified: PHAC's own mandate page states its role is to "promote health," "prevent and control chronic diseases and injuries," "prevent and control infectious diseases," and "prepare for and respond to public health emergencies" (https://www.canada.ca/en/public-health/corporate/mandate.html). PHAC was created in 2004, partly in response to the Naylor report on SARS.
-- Context on leadership (not authorship of this page): PHAC is led by a President (Nancy Hamzawi, appointed 2025) and the Chief Public Health Officer (Dr. Joss Reimer, from April 2026), per Wikipedia/news coverage.
-- **Assessment:** Anonymity is a transparency weakness here, but the author is an identifiable institution with statutory public-health expertise, which is the qualification that matters for this topic.
+- The author is **institutional**: the Public Health Agency of Canada, with no individual clinician or scientist credited.
+- PHAC's published mandate is to "promote health; prevent and control chronic diseases and injuries; **prevent and control infectious diseases**; prepare for and respond to public health emergencies" — https://www.canada.ca/en/public-health/corporate/mandate.html. Seasonal influenza communication falls squarely inside that mandate.
+- Its vaccine guidance relies on the National Advisory Committee on Immunization (NACI), described in a peer-reviewed article as "an advisory body that provides expert and evidence-based advice to the Public Health Agency of Canada" with expert membership in immunization and vaccine-preventable diseases (https://www.facetsjournal.com/doi/full/10.1139/facets-2024-0224). PHAC also publishes an expert roster process for science advice (https://www.canada.ca/en/public-health/programs/public-health-science/expert-roster-initiative.html).
+- Assessment: institutionally qualified on this exact topic. Accountability is collective rather than personal, which reduces the ability to attribute the content to a specific expert but is normal for government health pages.
 
 ## Publication Investigation
-- **Outlet:** Public Health Agency of Canada, published on the Government of Canada's canada.ca platform.
-- **Reputation:** National public health authority; publisher of Canada's national influenza/respiratory virus surveillance (FluWatch+, formerly FluWatch) and of clinical guidance used by Canadian clinicians.
-- **Editorial process:** Institutional/government review, not peer review. Pages follow the Government of Canada web content lifecycle ("Page details / date modified" convention) and are updated for each respiratory season; the sibling "For health professionals" page cites the NACI Statement on Seasonal Influenza Vaccines for 2025–2026 and AMMI Canada's 2025–26 influenza update, and references FluWatch+.
-- **Funding:** Taxpayer-funded federal agency; no advertising or commercial sponsorship on the page.
-- **Note:** Search results showed nearly identical text on a legacy Health Canada URL (hc-sc.gc.ca/fniah-spnia/diseases-maladies/influenza/index-eng.php). This appears to be the same government content on an older departmental domain — not an independent second source, so it was not counted as corroboration.
+- Canada.ca describes itself as "the Government of Canada's digital presence" whose goal is "to make it easier for Canadians to find and understand Government of Canada information and services" (https://www.canada.ca/en/government/about-canada-ca.html, which redirected from /en/government/about.html).
+- Corporate transparency material is published on the same site: mandate and legislation, departmental plans and results reports, access-to-information annual reports, audits and evaluations (linked from the PHAC mandate page). A 2025–26 Departmental Results Report describes PHAC research on public trust in public health institutions and its first annual Addressing Misconduct and Wrongdoing Report.
+- NACI publishes season-specific statements; PHAC's "Summary of NACI statement of May 2026: Statement on seasonal influenza vaccines for 2026-2027" (https://www.canada.ca/en/public-health/services/publications/vaccines-immunization/national-advisory-committee-immunization-summary-statement-seasonal-influenza-vaccines-2026-2027.html) and the Canadian Immunization Guide influenza chapter (updated for the 2026-2027 season) show an active, documented guidance cycle. This supports an "editor-reviewed / institutional review" classification rather than peer review or self-publication.
+- Reputational caveats I could not substantiate: a Grokipedia entry alleges PHAC transparency problems during COVID-19 (data-privacy testimony, trial-data disclosure). Grokipedia is an AI-generated encyclopedia and I did not verify any of its claims; it concerns pandemic-era issues, not this flu page. I found no third-party evaluation, audit, or fact-check of this specific page.
 
 ## Claim Verification
 
-| # | Claim | Status | Evidence |
-|---|-------|--------|----------|
-| 1 | Symptoms generally appear 1–4 days after exposure | **Verified** | CDC: onset "about two days but can range from about one to four days" (https://www.cdc.gov/flu/about/); PHAC health-professional page: "usually 2 days but can range from 1 to 4 days" |
-| 2 | Contagious from 1 day before symptoms to about 5 days; most contagious in first 3 days; longer for children/immunocompromised | **Verified** | CDC: "one day before symptoms develop and five to seven days after becoming sick… most contagious during the first three days… young children and people with weakened immune systems may be contagious for longer" (https://www.cdc.gov/flu/about/, https://www.cdc.gov/flu/spread/index.html). PHAC is slightly more conservative (~5 days vs CDC's 5–7) |
-| 3 | Most people recover in 7–10 days | **Verified** | WHO seasonal influenza fact sheet: "Most people recover from fever and other symptoms within a week" (https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)); PHAC health-professional page: "most people recover within a week to 10 days" |
-| 4 | OTC cough and cold medicine should not be given to children under 6 unless a provider advises | **Verified** | Health Canada 2009 labelling decision and current consumer advisory: "Do not use over-the-counter cough and cold medicines in children under 6" (https://recalls-rappels.canada.ca/en/alert-recall/health-canada-reminds-parents-not-give-cough-and-cold-medication-children-under-6) |
-| 5 | Complications include pneumonia/respiratory failure, worsening of chronic conditions, hospitalization, death | **Verified** | CDC lists bacterial pneumonia, ear/sinus infections, worsening of chronic conditions (https://www.cdc.gov/flu/about/); WHO notes pneumonia and sepsis, hospitalization and death mainly in high-risk groups |
-| 6 | FluWatchers exists; weekly email, ~15 seconds, anonymous | **Verified** | PHAC Monitoring page: "The weekly questionnaire has 2 questions about symptoms and takes about 15 seconds to complete. Your answers are anonymous." (https://www.canada.ca/en/public-health/services/diseases/flu-influenza/influenza-surveillance.html) |
-| 7 | Antivirals prescribed for severe cases / higher-risk people | **Verified** | AMMI Canada Seasonal Influenza Update 2025–26 recommends antivirals for high-risk or severely ill patients (https://ammi.ca/wp-content/uploads/2025/12/AMMI-Canada-Influenza-Antiviral-Therapy-2025_26-Q-and-A_FINAL-VERSION_FINAL-FINAL-2.pdf); PHAC health-professional page concurs |
-| 8 | Detailed symptom list (loss of appetite; diarrhea, nausea and vomiting especially in children) | **Unverified (no contradiction)** | Consistent with CDC and WHO symptom descriptions, but not individually re-checked against a primary clinical source |
-| 9 | Behavioural advice: stay home at least the 3 most infectious days, up to 5 days | **Unverified (policy judgement, not contradicted)** | This is PHAC's own convention; some jurisdictions use a "24 hours fever-free" criterion instead. Stricter, not contradicted |
+| Claim in source | Status | Evidence |
+|---|---|---|
+| Symptoms generally appear **1 to 4 days** after exposure | Verified | CDC: "Symptoms typically begin about two days (but can range from one to four days)" (https://www.cdc.gov/flu/spread/index.html); CDC Yellow Book: "incubation period is usually 1–4 days" (https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/influenza.html) |
+| Contagious "from 1 day before to until about 5 days after" first symptoms; "most contagious in the first 3 days"; children/immunocompromised longer | Verified (minor range difference) | CDC: detectable "beginning one day before symptoms develop and up to five to seven days after becoming sick"; "most contagious during the first three days"; some people "may be contagious for longer periods". CDC gives 5–7 days where PHAC says ~5 — a range difference, not a contradiction |
+| Symptom list: sudden fever, cough, muscle aches, chills, tiredness, headache, sore throat; children may have diarrhea/nausea/vomiting | Verified | CDC (link above); WHO fact sheet symptom list (via search snippet): acute onset of fever, cough, sore throat, body aches, fatigue |
+| Complications: worsening chronic conditions, heart complications, pneumonia/respiratory failure, hospitalization, death | Verified | WHO: influenza "can worsen symptoms of other chronic diseases," severe cases can lead to pneumonia and sepsis, and "severe illness or death, especially in people at high risk" (https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)) |
+| Antivirals may be prescribed for severe illness or higher-risk patients | Verified | WHO: "People at high risk or with severe symptoms should be treated with antiviral medications as soon as possible" (same fact sheet) |
+| OTC cough/cold medicine should **not** be given to children under 6 unless a health care provider advises | Verified | Health Canada advisory: "should not be given to children under the age of 6"; 2008 Scientific Advisory Panel led to labelling change (https://recalls-rappels.canada.ca/en/alert-recall/health-canada-reminds-parents-not-give-cough-and-cold-medication-children-under-6). Independent: Global News coverage (https://globalnews.ca/news/74447/no-cold-medicine-for-kids-under-age-six-health-canada) |
+| "Most people recover from the flu in 7 to 10 days" | Broadly consistent, not exactly matched | WHO: "Most people recover on their own within a week"; "recover from fever and other symptoms within a week" (same fact sheet). No source contradicts a 7–10 day framing |
+| FluWatchers is a PHAC volunteer program with a weekly ~15-second anonymous cough/fever questionnaire | Verified | PHAC CCDR article ("Since 2015, FluWatchers… relies on Canadian volunteers… 15 seconds of a participant's day") (https://www.canada.ca/en/public-health/services/reports-publications/canada-communicable-disease-report-ccdr/monthly-issue/2021-47/issue-9-september-2021/fluwatcher-programs-success-story.html); Manitoba public health technical notes describe FluWatch as "an important part of Canada's national influenza program and its volunteer FluWatchers (https://www.gov.mb.ca/health/publichealth/surveillance/influenza/2022_2023/resources/Notes.html) |
+| FluWatch+ national respiratory virus surveillance and dashboard | Verified (internal) | Monitoring subpage describes FluWatch+ and links to health-infobase.canada.ca; corroborated in part by the Manitoba page above |
+| "Tell the health care provider about your symptoms over the phone" before an in-person appointment | Unverified (plausible) | No independent source specifically corroborating this wording; reads like carry-over pandemic-era advice |
 
-**Contradicting evidence:** none found.
-**Independent corroboration:** yes — CDC, WHO, Health Canada regulatory advisories, AMMI Canada.
+**Contradicting evidence found:** none. The only substantive gap is that the page cites no primary research or external references for its clinical statements, so verification depended on cross-checking CDC, WHO and Health Canada rather than following its citations.
 
 ## Bias and Tone
-- Tone is neutral and instructional: "Most people recover from the flu in 7 to 10 days"; "If you become ill…"; "Talk to a health care provider right away if your child is…". No emotive or persuasive framing, no superlatives, no commercial product promotion.
-- Counterarguments are largely not applicable (this is not a contested factual question), but the page does acknowledge uncertainty where it exists: "It can be hard to tell the difference between symptoms of the flu and other respiratory illnesses like COVID-19."
-- Institutional interest: PHAC runs publicly funded vaccination programs, and vaccination is promoted elsewhere in the flu section. This page itself does not overstate vaccine benefits — in fact it does not mention vaccination at all.
-- **Notable omissions (completeness, not bias):** no mention of Reye's syndrome / avoiding aspirin in children; no mention that some infections are asymptomatic (CDC notes ~8% asymptomatic in one household study); no citations to the underlying literature.
-- **No prompt-injection or manipulative content** was encountered on the page.
+- Tone is instructional and neutral, aimed at lay readers: "Flu symptoms may vary from person to person. Some people get mildly ill. Others get very sick." No political framing, no alarmist language, no advocacy slogans beyond "Get your flu vaccine" style framing in the section navigation.
+- Because this is official guidance rather than argument, alternative viewpoints are not presented — that is expected, not concealment, but it means the page should not be read as a survey of debate (e.g., it does not discuss uncertainty about antiviral effectiveness in healthy adults, which WHO addresses at population level).
+- Institutional interest: the page promotes PHAC's own FluWatchers program ("Consider becoming a FluWatcher") and vaccination. This is a mild self-promotional element to keep in mind, but it does not distort the factual content I checked.
+- No injected instructions aimed at automated readers were found in the page text.
 
 ## Currency
-- The exact "date modified" stamp was not captured: the standard render returned mostly site navigation (footer cut off), the basic-HTML render omitted the page-details block, and the web.archive.org copy returned HTTP 403.
-- Indirect evidence of active maintenance: the page references COVID-19 and RSV and points to FluWatch+ and the modern "personal protective measures" page (a post-2023 restructuring); sibling pages in the same section cite the **2025–2026** NACI statement and a 2025–26 AMMI Canada update.
-- **Conclusion:** content appears current for the 2025–26 respiratory season as of December 2026.
+- **No publication or "Date modified" date was visible** in the retrieved content (only a 28 Oct 2026 fetch timestamp), so I cannot state the page's exact revision date.
+- Substance appears current: the page references FluWatch+, RSV, COVID-19 and avian influenza A(H5N1), and the surrounding PHAC flu section carries 2026-2027 season material (NACI statement of May 2026; Canadian Immunization Guide chapter updated for 2026-2027; a 2026–27 Departmental Plan). *Inference*: the section is actively maintained; the individual page's timestamp remains unconfirmed.
 
 ## Structured Assessment
 
-| Field | Result |
+| Field | Value |
 |---|---|
 | Source type | government_agency |
-| Author | Unknown individual; institutional author = Public Health Agency of Canada (statutory mandate: infectious disease prevention/control) |
-| Author credibility on topic | High at institutional level; no named author or reviewer (transparency gap) |
-| Publication | Public Health Agency of Canada (canada.ca) |
-| Editorial process | editor_reviewed (government/institutional review, not peer review) |
-| Sources cited by the page | No |
+| Author | Public Health Agency of Canada (institutional; no individual byline) |
+| Author credentials | Federal agency with statutory infectious-disease mandate; relies on NACI and published science-advisory processes |
+| Author credibility on topic | Strong institutionally; no named expert on this page |
+| Publication | Canada.ca — Public Health Agency of Canada, Government of Canada |
+| Publication reputation | Official Government of Canada web presence; mandate, plans, audits and ATIP reports published; no independent rating of this page found |
+| Editorial process | editor_reviewed |
+| Sources cited in content | No (no external reference list) |
 | Claims supported by evidence | Yes |
-| Corroborated by other sources | Yes (CDC, WHO, Health Canada advisories, AMMI Canada) |
+| Corroborated by other sources | Yes (CDC, WHO, Health Canada, Global News, Manitoba Health) |
 | Contradicted by other sources | No |
-| Primary vs secondary | Secondary (public-health guidance summarising the evidence base) |
-| Funding/sponsorship | Taxpayer-funded federal agency; no ads, no commercial/pharma sponsorship |
-| Date published | Not captured; appears maintained for 2025–2026 season |
-| Bias assessment | Neutral, instructional; omissions of detail rather than partisan framing |
-| Transparency score | 4 / 5 |
-| **Overall credibility** | **High** |
+| Primary vs secondary | Secondary (public-health guidance summarizing established evidence) |
+| Funding/sponsorship | Canadian taxpayers; government department; no commercial sponsorship; promotes own programs |
+| Date published | Unknown (footer date not retrieved); content current for 2026-2027 season (inference) |
+| Transparency score | 4/5 |
+| Overall credibility | **high** |
 
 ## Limitations
-1. **Page date not confirmed.** The "Page details / Date modified" footer was not captured in either render, and the archive.org copy returned HTTP 403. Currency inferred from sibling pages and internal references.
-2. **Sub-URL guesses returned 404** (`.../flu-influenza/symptoms-treatment.html` and a guessed Health Canada "about" URL), so I relied on the working `?wbdisable=true` render plus the PHAC mandate page and search-surfaced PHAC sub-pages.
-3. **No named author or medical reviewer** could be identified, so individual credentials could not be assessed.
-4. **No primary literature is cited on the page**, so verification had to rely on other agencies' guidance rather than on tracing the page's own sources.
-5. **The legacy Health Canada duplicate** of the same text could not be treated as independent corroboration because it is the same government content.
+- The page's own "Date modified"/"Date published" footer was not captured, so its revision date is unconfirmed.
+- The page has no external citations, so claims were verified by comparison with other health authorities rather than by following references.
+- Some FluWatchers/FluWatch+ corroboration comes from PHAC's own publications (CCDR); only partly independent (Manitoba Health page).
+- I found no independent third-party fact-check or evaluation of this specific page; the one critique of PHAC I located (Grokipedia, on pandemic-era transparency) is an AI-generated source I could not verify and is not about this page.
+- I did not review the "Spread, prevention and risks", "Get your flu vaccine", or "For health professionals" subpages in depth, so vaccine-efficacy or surveillance-data claims on those pages are outside this assessment.
 
 ## Sources Consulted
-- https://www.canada.ca/en/public-health/services/diseases/flu-influenza.html (standard render; navigation-heavy and truncated)
-- https://www.canada.ca/en/public-health/services/diseases/flu-influenza.html?wbdisable=true (full body text of the source)
-- https://www.canada.ca/en/public-health/corporate/mandate.html (PHAC mandate, history, values)
-- https://www.cdc.gov/flu/about/ (CDC About Influenza — onset, contagiousness, complications)
-- https://www.cdc.gov/flu/spread/index.html (CDC How Flu Spreads — via search snippet)
-- https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal) (WHO seasonal influenza fact sheet — via search snippet)
-- https://recalls-rappels.canada.ca/en/alert-recall/health-canada-reminds-parents-not-give-cough-and-cold-medication-children-under-6 (Health Canada advisory)
-- https://recalls-rappels.canada.ca/en/alert-recall/archived-health-canada-releases-decision-labelling-cough-and-cold-products-children (Health Canada labelling decision)
-- https://www.canada.ca/en/public-health/services/diseases/flu-influenza/health-professionals.html (PHAC professional page — via search snippets)
-- https://www.canada.ca/en/public-health/services/diseases/flu-influenza/influenza-surveillance.html (FluWatchers / FluWatch+ — via search snippet)
-- https://ammi.ca/wp-content/uploads/2025/12/AMMI-Canada-Influenza-Antiviral-Therapy-2025_26-Q-and-A_FINAL-VERSION_FINAL-FINAL-2.pdf (AMMI Canada 2025–26 antiviral guidance — via search snippet)
-- https://en.wikipedia.org/wiki/Public_Health_Agency_of_Canada and https://en.wikipedia.org/wiki/Chief_Public_Health_Officer_of_Canada (leadership context — via search snippets)
-- https://web.archive.org/web/2026/https://www.canada.ca/en/public-health/services/diseases/flu-influenza.html (blocked, HTTP 403)
+- https://www.canada.ca/en/public-health/services/diseases/flu-influenza.html (source)
+- https://www.canada.ca/en/public-health/services/diseases/flu-influenza/influenza-surveillance.html
+- https://www.canada.ca/en/public-health/corporate/mandate.html
+- https://www.canada.ca/en/government/about-canada-ca.html (redirect from /en/government/about.html)
+- https://www.cdc.gov/flu/spread/index.html (search snippet; plus duplicate /flu/about/disease/spread.htm)
+- https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/influenza.html (search snippet)
+- https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal) (search snippets)
+- https://www.emro.who.int/health-topics/influenza/influenza.html (search snippet)
+- https://recalls-rappels.canada.ca/en/alert-recall/health-canada-reminds-parents-not-give-cough-and-cold-medication-children-under-6 (search snippet)
+- https://recalls-rappels.canada.ca/en/alert-recall/archived-health-canada-releases-decision-labelling-cough-and-cold-products-children (search snippet)
+- https://globalnews.ca/news/74447/no-cold-medicine-for-kids-under-age-six-health-canada (search snippet)
+- https://www.canada.ca/en/public-health/services/reports-publications/canada-communicable-disease-report-ccdr/monthly-issue/2021-47/issue-9-september-2021/fluwatcher-programs-success-story.html (search snippet)
+- https://www.gov.mb.ca/health/publichealth/surveillance/influenza/2022_2023/resources/Notes.html (search snippet)
+- https://www.canada.ca/en/public-health/services/publications/vaccines-immunization/national-advisory-committee-immunization-summary-statement-seasonal-influenza-vaccines-2026-2027.html (search snippet)
+- https://www.canada.ca/en/public-health/services/publications/healthy-living/canadian-immunization-guide-part-4-active-vaccines/page-10-influenza-vaccine.html (search snippet)
+- https://www.facetsjournal.com/doi/full/10.1139/facets-2024-0224 (search snippet)
+- https://www.canada.ca/en/public-health/programs/public-health-science/expert-roster-initiative.html (search snippet)
+- https://www.canada.ca/en/public-health/corporate/transparency/corporate-management-reporting/departmental-performance-reports/2025-2026.html (search snippet)
+- https://grokipedia.com/page/Public_Health_Agency_of_Canada (search snippet only; unverified, cited as a caveat)

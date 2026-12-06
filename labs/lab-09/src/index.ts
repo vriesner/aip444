@@ -4,6 +4,9 @@ import fs from "node:fs/promises";
 import OpenAI from "openai";
 import { tavily } from "@tavily/core";
 import {
+  Agent,
+  run,
+  MaxTurnsExceededError,
   tool,
   setDefaultOpenAIClient,
   setOpenAIAPI,
@@ -77,7 +80,7 @@ export async function readUrl(url: string): Promise<string> {
         `incomplete or a cached copy. Treat it with caution and say so in your limitations.\n\n` +
         text;
     }
-    
+
     if (!text.trim()) {
       return `ERROR: ${url} returned no readable content.`;
     }
@@ -146,17 +149,6 @@ export const webSearchTool = tool({
     return webSearch(query);
   },
 });
-
-// ---------------------------------------------------------------------------
-// TEMP smoke test (we'll remove this when we build the agent)
-// ---------------------------------------------------------------------------
-const readResult = await readUrl("https://www.statcan.gc.ca/en/about/about-us");
-console.log("\n--- read_url test (first 500 chars) ---");
-console.log(readResult.slice(0, 500));
-
-const searchResult = await webSearch("Statistics Canada editorial standards");
-console.log("\n--- web_search test ---");
-console.log(searchResult);
 
 // ---------------------------------------------------------------------------
 // Step 3: assess_credibility (the "think" tool)
@@ -400,6 +392,127 @@ Every URL you read or relied on.
 Name the file credibility-<domain-with-dashes>-${today}.md.`;
 }
 
-// TEMP: sanity check (remove when we build the agent)
-console.log("Tools ready:", [readUrlTool, webSearchTool, assessCredibilityTool, saveReportTool].map((t) => t.name).join(", "));
-console.log("System prompt length:", buildSystemPrompt().length, "chars");
+// ---------------------------------------------------------------------------
+// Step 6: Assemble the agent + local trace logging
+// ---------------------------------------------------------------------------
+const MAX_TURNS = 25;
+const TRACES_DIR = path.resolve(process.cwd(), "traces");
+
+type TraceEntry = {
+  step: number;
+  kind: "assistant_message" | "tool_call" | "tool_result";
+  name?: string;
+  content: unknown;
+};
+
+const asText = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v, null, 2));
+
+// Convert the SDK's run items into a flat, readable list of steps.
+// (Hidden model reasoning is skipped; the lab does not require it.)
+function buildTrace(items: any[]): TraceEntry[] {
+  const trace: TraceEntry[] = [];
+  for (const item of items) {
+    const raw = item.rawItem ?? {};
+    if (item.type === "tool_call_item") {
+      let args: unknown = raw.arguments;
+      try {
+        args = JSON.parse(raw.arguments);
+      } catch {
+        /* keep the raw string */
+      }
+      trace.push({ step: trace.length + 1, kind: "tool_call", name: raw.name, content: args });
+    } else if (item.type === "tool_call_output_item") {
+      trace.push({ step: trace.length + 1, kind: "tool_result", name: raw.name, content: item.output });
+    } else if (item.type === "message_output_item") {
+      trace.push({ step: trace.length + 1, kind: "assistant_message", content: item.content });
+    }
+  }
+  return trace;
+}
+
+function traceToMarkdown(url: string, model: string, finalOutput: string, trace: TraceEntry[]): string {
+  const MAX = 3000; // keep the markdown readable; the .json has everything
+  const lines = [
+    `# Agent Trace`,
+    ``,
+    `- **Source:** ${url}`,
+    `- **Model:** ${model}`,
+    `- **Steps:** ${trace.length}`,
+    ``,
+  ];
+  for (const t of trace) {
+    const label =
+      t.kind === "tool_call" ? `TOOL CALL: ${t.name}` :
+      t.kind === "tool_result" ? `TOOL RESULT: ${t.name}` : `ASSISTANT MESSAGE`;
+    let body = asText(t.content);
+    if (body.length > MAX) body = body.slice(0, MAX) + `\n... [truncated, ${body.length} chars total]`;
+    lines.push(`## Step ${t.step}: ${label}`, "", "```", body, "```", "");
+  }
+  lines.push(`## Final Output`, "", finalOutput, "");
+  return lines.join("\n");
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const noAssess = args.includes("--no-assess"); // for reflection question 2
+  const url = args.find((a) => !a.startsWith("--"));
+
+  if (!url) {
+    log('Usage: npm run start -- "<url>" [--no-assess]');
+    process.exit(1);
+  }
+
+  const tools = noAssess
+    ? [readUrlTool, webSearchTool, saveReportTool]
+    : [readUrlTool, webSearchTool, assessCredibilityTool, saveReportTool];
+
+  let instructions = buildSystemPrompt();
+  if (noAssess) {
+    instructions +=
+      `\n\nEXPERIMENT OVERRIDE: The assess_credibility tool is NOT available in this run. ` +
+      `Skip step 6 and go straight to writing the report. In the report, replace the ` +
+      `"Structured Assessment" section with your overall rating and reasoning.`;
+  }
+
+  const agent = new Agent({
+    name: "Source Credibility Analyzer",
+    instructions,
+    model: MODEL,
+    tools,
+  });
+
+  console.log(`\nEvaluating: ${url}`);
+  console.log(`Model: ${MODEL} | max turns: ${MAX_TURNS} | assess_credibility: ${noAssess ? "OFF" : "ON"}\n`);
+
+  let result;
+  try {
+    result = await run(agent, `Evaluate the credibility of this source: ${url}`, {
+      maxTurns: MAX_TURNS,
+    });
+  } catch (err) {
+    if (err instanceof MaxTurnsExceededError) {
+      log(`\nAgent hit the ${MAX_TURNS}-turn limit before finishing. See the [tool] lines above for what it did.`);
+    } else {
+      log("\nAgent run failed:", err);
+    }
+    process.exit(1);
+  }
+
+  const trace = buildTrace(result.newItems as any[]);
+  const finalOutput = String(result.finalOutput ?? "");
+
+  // Save the trace as .md (readable) and .json (complete)
+  await fs.mkdir(TRACES_DIR, { recursive: true });
+  const domain = new URL(url).hostname.replace(/[^a-zA-Z0-9]+/g, "-");
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+  const base = path.join(TRACES_DIR, `trace-${domain}-${stamp}${noAssess ? "-no-assess" : ""}`);
+  await fs.writeFile(`${base}.md`, traceToMarkdown(url, MODEL, finalOutput, trace), "utf8");
+  await fs.writeFile(`${base}.json`, JSON.stringify({ url, model: MODEL, trace, finalOutput }, null, 2), "utf8");
+
+  const toolCalls = trace.filter((t) => t.kind === "tool_call").length;
+  console.log("\n--- Agent final output ---");
+  console.log(finalOutput);
+  console.log(`\nTool calls: ${toolCalls} | Trace saved: ${base}.md`);
+}
+
+await main();

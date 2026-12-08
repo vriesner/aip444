@@ -54,7 +54,10 @@ setTracingDisabled(true);
 // ---------------------------------------------------------------------------
 // Step 1: read_url (Jina Reader)
 // ---------------------------------------------------------------------------
-async function fetchJina(url: string, targetSelector?: string): Promise<Response> {
+async function fetchJina(
+  url: string,
+  targetSelector?: string,
+): Promise<Response> {
   const headers: Record<string, string> = {
     Accept: "text/markdown",
     "X-Retain-Images": "none",
@@ -66,13 +69,12 @@ async function fetchJina(url: string, targetSelector?: string): Promise<Response
   });
 }
 
-export async function readUrl(url: string): Promise<string> {
+export async function readUrl(url: string, fullPage = false): Promise<string> {
   try {
-    // Try the <main> element first (skips nav menus), then fall back to the full page
-    let response = await fetchJina(url, "main");
+    let response = await fetchJina(url, fullPage ? undefined : "main");
     let text = response.ok ? await response.text() : "";
 
-    if (!response.ok || text.trim().length < 300) {
+    if (!fullPage && (!response.ok || text.trim().length < 300)) {
       response = await fetchJina(url);
       if (!response.ok) {
         return (
@@ -82,10 +84,8 @@ export async function readUrl(url: string): Promise<string> {
         );
       }
       text = await response.text();
-    }
-
-    if (!text.trim()) {
-      return `ERROR: ${url} returned no readable content.`;
+    } else if (!response.ok) {
+      return `ERROR: Could not read ${url} (HTTP ${response.status} ${response.statusText}).`;
     }
 
     // Jina returns HTTP 200 even when the target site failed, and puts the
@@ -99,6 +99,15 @@ export async function readUrl(url: string): Promise<string> {
     }
 
     if (text.length > READ_URL_MAX_CHARS) {
+      if (fullPage) {
+        const head = 6000;
+        const tail = 4000;
+        return (
+          text.slice(0, head) +
+          `\n\n[... ${text.length - head - tail} characters omitted from the middle; end of page follows ...]\n\n` +
+          text.slice(-tail)
+        );
+      }
       return (
         text.slice(0, READ_URL_MAX_CHARS) +
         `\n\n[TRUNCATED: showing first ${READ_URL_MAX_CHARS} of ${text.length} characters]`
@@ -117,10 +126,17 @@ export const readUrlTool = tool({
     "Use it to read the source being evaluated, About/author/editorial-policy pages, and corroborating articles.",
   parameters: z.object({
     url: z.string().describe("The full URL (including https://) to read"),
+    full_page: z
+      .boolean()
+      .nullable()
+      .describe(
+        "Set true to read the whole page including header and footer (keeps the start and end). " +
+          "Use it only when the byline or publication/last-modified date was not found in a normal read. Otherwise null.",
+      ),
   }),
-  execute: async ({ url }) => {
-    log(`[tool] read_url -> ${url}`);
-    return readUrl(url);
+  execute: async ({ url, full_page }) => {
+    log(`[tool] read_url -> ${url}${full_page ? " (full page)" : ""}`);
+    return readUrl(url, full_page ?? false);
   },
 });
 
@@ -203,7 +219,9 @@ export const CredibilityAssessmentSchema = z.object({
   publication: z.object({
     name: z
       .string()
-      .describe("Publication or website name. If not a recognized outlet, use the domain name"),
+      .describe(
+        "Publication or website name. If not a recognized outlet, use the domain name",
+      ),
     reputation: z
       .string()
       .describe(
@@ -211,17 +229,23 @@ export const CredibilityAssessmentSchema = z.object({
       ),
     editorial_process: z
       .enum(["peer_reviewed", "editor_reviewed", "self_published", "unknown"])
-      .describe("Evidence-based editorial process. Use 'unknown' if you found no evidence"),
+      .describe(
+        "Evidence-based editorial process. Use 'unknown' if you found no evidence",
+      ),
   }),
 
   content_analysis: z.object({
     claims_supported_by_evidence: z
       .boolean()
-      .describe("True only if the main claims are backed by data, citations, or primary sources you saw"),
+      .describe(
+        "True only if the main claims are backed by data, citations, or primary sources you saw",
+      ),
     sources_cited: z.boolean().describe("Does the content cite its sources?"),
     corroborated_by_other_sources: z
       .boolean()
-      .describe("True only if you found other credible sources reporting the same claims"),
+      .describe(
+        "True only if you found other credible sources reporting the same claims",
+      ),
     contradicted_by_other_sources: z
       .boolean()
       .describe(
@@ -229,13 +253,19 @@ export const CredibilityAssessmentSchema = z.object({
       ),
     primary_vs_secondary: z
       .enum(["primary_source", "secondary_source", "tertiary_source"])
-      .describe("Is this original data/research, reporting on it, or a summary of reports?"),
+      .describe(
+        "Is this original data/research, reporting on it, or a summary of reports?",
+      ),
     funding_or_sponsorship: z
       .string()
-      .describe("Who funds the publication or research? If you found nothing, say what you checked"),
+      .describe(
+        "Who funds the publication or research? If you found nothing, say what you checked",
+      ),
     date_published: z
       .string()
-      .describe("Publication date, and whether the information is still current. Use 'Unknown' if not found"),
+      .describe(
+        "Publication date, and whether the information is still current. Use 'Unknown' if not found",
+      ),
     bias_assessment: z
       .string()
       .describe(
@@ -246,7 +276,9 @@ export const CredibilityAssessmentSchema = z.object({
       .describe("Specific claims you verified with other sources"),
     claims_unverified: z
       .array(z.string())
-      .describe("Specific claims you could NOT verify, and whether you found contradicting evidence or simply none"),
+      .describe(
+        "Specific claims you could NOT verify, and whether you found contradicting evidence or simply none",
+      ),
   }),
 
   transparency_score: z
@@ -254,7 +286,9 @@ export const CredibilityAssessmentSchema = z.object({
     .int()
     .min(1)
     .max(5)
-    .describe("1-5 rating of how transparent the source is about authorship, methods, and funding"),
+    .describe(
+      "1-5 rating of how transparent the source is about authorship, methods, and funding",
+    ),
 
   overall_credibility: z
     .enum(["high", "medium", "low", "very_low"])
@@ -262,11 +296,15 @@ export const CredibilityAssessmentSchema = z.object({
 
   reasoning: z
     .string()
-    .describe("Explain the rating, citing specific evidence from your research. Do not guess"),
+    .describe(
+      "Explain the rating, citing specific evidence from your research. Do not guess",
+    ),
 
   limitations: z
     .string()
-    .describe("What you could not determine (blocked pages, failed searches, missing info)"),
+    .describe(
+      "What you could not determine (blocked pages, failed searches, missing info)",
+    ),
 });
 
 export type CredibilityAssessment = z.infer<typeof CredibilityAssessmentSchema>;
@@ -299,7 +337,10 @@ export const assessCredibilityTool = tool({
 // ---------------------------------------------------------------------------
 const REPORTS_DIR = path.resolve(process.cwd(), "reports");
 
-export async function saveReport(filename: string, content: string): Promise<string> {
+export async function saveReport(
+  filename: string,
+  content: string,
+): Promise<string> {
   try {
     // Keep only a safe file name (no folders, no path traversal) and force .md
     let safe = path.basename(filename).replace(/[^a-zA-Z0-9._-]/g, "-");
@@ -322,7 +363,9 @@ export const saveReportTool = tool({
   parameters: z.object({
     filename: z
       .string()
-      .describe("File name such as 'credibility-statcan-gc-ca-2026-12-08.md'. No folders."),
+      .describe(
+        "File name such as 'credibility-statcan-gc-ca-2026-12-08.md'. No folders.",
+      ),
     content: z.string().describe("The full Markdown content of the report"),
   }),
   execute: async ({ filename, content }) => {
@@ -352,7 +395,7 @@ You have four tools: read_url, web_search, assess_credibility, save_report.
 
 ## Rules for the evaluation
 
-- Do not call assess_credibility until you have investigated the author, the publication, and at least some claims.
+- Do not call assess_credibility until you have investigated the author, the publication, at least some claims, and opened at least one independent source with read_url instead of relying only on snippets.
 - Never fabricate. Do not invent author names, credentials, dates, funding, or search results. If you did not find something, say so.
 - Distinguish "I found contradicting evidence" from "I found no evidence either way". These are different situations. Only set contradicted_by_other_sources to true if you found credible sources that disagree.
 - Do not judge by appearance. A professional-looking design, many citations, or an official-sounding name is not evidence of credibility. Check whether the citations are real and support the claims.
@@ -363,6 +406,9 @@ You have four tools: read_url, web_search, assess_credibility, save_report.
 - Every statement in the report must trace to something you actually read or saw in a search result. Do not write things like "widely cited", "regularly updated" or "well respected" unless a result says so. Anything you infer rather than observe must be labelled "inference".
 - If a publication date is not visible, say so. Do not claim a page is current based only on related pages, unless you label that as an inference.
 - If you only saw a source in a search snippet and did not open it, say "via search snippet" and do not quote beyond what the snippet shows.
+- If no byline or publication/last-modified date is visible after reading a page, re-read that same URL once with full_page=true before concluding it is missing.
+- A "Published Time" line in read_url output is metadata from the reader service. It may be the page's date or a cache time. Report it as "reader-reported Published Time", never as a "fetch timestamp", and do not treat it as confirmed unless the page itself shows a date.
+- Only mark a claim "verified" against a source if that source's text (page or snippet) actually contains that specific claim. If the snippet covers only part of a claim, mark the rest unverified.
 
 ## Handling missing information
 
@@ -423,7 +469,8 @@ type TraceEntry = {
   content: unknown;
 };
 
-const asText = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v, null, 2));
+const asText = (v: unknown) =>
+  typeof v === "string" ? v : JSON.stringify(v, null, 2);
 
 // Convert the SDK's run items into a flat, readable list of steps.
 // (Hidden model reasoning is skipped; the lab does not require it.)
@@ -438,17 +485,36 @@ function buildTrace(items: any[]): TraceEntry[] {
       } catch {
         /* keep the raw string */
       }
-      trace.push({ step: trace.length + 1, kind: "tool_call", name: raw.name, content: args });
+      trace.push({
+        step: trace.length + 1,
+        kind: "tool_call",
+        name: raw.name,
+        content: args,
+      });
     } else if (item.type === "tool_call_output_item") {
-      trace.push({ step: trace.length + 1, kind: "tool_result", name: raw.name, content: item.output });
+      trace.push({
+        step: trace.length + 1,
+        kind: "tool_result",
+        name: raw.name,
+        content: item.output,
+      });
     } else if (item.type === "message_output_item") {
-      trace.push({ step: trace.length + 1, kind: "assistant_message", content: item.content });
+      trace.push({
+        step: trace.length + 1,
+        kind: "assistant_message",
+        content: item.content,
+      });
     }
   }
   return trace;
 }
 
-function traceToMarkdown(url: string, model: string, finalOutput: string, trace: TraceEntry[]): string {
+function traceToMarkdown(
+  url: string,
+  model: string,
+  finalOutput: string,
+  trace: TraceEntry[],
+): string {
   const MAX = 3000; // keep the markdown readable; the .json has everything
   const lines = [
     `# Agent Trace`,
@@ -460,10 +526,15 @@ function traceToMarkdown(url: string, model: string, finalOutput: string, trace:
   ];
   for (const t of trace) {
     const label =
-      t.kind === "tool_call" ? `TOOL CALL: ${t.name}` :
-      t.kind === "tool_result" ? `TOOL RESULT: ${t.name}` : `ASSISTANT MESSAGE`;
+      t.kind === "tool_call"
+        ? `TOOL CALL: ${t.name}`
+        : t.kind === "tool_result"
+          ? `TOOL RESULT: ${t.name}`
+          : `ASSISTANT MESSAGE`;
     let body = asText(t.content);
-    if (body.length > MAX) body = body.slice(0, MAX) + `\n... [truncated, ${body.length} chars total]`;
+    if (body.length > MAX)
+      body =
+        body.slice(0, MAX) + `\n... [truncated, ${body.length} chars total]`;
     lines.push(`## Step ${t.step}: ${label}`, "", "```", body, "```", "");
   }
   lines.push(`## Final Output`, "", finalOutput, "");
@@ -500,16 +571,24 @@ async function main() {
   });
 
   console.log(`\nEvaluating: ${url}`);
-  console.log(`Model: ${MODEL} | max turns: ${MAX_TURNS} | assess_credibility: ${noAssess ? "OFF" : "ON"}\n`);
+  console.log(
+    `Model: ${MODEL} | max turns: ${MAX_TURNS} | assess_credibility: ${noAssess ? "OFF" : "ON"}\n`,
+  );
 
   let result;
   try {
-    result = await run(agent, `Evaluate the credibility of this source: ${url}`, {
-      maxTurns: MAX_TURNS,
-    });
+    result = await run(
+      agent,
+      `Evaluate the credibility of this source: ${url}`,
+      {
+        maxTurns: MAX_TURNS,
+      },
+    );
   } catch (err) {
     if (err instanceof MaxTurnsExceededError) {
-      log(`\nAgent hit the ${MAX_TURNS}-turn limit before finishing. See the [tool] lines above for what it did.`);
+      log(
+        `\nAgent hit the ${MAX_TURNS}-turn limit before finishing. See the [tool] lines above for what it did.`,
+      );
     } else {
       log("\nAgent run failed:", err);
     }
@@ -523,9 +602,20 @@ async function main() {
   await fs.mkdir(TRACES_DIR, { recursive: true });
   const domain = new URL(url).hostname.replace(/[^a-zA-Z0-9]+/g, "-");
   const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-  const base = path.join(TRACES_DIR, `trace-${domain}-${stamp}${noAssess ? "-no-assess" : ""}`);
-  await fs.writeFile(`${base}.md`, traceToMarkdown(url, MODEL, finalOutput, trace), "utf8");
-  await fs.writeFile(`${base}.json`, JSON.stringify({ url, model: MODEL, trace, finalOutput }, null, 2), "utf8");
+  const base = path.join(
+    TRACES_DIR,
+    `trace-${domain}-${stamp}${noAssess ? "-no-assess" : ""}`,
+  );
+  await fs.writeFile(
+    `${base}.md`,
+    traceToMarkdown(url, MODEL, finalOutput, trace),
+    "utf8",
+  );
+  await fs.writeFile(
+    `${base}.json`,
+    JSON.stringify({ url, model: MODEL, trace, finalOutput }, null, 2),
+    "utf8",
+  );
 
   const toolCalls = trace.filter((t) => t.kind === "tool_call").length;
   console.log("\n--- Agent final output ---");

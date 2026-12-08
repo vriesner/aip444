@@ -1,296 +1,141 @@
 const path = require("path");
 const { readFileSync, writeFileSync } = require("node:fs");
 
-require("dotenv").config({
-  path: path.resolve(__dirname, "../.env"),
-});
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 
-console.log(
-  `Run Date: ${new Date().toISOString().replace("T", " ").substring(0, 19)}`,
-);
+console.log(`Run Date: ${new Date().toISOString().replace("T", " ").substring(0, 19)}`);
 console.log("--------------------------------------------------------------");
 
-// ---------------------------------------------
-// Model configuration
-// ---------------------------------------------
-const MODEL_ONE = "google/gemini-3.1-flash-image";
+const MODEL = "google/gemini-3.1-flash-image"; // verify this slug on OpenRouter
 
-// ---------------------------------------------
-// API Key Validation
-// ---------------------------------------------
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
-
 if (!OPENROUTER_API_KEY) {
-  console.log("❌ Error: OPENROUTER_API_KEY not found");
+  console.error("❌ Error: OPENROUTER_API_KEY not found");
   process.exit(1);
 }
 
 // ---------------------------------------------
-// Reference Image
+// Args: node generate.js [--ref image.png] [--prompt USER_PROMPT_MONO.md] [--name logo-mono]
 // ---------------------------------------------
-const referenceImagePath = process.argv[2];
-
-if (!referenceImagePath) {
-  console.error(
-    "❌ Error: No reference image supplied.",
-  );
-
-  console.error(
-    "Usage: node generate.js <image-file>",
-  );
-
-  console.error(
-    "Example: node generate.js william-reference.png",
-  );
-
-  process.exit(1);
+function getArg(flag, fallback) {
+  const i = process.argv.indexOf(flag);
+  return i !== -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
 }
 
-const absoluteReferencePath = path.resolve(
-  process.cwd(),
-  referenceImagePath,
-);
+const refArg = getArg("--ref", null);
+const promptFile = getArg("--prompt", "USER_PROMPT.md");
+const outName = getArg("--name", "ward-logo");
 
-// ---------------------------------------------
-// Read Reference Image
-// ---------------------------------------------
-function getImageDataUrl(filePath) {
+function getFileContents(filePath, description) {
   try {
-    const imageBuffer = readFileSync(filePath);
-
-    const extension = path
-      .extname(filePath)
-      .toLowerCase();
-
-    let mimeType;
-
-    switch (extension) {
-      case ".png":
-        mimeType = "image/png";
-        break;
-
-      case ".jpg":
-      case ".jpeg":
-        mimeType = "image/jpeg";
-        break;
-
-      case ".webp":
-        mimeType = "image/webp";
-        break;
-
-      case ".heic":
-        mimeType = "image/heic";
-        break;
-
-      case ".heif":
-        mimeType = "image/heif";
-        break;
-
-      default:
-        console.error(
-          `❌ Unsupported image format: ${extension}`,
-        );
-
-        console.error(
-          "Supported formats: PNG, JPG, JPEG, WEBP, HEIC, HEIF",
-        );
-
-        process.exit(1);
-    }
-
-    const base64 = imageBuffer.toString("base64");
-
-    return `data:${mimeType};base64,${base64}`;
+    return readFileSync(filePath, "utf-8");
   } catch (err) {
-    console.error(
-      `❌ Error reading reference image: ${filePath}`,
-    );
-
-    console.error(`   ${err.message}`);
-
+    console.error(`❌ Error: ${description} not found: ${filePath}\n   ${err.message}`);
     process.exit(1);
   }
 }
 
-const referenceImage = getImageDataUrl(
-  absoluteReferencePath,
-);
+function getImageDataUrl(filePath) {
+  const mimeTypes = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".heic": "image/heic",
+    ".heif": "image/heif",
+  };
+  const ext = path.extname(filePath).toLowerCase();
+  const mimeType = mimeTypes[ext];
+  if (!mimeType) {
+    console.error(`❌ Unsupported image format: ${ext}`);
+    process.exit(1);
+  }
+  try {
+    return `data:${mimeType};base64,${readFileSync(filePath).toString("base64")}`;
+  } catch (err) {
+    console.error(`❌ Error reading reference image: ${filePath}\n   ${err.message}`);
+    process.exit(1);
+  }
+}
 
-// ---------------------------------------------
-// OpenRouter SDK Initialization
-// ---------------------------------------------
 const OpenAI = require("openai");
-
 const openai = new OpenAI({
   baseURL: "https://openrouter.ai/api/v1",
   apiKey: OPENROUTER_API_KEY,
 });
 
-// ---------------------------------------------
-// Read System Prompt
-// ---------------------------------------------
-function getFileContents(filePath, description) {
-  try {
-    return readFileSync(filePath, "utf-8");
-  } catch (err) {
-    console.error(
-      `❌ Error: ${description} not found: ${filePath}`,
-    );
+const systemFile = getArg("--system", "SYSTEM_PROMPT.md");
+const systemPrompt = getFileContents(path.resolve(__dirname, systemFile), "System prompt file");
+const userPrompt = getFileContents(path.resolve(__dirname, promptFile), "User prompt file");
 
-    console.error(`   ${err.message}`);
-
-    process.exit(1);
-  }
-}
-
-const systemPrompt = getFileContents(
-  path.resolve(__dirname, "SYSTEM_PROMPT.md"),
-  "System prompt file",
-);
-
-// ---------------------------------------------
-// Read User Prompt
-// ---------------------------------------------
-const userPrompt = getFileContents(
-  path.resolve(__dirname, "USER_PROMPT.md"),
-  "User prompt file",
-);
-
-// ---------------------------------------------
-// Generate Image
-// ---------------------------------------------
 async function generateImage() {
   try {
-    console.log(
-      `Reference image: ${absoluteReferencePath}`,
-    );
+    const userContent = [{ type: "text", text: userPrompt }];
 
-    console.log(
-      `Model: ${MODEL_ONE}`,
-    );
-
-    console.log(
-      "Generating anatomical base turnaround...\n",
-    );
-
-    const completion =
-      await openai.chat.completions.create({
-        model: MODEL_ONE,
-
-        messages: [
-          {
-            role: "system",
-            content: systemPrompt,
-          },
-          {
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: userPrompt,
-              },
-              {
-                type: "image_url",
-                image_url: {
-                  url: referenceImage,
-                },
-              },
-            ],
-          },
-        ],
-
-        modalities: ["image", "text"],
+    if (refArg) {
+      const absoluteReferencePath = path.resolve(process.cwd(), refArg);
+      console.log(`Reference image: ${absoluteReferencePath}`);
+      userContent.push({
+        type: "image_url",
+        image_url: { url: getImageDataUrl(absoluteReferencePath) },
       });
+    } else {
+      console.log("Reference image: none");
+    }
 
-    const message =
-      completion.choices[0]?.message;
+    console.log(`Model: ${MODEL}`);
+    console.log(`Prompt: ${promptFile}`);
+    console.log("Generating logo...\n");
 
+    const completion = await openai.chat.completions.create({
+      model: MODEL,
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userContent },
+      ],
+      modalities: ["image", "text"],
+      // Optional, for a square logo/icon (supported on Gemini image models via OpenRouter):
+      // image_config: { aspect_ratio: "1:1" },
+    });
+
+    const message = completion.choices[0]?.message;
     if (!message) {
-      console.error(
-        "❌ Model returned an empty response.",
-      );
-
+      console.error("❌ Model returned an empty response.");
       process.exit(1);
+    }
+
+    // Show the model's concept notes, if any
+    if (message.content) {
+      console.log("Model notes:\n" + message.content + "\n");
     }
 
     const images = message.images;
-
     if (!images || images.length === 0) {
-      console.error(
-        "❌ Model did not return an image.",
-      );
-
-      console.log(
-        "Model response:",
-        message,
-      );
-
+      console.error("❌ Model did not return an image.");
+      console.log("Model response:", message);
       process.exit(1);
     }
 
-    console.log(
-      `✅ Generated ${images.length} image(s).`,
-    );
+    console.log(`✅ Generated ${images.length} image(s).`);
 
-    const imageUrl =
-      images[0]?.image_url?.url;
+    // Save ALL images, timestamped so nothing is overwritten
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-").substring(0, 19);
 
-    if (!imageUrl) {
-      console.error(
-        "❌ Image data was missing from the response.",
-      );
-
-      process.exit(1);
-    }
-
-    // ---------------------------------------------
-    // Decode Base64 Image
-    // ---------------------------------------------
-
-    const base64Data =
-      imageUrl.split(",")[1];
-
-    if (!base64Data) {
-      console.error(
-        "❌ Could not decode image data.",
-      );
-
-      process.exit(1);
-    }
-
-    // ---------------------------------------------
-    // Save Output
-    // ---------------------------------------------
-
-    const outputPath = path.resolve(
-      __dirname,
-      "william-base-body.png",
-    );
-
-    writeFileSync(
-      outputPath,
-      Buffer.from(base64Data, "base64"),
-    );
-
-    console.log(
-      `✅ Image saved to: ${outputPath}`,
-    );
-
+    images.forEach((img, i) => {
+      const url = img?.image_url?.url;
+      const base64Data = url?.split(",")[1];
+      if (!base64Data) {
+        console.error(`❌ Could not decode image ${i + 1}.`);
+        return;
+      }
+      const outputPath = path.resolve(__dirname, `${outName}-${stamp}-${i + 1}.png`);
+      writeFileSync(outputPath, Buffer.from(base64Data, "base64"));
+      console.log(`✅ Saved: ${outputPath}`);
+    });
   } catch (err) {
-    console.error(
-      "❌ Error generating image",
-    );
-
-    if (err.response) {
-      console.error(
-        err.response.data,
-      );
-    } else {
-      console.error(
-        err.message,
-      );
-    }
-
+    console.error("❌ Error generating image");
+    if (err.status) console.error(`Status: ${err.status}`);
+    console.error(err.error ?? err.message);
     process.exit(1);
   }
 }

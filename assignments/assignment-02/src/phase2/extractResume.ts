@@ -61,15 +61,21 @@ SKILLS:
 PROJECTS:
 For each project, extract:
 - name
-- description
+- description (one concise sentence summarizing the project)
+- highlights
 - technologies
 - outcomes
 
 Rules:
 - Preserve the project name.
-- Keep descriptions concise without changing their meaning.
-- Technologies must be explicitly mentioned.
-- Outcomes must describe explicitly stated completed results.
+- Put EVERY bullet point from the project into highlights, one array item per
+  bullet, keeping the original wording. Do not summarize, merge, or drop bullets.
+- technologies must include every tool, protocol, library, platform, or
+  standard explicitly named in the project's bullets (for example TLS, systemd,
+  syslog, JSON Schema, Debian, Vercel).
+- outcomes must describe explicitly stated completed results with measurable
+  or concrete outcomes. Use [] when none are stated. Do not copy ordinary
+  bullets here.
 - Keep future plans separate from completed outcomes.
 - Do not describe a planned feature as implemented.
 - Use null for a missing description and [] for missing arrays.
@@ -80,11 +86,18 @@ EDUCATION:
 - Preserve qualification names and date wording.
 - Do not infer a completed credential from an incomplete program.
 - Use null for missing institution or dates.
+- Extract gpa exactly as written (for example "3.9"); use null if not stated.
 
 CERTIFICATIONS:
 - Extract explicitly stated certifications only.
 - Do not treat courses, interests, or skills as certifications.
 - Use [] when none are listed.
+
+ACCOMPLISHMENTS:
+- Extract awards, honours, volunteer work, leadership roles, and similar items
+  only when explicitly stated.
+- Do not duplicate responsibilities, project bullets, or certifications here.
+- Use [] when none are stated.
 
 PRIVACY:
 - Do not extract names, email addresses, phone numbers, street addresses,
@@ -118,12 +131,9 @@ ${text}
 
   // Code-side normalization and validation.
 
-  const cleanStrings = (items: string[]): string[] =>
-    [...new Set(
-      items
-        .map((item) => item.trim())
-        .filter(Boolean),
-    )];
+  const cleanStrings = (items: string[]): string[] => [
+    ...new Set(items.map((item) => item.trim()).filter(Boolean)),
+  ];
 
   const cleanExperience = resume.experience.map((item, index) => ({
     ...item,
@@ -140,6 +150,7 @@ ${text}
     id: `proj-${index + 1}`,
     name: item.name.trim(),
     description: item.description?.trim() || null,
+    highlights: cleanStrings(item.highlights),
     technologies: cleanStrings(item.technologies),
     outcomes: cleanStrings(item.outcomes),
   }));
@@ -149,6 +160,7 @@ ${text}
     id: `edu-${index + 1}`,
     credential: item.credential.trim(),
     institution: item.institution?.trim() || null,
+    gpa: item.gpa?.trim() || null,
   }));
 
   const cleaned: Resume = {
@@ -157,6 +169,7 @@ ${text}
     projects: cleanProjects,
     education: cleanEducation,
     certifications: cleanStrings(resume.certifications),
+    accomplishments: cleanStrings(resume.accomplishments),
   };
 
   debug("extract", "resume extracted", {

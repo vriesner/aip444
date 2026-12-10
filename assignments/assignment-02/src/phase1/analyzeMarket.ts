@@ -63,6 +63,9 @@ RULES:
   separately by the application.
 - If no supported findings exist for a category, return an empty array.
 - In limitations, identify relevant data limitations without inventing facts.
+- salaryNotes: write only a short qualitative note about comparability
+  (for example, mixed currencies or pay periods). Do not state numbers.
+  Use null if there is nothing useful to say.
 
 Return only structured data matching the supplied schema.
 `;
@@ -83,55 +86,39 @@ function calculateSalaryStatistics(
 ): SalaryStatistics[] {
   const groups = new Map<
     string,
-    {
-      currency: string;
-      period: string;
-      values: number[];
-      postingIds: Set<string>;
-    }
+    { currency: string; period: string; values: number[]; midpoints: number[] }
   >();
 
   for (const posting of postings) {
-    const salary = posting.salary;
+    const s = posting.salary;
+    if (!s || !s.currency || !s.period || s.period === "other") continue;
 
-    if (!salary || !salary.currency || !salary.period) {
-      continue;
-    }
+    const nums = [s.min, s.max].filter((n): n is number => n !== null);
+    if (nums.length === 0) continue;
 
-    const key = `${salary.currency}:${salary.period}`;
-
+    const currency = s.currency.toUpperCase();
+    const key = `${currency}:${s.period}`;
     if (!groups.has(key)) {
       groups.set(key, {
-        currency: salary.currency,
-        period: salary.period,
+        currency,
+        period: s.period,
         values: [],
-        postingIds: new Set(),
+        midpoints: [],
       });
     }
-
-    const group = groups.get(key)!;
-
-    if (salary.min !== null) {
-      group.values.push(salary.min);
-    }
-
-    if (salary.max !== null) {
-      group.values.push(salary.max);
-    }
-
-    group.postingIds.add(posting.id);
+    const g = groups.get(key)!;
+    g.values.push(...nums);
+    g.midpoints.push(nums.reduce((a, b) => a + b, 0) / nums.length);
   }
 
-  return Array.from(groups.values())
-    .filter((group) => group.values.length > 0)
-    .map((group) => ({
-      currency: group.currency,
-      period: group.period,
-      min: Math.min(...group.values),
-      max: Math.max(...group.values),
-      median: calculateMedian(group.values),
-      postingCount: group.postingIds.size,
-    }));
+  return [...groups.values()].map((g) => ({
+    currency: g.currency,
+    period: g.period,
+    min: Math.min(...g.values),
+    max: Math.max(...g.values),
+    median: calculateMedian(g.midpoints),
+    postingCount: g.midpoints.length,
+  }));
 }
 
 function buildFindings(
@@ -148,6 +135,9 @@ function buildFindings(
       const postingIds = [...new Set(finding.postingIds)].filter((id) =>
         validIds.has(id),
       );
+
+      const dropped = new Set(finding.postingIds).size - postingIds.length;
+      if (dropped > 0) debug("llm", "dropped unknown posting ids", { dropped });
 
       const count = postingIds.length;
 
@@ -206,10 +196,8 @@ export async function analyzeMarket(): Promise<void> {
         const cachedPath = path.join(PATHS.postings, `${cached.slug}.json`);
 
         if (await fileExists(cachedPath)) {
-          debug("cache", "skipped", {
-            file: name,
-            slug: cached.slug,
-          });
+          info(`Skipped (already extracted): ${name}`);
+          debug("cache", "skipped", { file: name, slug: cached.slug });
           continue;
         }
       }

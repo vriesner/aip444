@@ -1,0 +1,54 @@
+{
+  "jobTitle": "Junior ERP & Data Analyst",
+  "company": "Altfinance",
+  "location": "Newmarket, ON",
+  "remoteStatus": "hybrid",
+  "requiredSkills": [
+    "Microsoft Excel",
+    "SAP",
+    "communication",
+    "organizational skills",
+    "attention to detail",
+    "analytical mindset",
+    "problem solving"
+  ],
+  "preferredSkills": [
+    "customs documentation",
+    "import/export processes",
+    "CVSA reporting",
+    "post-secondary education in Supply Chain",
+    "Business Administration",
+    "IT"
+  ],
+  "experienceLevel": "entry",
+  "yearsExperience": "0–3 years",
+  "educationRequirements": "Post-secondary education in Supply Chain, Business Administration, IT, or a related discipline",
+  "salary": {
+    "min": 23,
+    "max": 26,
+    "currency": null,
+    "period": "hour",
+    "rawText": "$23.00-$26.00 per hour"
+  },
+  "responsibilities": [
+    "Coordinate inbound and outbound shipments with suppliers, carriers, and drivers.",
+    "Monitor supplier deliveries and follow up to ensure materials arrive on schedule.",
+    "Communicate shipment updates and escalate delivery or material issues when required.",
+    "Maintain accurate purchasing and logistics information within SAP and other internal systems.",
+    "Prepare reports and analyze data related to inventory, supplier performance, and logistics activities.",
+    "Support customs documentation and trade compliance activities as needed.",
+    "Work closely with Purchasing, Logistics, Warehouse, and Operations teams to keep production running efficiently."
+  ],
+  "interviewSignals": {
+    "processDescription": null,
+    "technicalAssessments": [
+      "Excel assessment"
+    ],
+    "competenciesAndValues": []
+  },
+  "id": "altfinance-junior-erp-data-analyst-ac02c3",
+  "sourceFile": "ca.indeed.com-Junior ERP Data Analyst - Newmarket ON.pdf",
+  "contentHash": "ac02c3a8f8f07d59ccdd758b987d37ea20ac753ce5148de679a31565738e5e25",
+  "extractedAt": "2026-12-10T15:49:00.633Z",
+  "model": "openai/gpt-4o-mini"
+}

@@ -1,0 +1,50 @@
+{
+  "jobTitle": "Client Data Steward",
+  "company": "CHANEL CANADA ULC.",
+  "location": "Toronto, ON",
+  "remoteStatus": "not_stated",
+  "requiredSkills": [
+    "customer data management",
+    "data governance principles",
+    "data quality standards",
+    "communication skills",
+    "organizational skills",
+    "attention to detail",
+    "ability to prioritize"
+  ],
+  "preferredSkills": [
+    "familiarity with data protection regulations"
+  ],
+  "experienceLevel": "intermediate",
+  "yearsExperience": "2-4 years",
+  "educationRequirements": null,
+  "salary": {
+    "min": 75000,
+    "max": 75000,
+    "currency": null,
+    "period": "year",
+    "rawText": "$75,000 a year"
+  },
+  "responsibilities": [
+    "Ensure data quality and consistency by performing profiling, cleansing, and standardization activities on customer data.",
+    "Ensure accurate data consolidation by executing manual reviews and match & merge operations.",
+    "Become the ambassador of best practices for customer data management by training and educating internal users.",
+    "Contribute to the resolution of customer data issues by identifying underlying causes and implementing solutions.",
+    "Ensure Data Subject Requests are actioned in time and efficiently by designing and owning a centralized process.",
+    "Provide wider support to the Project team in conducting testing and data operations across various touchpoints.",
+    "Support the definition of client data management rules in Canada market CRM platforms.",
+    "Assist legal with Data Privacy Impact Assessments documenting technical requirements of projects.",
+    "Support CRM and Fashion team with client data insights, analytics, and reporting.",
+    "Support Fashion CRM with additional clientelling-related projects and tasks."
+  ],
+  "interviewSignals": {
+    "processDescription": null,
+    "technicalAssessments": [],
+    "competenciesAndValues": []
+  },
+  "id": "chanel-canada-ulc-client-data-steward-73dc64",
+  "sourceFile": "ca.indeed.com-Client Data Steward - Toronto ON.pdf",
+  "contentHash": "73dc64c3e2f18f7b5ecee278a2ea93068cb5005674bd148356001a3aaea083f1",
+  "extractedAt": "2026-12-10T15:48:36.677Z",
+  "model": "openai/gpt-4o-mini"
+}

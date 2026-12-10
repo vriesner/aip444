@@ -1,0 +1,65 @@
+{
+  "jobTitle": "Junior AI Developer",
+  "company": "Max Advanced Brakes",
+  "location": "Markham, ON L6C 3A1",
+  "remoteStatus": "onsite",
+  "requiredSkills": [
+    "Python",
+    "REST APIs",
+    "Git",
+    "software testing",
+    "SQL",
+    "secure handling of credentials and data"
+  ],
+  "preferredSkills": [
+    "retrieval-augmented generation",
+    "embeddings",
+    "tool calling",
+    "FastAPI",
+    "Flask",
+    "JavaScript",
+    "TypeScript",
+    "cloud deployment",
+    "containers",
+    "CI/CD",
+    "application logging"
+  ],
+  "experienceLevel": "junior",
+  "yearsExperience": "0 to 2 years of relevant development experience",
+  "educationRequirements": "Diploma or bachelor's degree in Computer Science, Software Engineering, Artificial Intelligence, Information Technology, or a related technical field, or equivalent practical experience.",
+  "salary": {
+    "min": 80000,
+    "max": 100000,
+    "currency": null,
+    "period": "year",
+    "rawText": "$80,000.00-$100,000.00 per year"
+  },
+  "responsibilities": [
+    "Help build and improve AI applications that solve practical business problems",
+    "Implement assigned AI features using approved models, APIs, frameworks, and existing application patterns",
+    "Build and test scoped API integrations, prompt templates, structured output handling, and simple workflow automations under senior review",
+    "Assist with retrieval and knowledge search features, including preparing source material and checking that outputs are grounded in the right information",
+    "Write readable code, use Git, add tests, and address code review feedback",
+    "Check AI-generated code before using it",
+    "Prepare, clean, and validate data needed for assigned workflows",
+    "Write database queries and investigate data quality issues within the project scope",
+    "Document setup steps, code changes, data dependencies, and known limitations so others can maintain the work",
+    "Create and run test cases for normal inputs, edge cases, incorrect outputs, and integration failures",
+    "Help reproduce defects, review application logs, and make approved fixes",
+    "Escalate unclear requirements, security concerns, and complex production issues",
+    "Assist with releases and monitoring using established procedures",
+    "Join workflow discussions and user testing, clarify assigned requirements, and incorporate feedback into the features you are building",
+    "Follow approved data handling and secure coding practices",
+    "Help maintain user instructions and simple demonstrations, and suggest improvements based on feedback and test results."
+  ],
+  "interviewSignals": {
+    "processDescription": null,
+    "technicalAssessments": [],
+    "competenciesAndValues": []
+  },
+  "id": "max-advanced-brakes-junior-ai-developer-d4082d",
+  "sourceFile": "ca.indeed.com-Junior AI Developer - Markham ON L6C 3A1.pdf",
+  "contentHash": "d4082df1b4c5ff3a3bf862be8925edd1913959c477f405396a957672e27a96c4",
+  "extractedAt": "2026-12-10T15:48:49.242Z",
+  "model": "openai/gpt-4o-mini"
+}

@@ -1,0 +1,55 @@
+{
+  "jobTitle": "Jr. Software Engineer (New Grad)",
+  "company": "Wolf Advanced Technology",
+  "location": "Aurora, Ontario",
+  "remoteStatus": "not_stated",
+  "requiredSkills": [
+    "C",
+    "C++",
+    "C#",
+    ".NET 8",
+    "Linux",
+    "Windows",
+    "GitHub"
+  ],
+  "preferredSkills": [
+    "AI concepts",
+    "inference",
+    "agent development",
+    "electronics"
+  ],
+  "experienceLevel": "entry",
+  "yearsExperience": null,
+  "educationRequirements": "recent graduate in Software Engineering, Computer Science, or a related field with a focus on AI",
+  "salary": {
+    "min": 70000,
+    "max": 80000,
+    "currency": null,
+    "period": "year",
+    "rawText": "$70,000 - 80,000"
+  },
+  "responsibilities": [
+    "Contribute to the end-to-end design, development, and deployment of software applications as part of a special project team",
+    "Write, test, and maintain code across front-end web/app interfaces and back-end services",
+    "Develop back-end services and APIs using .NET 8 and C#",
+    "Design and implement Linux and Windows drivers and applications using C and C++",
+    "Identify, troubleshoot, and resolve software bugs; deploy enhancements and updates",
+    "Support AI-related development, including inference and agent-based systems",
+    "Write and maintain scripts to improve automation and operational efficiency",
+    "Participate in version control and code management using GitHub",
+    "Perform administrative and coordination tasks related to software project management",
+    "Collaborate effectively with peers, colleagues, and leadership while maintaining strong working relationships",
+    "Take ownership of assigned projects with minimal oversight",
+    "Contribute to additional tasks and projects as required"
+  ],
+  "interviewSignals": {
+    "processDescription": "To join our pack, applicants must be able to provide valid documentation to show Canadian or US citizenship or Canadian Permanent Residency and undergo a police check with no criminal background.",
+    "technicalAssessments": [],
+    "competenciesAndValues": []
+  },
+  "id": "wolf-advanced-technology-jr-software-engineer-new-7dc9f0",
+  "sourceFile": "ca.indeed.com-Jr Software Engineer New Grad - Aurora ON L4G 7A9.pdf",
+  "contentHash": "7dc9f000195ed0d131926c754453727a419bd0892e4ba1a920b516e146eecd3b",
+  "extractedAt": "2026-12-10T15:48:41.871Z",
+  "model": "openai/gpt-4o-mini"
+}

@@ -1,0 +1,47 @@
+{
+  "jobTitle": "Applied AI Engineer",
+  "company": "Opifiny Corp",
+  "location": "York, ON M6B 1W3",
+  "remoteStatus": "onsite",
+  "requiredSkills": [
+    ".NET (C#)",
+    "Python",
+    "React",
+    "AI"
+  ],
+  "preferredSkills": [
+    "Bachelor's Degree",
+    "organizational skills",
+    "problem-solving skills",
+    "communication skills",
+    "collaborative mindset"
+  ],
+  "experienceLevel": "intermediate",
+  "yearsExperience": "2 years",
+  "educationRequirements": "Bachelor's Degree",
+  "salary": {
+    "min": 85000,
+    "max": 115000,
+    "currency": null,
+    "period": "year",
+    "rawText": "$85,000–$115,000 a year"
+  },
+  "responsibilities": [
+    "Plan, document and execute AI-related projects from conception to deployment.",
+    "Design, develop, and deploy AI models and tools to enhance our product offerings.",
+    "Collaborate with cross-functional teams to implement AI features into our applications.",
+    "Develop and maintain clean, scalable code in .NET (C#), Python, and React.",
+    "Conduct testing, debugging, and performance optimization for AI components.",
+    "Stay up to date with the latest AI trends and technologies to keep Opifiny at the cutting edge."
+  ],
+  "interviewSignals": {
+    "processDescription": "We use artificial intelligence to help assess résumés for this role.",
+    "technicalAssessments": [],
+    "competenciesAndValues": []
+  },
+  "id": "opifiny-corp-applied-ai-engineer-c0576b",
+  "sourceFile": "ca.indeed.com-Applied AI Engineer - York ON M6B 1W3.pdf",
+  "contentHash": "c0576b36f3ab739ce23933bb60a34faad3c111a0b495e95c6733c76a4d928521",
+  "extractedAt": "2026-12-10T15:48:31.735Z",
+  "model": "openai/gpt-4o-mini"
+}

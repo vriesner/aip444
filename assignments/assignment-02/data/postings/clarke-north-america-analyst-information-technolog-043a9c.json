@@ -1,0 +1,63 @@
+{
+  "jobTitle": "Analyst, Information Technology",
+  "company": "Clarke North America",
+  "location": "Concord, ON",
+  "remoteStatus": "onsite",
+  "requiredSkills": [
+    "JavaScript",
+    "TypeScript",
+    "Python",
+    "AI development tools",
+    "Git",
+    "APIs",
+    "relational databases",
+    "SQL"
+  ],
+  "preferredSkills": [
+    "C#/.NET",
+    "SQL Server",
+    "Azure",
+    "Power Platform",
+    "Power BI",
+    "automated testing",
+    "CI/CD pipelines",
+    "application monitoring",
+    "transportation systems",
+    "logistics systems",
+    "operational business systems"
+  ],
+  "experienceLevel": "not_stated",
+  "yearsExperience": null,
+  "educationRequirements": null,
+  "salary": {
+    "min": 58000,
+    "max": 72000,
+    "currency": null,
+    "period": "year",
+    "rawText": "$58,000–$72,000 a year"
+  },
+  "responsibilities": [
+    "Develop and enhance internal applications using JavaScript/TypeScript, frontend frameworks, Python, and backend services.",
+    "Work with business users to understand workflows, clarify requirements, and define acceptance criteria.",
+    "Collaborate with other developers on shared projects, coordinate changes, and follow team coding standards and architectural patterns.",
+    "Build and maintain APIs, integrations, reporting tools, and workflow automations.",
+    "Investigate recurring application issues, identify root causes, and implement lasting improvements.",
+    "Use AI development tools to assist with implementation, debugging, refactoring, and testing while reviewing and validating the resulting code.",
+    "Use Git to contribute changes through branches, meaningful commits, and pull requests.",
+    "Participate in code reviews, provide constructive feedback, and incorporate feedback from teammates.",
+    "Write and maintain appropriate tests, validate data accuracy, and support user acceptance testing.",
+    "Follow secure development practices and protect credentials, business data, and other sensitive information.",
+    "Document application behaviour, technical decisions, and support procedures.",
+    "Support the applications the team develops and communicate progress, dependencies, and blockers clearly."
+  ],
+  "interviewSignals": {
+    "processDescription": null,
+    "technicalAssessments": [],
+    "competenciesAndValues": []
+  },
+  "id": "clarke-north-america-analyst-information-technolog-043a9c",
+  "sourceFile": "ca.indeed.com-Analyst Information Technology - Concord ON.pdf",
+  "contentHash": "043a9cbd072846868d17e9630fc3dc9b5afe9d8ce181b8631ab6a2ad73275d3b",
+  "extractedAt": "2026-12-10T15:48:27.336Z",
+  "model": "openai/gpt-4o-mini"
+}

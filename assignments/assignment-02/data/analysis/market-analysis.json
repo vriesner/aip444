@@ -1,0 +1,228 @@
+{
+  "generatedAt": "2026-12-10T15:59:31.572Z",
+  "totalPostings": 8,
+  "summary": "The job postings highlight a demand for skills in SQL, Python, and C#, with a notable emphasis on AI development tools. Most positions require either entry/junior or intermediate experience levels, with a mix of educational backgrounds including bachelor's degrees and post-secondary education in relevant fields. Roles primarily focus on software development, data management, and collaboration across teams.",
+  "requiredSkills": [
+    {
+      "skill": "SQL",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "clarke-north-america-analyst-information-technolog-043a9c",
+        "pala-interactive-canada-inc-junior-database-admini-673dde"
+      ],
+      "count": 3,
+      "percentage": 37.5
+    },
+    {
+      "skill": "Python",
+      "postingIds": [
+        "max-advanced-brakes-junior-ai-developer-d4082d",
+        "clarke-north-america-analyst-information-technolog-043a9c",
+        "opifiny-corp-applied-ai-engineer-c0576b"
+      ],
+      "count": 3,
+      "percentage": 37.5
+    },
+    {
+      "skill": "C#",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "opifiny-corp-applied-ai-engineer-c0576b",
+        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
+      ],
+      "count": 3,
+      "percentage": 37.5
+    },
+    {
+      "skill": ".NET (C#)",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "opifiny-corp-applied-ai-engineer-c0576b",
+        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
+      ],
+      "count": 3,
+      "percentage": 37.5
+    },
+    {
+      "skill": "Git",
+      "postingIds": [
+        "max-advanced-brakes-junior-ai-developer-d4082d",
+        "clarke-north-america-analyst-information-technolog-043a9c",
+        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
+      ],
+      "count": 3,
+      "percentage": 37.5
+    },
+    {
+      "skill": "AI development tools",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "clarke-north-america-analyst-information-technolog-043a9c",
+        "opifiny-corp-applied-ai-engineer-c0576b"
+      ],
+      "count": 3,
+      "percentage": 37.5
+    }
+  ],
+  "preferredSkills": [
+    {
+      "skill": "JavaScript",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "max-advanced-brakes-junior-ai-developer-d4082d",
+        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
+      ],
+      "count": 3,
+      "percentage": 37.5
+    },
+    {
+      "skill": "Azure",
+      "postingIds": [
+        "clarke-north-america-analyst-information-technolog-043a9c",
+        "amaris-consulting-software-engineer-sql-c-b856ce"
+      ],
+      "count": 2,
+      "percentage": 25
+    },
+    {
+      "skill": "C#/.NET",
+      "postingIds": [
+        "clarke-north-america-analyst-information-technolog-043a9c",
+        "pala-interactive-canada-inc-junior-database-admini-673dde"
+      ],
+      "count": 2,
+      "percentage": 25
+    },
+    {
+      "skill": "relational databases",
+      "postingIds": [
+        "clarke-north-america-analyst-information-technolog-043a9c",
+        "pala-interactive-canada-inc-junior-database-admini-673dde"
+      ],
+      "count": 2,
+      "percentage": 25
+    }
+  ],
+  "experienceLevels": [
+    {
+      "level": "intermediate",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "chanel-canada-ulc-client-data-steward-73dc64",
+        "clarke-north-america-analyst-information-technolog-043a9c",
+        "opifiny-corp-applied-ai-engineer-c0576b",
+        "pala-interactive-canada-inc-junior-database-admini-673dde"
+      ],
+      "count": 5,
+      "percentage": 62.5
+    },
+    {
+      "level": "entry/junior",
+      "postingIds": [
+        "altfinance-junior-erp-data-analyst-ac02c3",
+        "max-advanced-brakes-junior-ai-developer-d4082d",
+        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
+      ],
+      "count": 3,
+      "percentage": 37.5
+    }
+  ],
+  "educationRequirements": [
+    {
+      "requirement": "Bachelor's degree in Computer Science or related field",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "opifiny-corp-applied-ai-engineer-c0576b",
+        "pala-interactive-canada-inc-junior-database-admini-673dde"
+      ],
+      "count": 3,
+      "percentage": 37.5
+    }
+  ],
+  "responsibilityThemes": [
+    {
+      "theme": "Software Development",
+      "description": "Design, develop, and maintain software applications and features.",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "max-advanced-brakes-junior-ai-developer-d4082d",
+        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
+      ],
+      "count": 3,
+      "percentage": 37.5
+    },
+    {
+      "theme": "Data Management and Analysis",
+      "description": "Manage and analyze data to ensure quality and support decision-making processes.",
+      "postingIds": [
+        "altfinance-junior-erp-data-analyst-ac02c3",
+        "chanel-canada-ulc-client-data-steward-73dc64"
+      ],
+      "count": 2,
+      "percentage": 25
+    },
+    {
+      "theme": "Collaboration and Communication",
+      "description": "Work with cross-functional teams and communicate effectively to achieve project goals.",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "clarke-north-america-analyst-information-technolog-043a9c"
+      ],
+      "count": 2,
+      "percentage": 25
+    }
+  ],
+  "emphasizedCompetencies": [
+    {
+      "competency": "Attention to Detail",
+      "postingIds": [
+        "altfinance-junior-erp-data-analyst-ac02c3",
+        "chanel-canada-ulc-client-data-steward-73dc64"
+      ],
+      "count": 2,
+      "percentage": 25
+    },
+    {
+      "competency": "Problem Solving",
+      "postingIds": [
+        "altfinance-junior-erp-data-analyst-ac02c3",
+        "opifiny-corp-applied-ai-engineer-c0576b"
+      ],
+      "count": 2,
+      "percentage": 25
+    },
+    {
+      "competency": "Communication Skills",
+      "postingIds": [
+        "altfinance-junior-erp-data-analyst-ac02c3",
+        "chanel-canada-ulc-client-data-steward-73dc64"
+      ],
+      "count": 2,
+      "percentage": 25
+    }
+  ],
+  "interviewPatterns": [],
+  "salaryStatistics": [
+    {
+      "currency": "currency not stated",
+      "period": "hour",
+      "min": 23,
+      "max": 26,
+      "median": 24.5,
+      "postingCount": 1
+    },
+    {
+      "currency": "currency not stated",
+      "period": "year",
+      "min": 58000,
+      "max": 120000,
+      "median": 90000,
+      "postingCount": 7
+    }
+  ],
+  "salaryNotes": "Salaries are reported separately by currency and pay period and are not converted.",
+  "limitations": [
+    "8 of 8 postings state a salary figure; 8 also gave a pay period and are included in the statistics. Currency is only labelled when the posting names it explicitly.",
+    "Some postings do not specify education requirements, limiting analysis on educational trends."
+  ]
+}

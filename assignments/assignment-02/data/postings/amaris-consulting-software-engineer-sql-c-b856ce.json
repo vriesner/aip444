@@ -1,0 +1,66 @@
+{
+  "jobTitle": "Software Engineer - SQL / C#",
+  "company": "Amaris Consulting",
+  "location": "Toronto, ON",
+  "remoteStatus": "hybrid",
+  "requiredSkills": [
+    "SQL",
+    "C#",
+    ".NET",
+    "Blazor",
+    "Entity Framework Core",
+    "T-SQL",
+    "Microsoft SQL Server",
+    "Visual Studio",
+    "AI development tools"
+  ],
+  "preferredSkills": [
+    "ASP.NET",
+    "JavaScript",
+    "Microsoft SQL Server 2019",
+    "Microsoft SQL Server 2025",
+    "stored procedures",
+    "query optimization",
+    "relational database design",
+    "Azure",
+    "data pipelines",
+    "microservices"
+  ],
+  "experienceLevel": "intermediate",
+  "yearsExperience": "At least 2 years of experience in database development.",
+  "educationRequirements": "Bachelor’s degree in Computer Science, Electrical Engineering, Computer Engineering or a related field.",
+  "salary": {
+    "min": 90000,
+    "max": 120000,
+    "currency": null,
+    "period": "year",
+    "rawText": "90K-120K"
+  },
+  "responsibilities": [
+    "Design and build the user interface and backend of .NET web applications.",
+    "Develop application features using C#, Blazor, ASP.NET and Entity Framework Core.",
+    "Design, query and optimize relational databases using SQL Server and T-SQL.",
+    "Scope technical work, prepare initial estimates and support them with clear reasoning.",
+    "Participate in technical design discussions, whiteboarding sessions and code reviews.",
+    "Present technical ideas and explain design decisions to technical stakeholders.",
+    "Independently design and implement complex processes with limited supervision.",
+    "Assess technical options and make informed design decisions based on impact and feasibility.",
+    "Define implementation milestones and testing processes.",
+    "Write thorough unit tests using the team’s tools and standards.",
+    "Use AI-assisted development and data-processing tools to automate tasks and process large volumes of data.",
+    "Contribute to a structured, milestone-driven delivery process."
+  ],
+  "interviewSignals": {
+    "processDescription": "Candidates will receive feedback on their application within a maximum of 45 days from the date of application or from their most recent interview stage.",
+    "technicalAssessments": [
+      "technical assessment",
+      "case study"
+    ],
+    "competenciesAndValues": []
+  },
+  "id": "amaris-consulting-software-engineer-sql-c-b856ce",
+  "sourceFile": "ca.indeed.com-Software Engineer - SQL C - Toronto ON.pdf",
+  "contentHash": "b856ceca7dac630397a67b6f3e367bd77c02515f5661099892f6fa5a76e1cd47",
+  "extractedAt": "2026-12-10T15:49:06.870Z",
+  "model": "openai/gpt-4o-mini"
+}

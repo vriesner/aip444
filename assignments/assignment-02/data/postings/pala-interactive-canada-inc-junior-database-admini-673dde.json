@@ -1,0 +1,62 @@
+{
+  "jobTitle": "Junior Database Administrator",
+  "company": "Pala Interactive Canada Inc.",
+  "location": "North York, ON",
+  "remoteStatus": "hybrid",
+  "requiredSkills": [
+    "MySQL",
+    "SQL",
+    "Linux (Red Hat, CentOS)",
+    "AWS (EC2, RDS, S3, CloudWatch)",
+    "Apache",
+    "NGINX",
+    "Bash/Shell scripting"
+  ],
+  "preferredSkills": [
+    "MySQL replication",
+    "VMware",
+    "Tomcat",
+    "Git",
+    "Docker",
+    "Puppet/Chef/Ansible",
+    "DNS",
+    "SSL",
+    "LDAP",
+    "VPN",
+    "Analytical and problem-solving skills",
+    "Strong communication",
+    "Organized and detail-oriented",
+    "Self-motivated",
+    "Collaborative team player",
+    "Adaptable and eager to learn"
+  ],
+  "experienceLevel": "intermediate",
+  "yearsExperience": "2 to 4 years of database administration experience",
+  "educationRequirements": "Diploma or Bachelor's degree in Computer Science or related field.",
+  "salary": {
+    "min": 95000,
+    "max": 105000,
+    "currency": null,
+    "period": "year",
+    "rawText": "$95,000–$105,000 a year"
+  },
+  "responsibilities": [
+    "Assist with administration and maintenance of MySQL databases.",
+    "Monitor database health, performance, and availability.",
+    "Perform backups, restores, and disaster recovery tasks.",
+    "Support MySQL replication and database patching.",
+    "Troubleshoot database performance issues.",
+    "Collaborate with Development, QA, DevOps, Infrastructure, and Security teams.",
+    "Participate in production support and on-call rotation after training."
+  ],
+  "interviewSignals": {
+    "processDescription": null,
+    "technicalAssessments": [],
+    "competenciesAndValues": []
+  },
+  "id": "pala-interactive-canada-inc-junior-database-admini-673dde",
+  "sourceFile": "ca.indeed.com-Junior Database Administrator - North York ON.pdf",
+  "contentHash": "673ddeee0e5974a1324c857598d36fc09a51cc238c2fca65785c30c686423ff5",
+  "extractedAt": "2026-12-10T15:48:54.172Z",
+  "model": "openai/gpt-4o-mini"
+}

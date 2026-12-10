@@ -19,6 +19,7 @@ import { extractPdfText, readFileBytes } from "../lib/pdf.js";
 import { redactPii } from "../lib/redact.js";
 
 import {
+  RESUME_SCHEMA_VERSION,
   StoredResumeSchema,
   type FinalMarketAnalysis,
   type StoredResume,
@@ -43,15 +44,11 @@ export async function buildProfile(): Promise<void> {
 
   // 2. Validate required input files.
   if (!(await fileExists(PATHS.inputResume))) {
-    throw new Error(
-      `Resume PDF not found: ${PATHS.inputResume}`,
-    );
+    throw new Error(`Resume PDF not found: ${PATHS.inputResume}`);
   }
 
   if (!(await fileExists(MARKET_JSON))) {
-    throw new Error(
-      "Market analysis not found. Run analyze-market first.",
-    );
+    throw new Error("Market analysis not found. Run analyze-market first.");
   }
 
   // 3. Hash the resume PDF.
@@ -67,12 +64,13 @@ export async function buildProfile(): Promise<void> {
       const parsed = StoredResumeSchema.safeParse(saved);
 
       if (!parsed.success) {
-        throw new Error(
-          "Saved resume does not match StoredResumeSchema.",
-        );
+        throw new Error("Saved resume does not match StoredResumeSchema.");
       }
 
-      if (parsed.data.contentHash === hash) {
+      if (
+        parsed.data.contentHash === hash &&
+        parsed.data.schemaVersion === RESUME_SCHEMA_VERSION
+      ) {
         resume = parsed.data;
 
         info("Skipped resume extraction (unchanged).");
@@ -109,6 +107,7 @@ export async function buildProfile(): Promise<void> {
       contentHash: hash,
       extractedAt: new Date().toISOString(),
       model: MODELS.extract,
+      schemaVersion: RESUME_SCHEMA_VERSION,
       redactions: counts,
     });
 

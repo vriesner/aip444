@@ -150,10 +150,11 @@ export const ResumeSchema = z.object({
   ),
   projects: z.array(
     z.object({
-      id: z.string(), // "proj-1", ...
+      id: z.string(),
       name: z.string(),
       description: z.string().nullable(),
-      technologies: z.array(z.string()),
+      highlights: z.array(z.string()), // every bullet, close to original wording
+      technologies: z.array(z.string()), // include TLS, systemd, syslog, JSON Schema, Debian, Vercel...
       outcomes: z.array(z.string()),
     }),
   ),
@@ -163,18 +164,23 @@ export const ResumeSchema = z.object({
       credential: z.string(),
       institution: z.string().nullable(),
       dates: z.string().nullable(),
+      gpa: z.string().nullable(),
     }),
   ),
   certifications: z.array(z.string()),
-  // TODO: other accomplishments, volunteer work, awards, languages...
+  accomplishments: z.array(z.string()), // awards, GPA-type items, volunteer, etc.
 });
 export type Resume = z.infer<typeof ResumeSchema>;
+
+/** Bump whenever ResumeSchema or the resume prompt changes, to invalidate cached resume.json. */
+export const RESUME_SCHEMA_VERSION = 2;
 
 export const StoredResumeSchema = ResumeSchema.extend({
   sourceFile: z.string(),
   contentHash: z.string(),
   extractedAt: z.string(),
   model: z.string(),
+  schemaVersion: z.number(),
   redactions: z.record(z.string(), z.number()), // counts only, e.g. { email: 1 }
 });
 export type StoredResume = z.infer<typeof StoredResumeSchema>;

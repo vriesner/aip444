@@ -26,6 +26,7 @@ JOB TITLE AND COMPANY:
 - If no job title is identifiable, use an empty string.
 - Extract the company name only if explicitly stated; otherwise use null.
 - Extract the location only if explicitly stated; otherwise use null.
+- If the company is not stated, return the JSON value null, never the string "null" or "N/A".
 
 WORK ARRANGEMENT:
 - Use "remote" only when remote work is explicitly stated.

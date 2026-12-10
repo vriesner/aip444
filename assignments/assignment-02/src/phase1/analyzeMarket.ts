@@ -68,6 +68,8 @@ RULES:
   logistics or response timelines.
 - Do not infer interview assessments from ordinary job responsibilities.
 - Use concise, meaningful descriptions for responsibility themes.
+- summary must be 2-3 sentences describing the most common skills,
+  experience levels and kinds of roles. Never return an empty summary.
 - Do not calculate counts or percentages. The application will calculate
   them from the posting IDs.
 - Do not invent salary statistics. Salary calculations are performed
@@ -386,11 +388,20 @@ export async function analyzeMarket(): Promise<void> {
   ).length;
   const usedInStats = salaryStatistics.reduce((n, s) => n + s.postingCount, 0);
 
+  let summary = analysis.summary.trim();
+  if (!summary) {
+    warn(
+      "Market analysis model returned an empty summary; using a placeholder.",
+    );
+    summary =
+      "_The analysis model did not return a summary. See the sections below._";
+  }
+
   const results: FinalMarketAnalysis = {
     generatedAt: new Date().toISOString(),
     totalPostings,
 
-    summary: analysis.summary,
+    summary,
 
     requiredSkills: buildFindings(
       analysis.commonRequiredSkills,
@@ -442,7 +453,9 @@ export async function analyzeMarket(): Promise<void> {
         : null,
 
     limitations: [
-      `${withSalary} of ${totalPostings} postings state a salary figure; ${usedInStats} also gave a pay period and are included in the statistics. Currency is only labelled when the posting names it explicitly.`,      ...analysis.limitations,
+      `${withSalary} of ${totalPostings} postings state a salary figure; ${usedInStats} also gave a pay period and are included in the statistics. Currency is only labelled when the posting names it explicitly.`,
+      // Salary limitations come from code; the model can't see the computed stats.
+      ...analysis.limitations.filter((l) => !/salar/i.test(l)),
     ],
   };
 

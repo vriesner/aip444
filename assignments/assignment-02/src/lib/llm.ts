@@ -9,12 +9,14 @@ import { debug, error } from "./log.js";
 import { recordCost } from "./cost.js";
 
 dotenv.config({ path: path.resolve(process.cwd(), "../../.env"), quiet: true }); // repo-root .env
-dotenv.config({ quiet: true });                                                  // local .env fallback
+dotenv.config({ quiet: true }); // local .env fallback
 
 const FALLBACK_MODEL = "openai/gpt-4o-mini";
 export const MODELS = {
   extract: process.env.MODEL_EXTRACT ?? FALLBACK_MODEL,
   analyze: process.env.MODEL_ANALYZE ?? FALLBACK_MODEL,
+  profile:
+    process.env.MODEL_PROFILE ?? process.env.MODEL_ANALYZE ?? FALLBACK_MODEL,
 };
 
 let client: OpenAI | null = null;
@@ -23,7 +25,9 @@ export function getClient(): OpenAI {
   if (client) return client;
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
-    error("Missing OPENROUTER_API_KEY. Add it to your .env file (see .env.example).");
+    error(
+      "Missing OPENROUTER_API_KEY. Add it to your .env file (see .env.example).",
+    );
     process.exit(1);
   }
   client = new OpenAI({ baseURL: "https://openrouter.ai/api/v1", apiKey });
@@ -40,7 +44,9 @@ async function createWithRetry(
 ): Promise<OpenAI.Chat.ChatCompletion> {
   for (let attempt = 0; ; attempt++) {
     try {
-      return (await getClient().chat.completions.create(params as any)) as OpenAI.Chat.ChatCompletion;
+      return (await getClient().chat.completions.create(
+        params as any,
+      )) as OpenAI.Chat.ChatCompletion;
     } catch (e) {
       const status = (e as { status?: number }).status;
       const retryable = status === undefined || status === 429 || status >= 500;
@@ -50,7 +56,11 @@ async function createWithRetry(
         );
       }
       const delay = 1000 * 2 ** attempt;
-      debug("llm", `API error on ${label}, retrying`, { status, attempt: attempt + 1, delayMs: delay });
+      debug("llm", `API error on ${label}, retrying`, {
+        status,
+        attempt: attempt + 1,
+        delayMs: delay,
+      });
       await sleep(delay);
     }
   }
@@ -58,14 +68,14 @@ async function createWithRetry(
 
 export interface StructuredCallOptions<S extends z.ZodTypeAny> {
   schema: S;
-  schemaName: string;          // letters/numbers/underscores only, e.g. "job_posting"
+  schemaName: string; // letters/numbers/underscores only, e.g. "job_posting"
   system: string;
   user: string;
-  scope: string;               // cost bucket, e.g. "phase1"
-  label: string;               // for logs/errors, e.g. "extract:acme.pdf"
+  scope: string; // cost bucket, e.g. "phase1"
+  label: string; // for logs/errors, e.g. "extract:acme.pdf"
   model?: string;
   temperature?: number;
-  maxApiRetries?: number;        // default 2
+  maxApiRetries?: number; // default 2
   maxValidationRetries?: number; // default 1
 }
 
@@ -90,11 +100,17 @@ export async function structuredCall<S extends z.ZodTypeAny>(
       temperature: opts.temperature ?? 0,
       response_format: zodResponseFormat(opts.schema, opts.schemaName), // strict json_schema
       provider: { require_parameters: true }, // OpenRouter: only route to providers that honour the schema
-      usage: { include: true },               // OpenRouter: return cost in the response
+      usage: { include: true }, // OpenRouter: return cost in the response
     };
-    const res = await createWithRetry(params, opts.maxApiRetries ?? 2, opts.label);
+    const res = await createWithRetry(
+      params,
+      opts.maxApiRetries ?? 2,
+      opts.label,
+    );
 
-    const usage = res.usage as (OpenAI.CompletionUsage & { cost?: number }) | undefined;
+    const usage = res.usage as
+      | (OpenAI.CompletionUsage & { cost?: number })
+      | undefined;
     await recordCost({
       scope: opts.scope,
       label: opts.label,
@@ -132,18 +148,28 @@ export async function structuredCall<S extends z.ZodTypeAny>(
           });
           return parsed.data;
         }
-        problem = parsed.error.issues.map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`).join("; ");
+        problem = parsed.error.issues
+          .map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`)
+          .join("; ");
       }
     }
 
-    debug("llm", `validation failure on ${opts.label}`, { attempt: attempt + 1, problem });
+    debug("llm", `validation failure on ${opts.label}`, {
+      attempt: attempt + 1,
+      problem,
+    });
     if (content) {
       messages.push(
         { role: "assistant", content },
-        { role: "user", content: `That output failed validation: ${problem}. Return a corrected response that matches the schema exactly.` },
+        {
+          role: "user",
+          content: `That output failed validation: ${problem}. Return a corrected response that matches the schema exactly.`,
+        },
       );
     }
   }
 
-  throw new Error(`[${opts.label}] structured output still invalid after ${maxValidationRetries + 1} attempts: ${problem}`);
+  throw new Error(
+    `[${opts.label}] structured output still invalid after ${maxValidationRetries + 1} attempts: ${problem}`,
+  );
 }

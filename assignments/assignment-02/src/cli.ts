@@ -3,6 +3,7 @@
 import { Command } from "commander";
 import { setDebug, error } from "./lib/log.js";
 import { analyzeMarket } from "./phase1/analyzeMarket.js";
+import { buildProfile } from "./phase2/buildProfile.js";
 
 console.log("AIP444 Fall 2026 - Assignment 02");
 console.log("Victoria Friesner - 116534249");
@@ -21,9 +22,20 @@ program
 
 program
   .command("analyze-market")
-  .description("Extract new postings from input/postings and rebuild the market analysis")
+  .description(
+    "Extract new postings from input/postings and rebuild the market analysis",
+  )
   .action(async () => {
     await analyzeMarket();
+  });
+
+program
+  .command("build-profile")
+  .description(
+    "Extract input/resume.pdf and build the probe map from the market analysis",
+  )
+  .action(async () => {
+    await buildProfile();
   });
 
 program.parseAsync().catch((e) => {

@@ -83,6 +83,8 @@ SALARY:
 - Preserve ranges and single-value salary statements accurately.
 - A bare "$" symbol does NOT identify a currency. Set currency only if the text
   says CAD, USD, "Canadian", "US dollars", or similar. Otherwise use null.
+- If the posting gives no dollar amounts, return null for the entire salary
+  object. Never create a salary object whose rawText says "not specified".
 
 RESPONSIBILITIES:
 - Extract explicitly stated job responsibilities and duties.

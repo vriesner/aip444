@@ -327,6 +327,7 @@ export async function analyzeMarket(): Promise<void> {
 
   const validIds = new Set(postings.map((posting) => posting.id));
   const totalPostings = postings.length;
+  const withSalary = postings.filter((p) => p.salary).length;
 
   const results: FinalMarketAnalysis = {
     generatedAt: new Date().toISOString(),
@@ -380,7 +381,10 @@ export async function analyzeMarket(): Promise<void> {
 
     salaryNotes: analysis.salaryNotes,
 
-    limitations: analysis.limitations,
+    limitations: [
+      `${withSalary} of ${totalPostings} postings list a salary.`,
+      ...analysis.limitations,
+    ],
   };
 
   // 7. Save the final analysis and Markdown report.

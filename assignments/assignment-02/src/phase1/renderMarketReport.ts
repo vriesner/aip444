@@ -47,6 +47,19 @@ function renderSalary(
   return lines.join("\n");
 }
 
+function renderLimitations(analysis: FinalMarketAnalysis): string {
+  const staticNotes = [
+    "Salary statistics only compare postings with matching currencies and pay periods.",
+    "Missing information in individual postings is not inferred.",
+    "Findings are based on the available job postings and may not represent the entire job market.",
+  ];
+
+  // Model-written limitations first, then the fixed notes.
+  const all = [...analysis.limitations, ...staticNotes];
+
+  return all.map((item) => `- ${item}`).join("\n");
+}
+
 export function renderMarketReport(
   analysis: FinalMarketAnalysis,
 ): string {
@@ -152,15 +165,7 @@ ${renderSalary(analysis)}
 
 ## Limitations
 
-${
-  analysis.limitations.length === 0
-    ? "_No additional limitations reported._"
-    : analysis.limitations.map((item) => `- ${item}`).join("\n")
-}
-
-- Salary statistics only compare postings with matching currencies and pay periods.
-- Missing information in individual postings is not inferred.
-- Findings are based on the available job postings and may not represent the entire job market.
+${renderLimitations(analysis)}
 
 ---
 

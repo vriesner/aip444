@@ -81,6 +81,8 @@ SALARY:
 - Do not calculate annual salaries from hourly rates or vice versa.
 - Do not mistake bonuses, benefits, or unrelated numbers for base salary.
 - Preserve ranges and single-value salary statements accurately.
+- A bare "$" symbol does NOT identify a currency. Set currency only if the text
+  says CAD, USD, "Canadian", "US dollars", or similar. Otherwise use null.
 
 RESPONSIBILITIES:
 - Extract explicitly stated job responsibilities and duties.

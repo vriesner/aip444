@@ -73,6 +73,9 @@ RULES:
 - salaryNotes: write only a short qualitative note about comparability
   (for example, mixed currencies or pay periods). Do not state numbers.
   Use null if there is nothing useful to say.
+- Group education requirements into broad categories (for example
+  "Bachelor's degree in Computer Science or related field", "College diploma",
+  "No degree stated") before counting.
 
 Return only structured data matching the supplied schema.
 `;

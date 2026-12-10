@@ -69,3 +69,48 @@ export const MarketAnalysisSchema = z.object({
   limitations: z.array(z.string()),     // e.g. "only 2 postings listed salary"
 });
 export type MarketAnalysis = z.infer<typeof MarketAnalysisSchema>;
+
+
+/* ---------- Final market analysis (computed by application code) ---------- */
+
+export interface MarketFinding {
+  skill?: string;
+  level?: string;
+  requirement?: string;
+  theme?: string;
+  description?: string;
+  competency?: string;
+  pattern?: string;
+  postingIds: string[];
+  count: number;
+  percentage: number;
+}
+
+export interface SalaryStatistics {
+  currency: string;
+  period: string;
+  min: number;
+  max: number;
+  median: number;
+  postingCount: number;
+}
+
+export interface FinalMarketAnalysis {
+  generatedAt: string;
+  totalPostings: number;
+
+  summary: string;
+
+  requiredSkills: MarketFinding[];
+  preferredSkills: MarketFinding[];
+  experienceLevels: MarketFinding[];
+  educationRequirements: MarketFinding[];
+  responsibilityThemes: MarketFinding[];
+  emphasizedCompetencies: MarketFinding[];
+  interviewPatterns: MarketFinding[];
+
+  salaryStatistics: SalaryStatistics[];
+  salaryNotes: string | null;
+
+  limitations: string[];
+}

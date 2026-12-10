@@ -1,0 +1,402 @@
+// src/phase1/analyzeMarket.ts
+
+import path from "node:path";
+import { formatSummary } from "../lib/cost.js";
+
+import {
+  ensureDir,
+  fileExists,
+  listFiles,
+  makeSlug,
+  PATHS,
+  readJson,
+  sha256,
+  writeJson,
+  writeText,
+} from "../lib/files.js";
+
+import {
+  ManifestSchema,
+  MarketAnalysisSchema,
+  StoredPostingSchema,
+  type Manifest,
+  type StoredPosting,
+  type MarketFinding,
+  type SalaryStatistics,
+  type FinalMarketAnalysis,
+} from "../lib/schemas.js";
+
+import { MODELS, structuredCall } from "../lib/llm.js";
+import { extractPdfText, readFileBytes } from "../lib/pdf.js";
+import { extractPosting } from "./extractPosting.js";
+import { renderMarketReport } from "./renderMarketReport.js";
+import { debug, info, warn } from "../lib/log.js";
+
+const MARKET_PROMPT = `
+You are a job-market research analyst.
+
+Analyze the supplied collection of extracted job postings.
+
+RULES:
+- Use only the supplied posting data.
+- Never invent companies, skills, requirements, or interview practices.
+- Only use posting IDs that appear in the supplied data.
+- Return the original IDs associated with each finding.
+- Normalize equivalent skill names into consistent names.
+  For example, "JavaScript" and "JS" may be grouped together.
+- Do not combine unrelated skills.
+- Keep required skills and preferred skills separate.
+- Never classify a preferred skill as required.
+- Only include skills appearing in at least TWO distinct postings.
+- Only include experience levels and education requirements supported
+  by at least TWO distinct postings.
+- Responsibility themes must be supported by at least TWO postings.
+- Emphasized competencies must be explicitly supported by at least
+  TWO postings.
+- Interview patterns must be explicitly mentioned in at least
+  TWO postings.
+- Do not infer interview assessments from ordinary job responsibilities.
+- Use concise, meaningful descriptions for responsibility themes.
+- Do not calculate counts or percentages. The application will calculate
+  them from the posting IDs.
+- Do not invent salary statistics. Salary calculations are performed
+  separately by the application.
+- If no supported findings exist for a category, return an empty array.
+- In limitations, identify relevant data limitations without inventing facts.
+
+Return only structured data matching the supplied schema.
+`;
+
+function calculateMedian(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+
+  if (sorted.length % 2 === 0) {
+    return (sorted[middle - 1] + sorted[middle]) / 2;
+  }
+
+  return sorted[middle];
+}
+
+function calculateSalaryStatistics(
+  postings: StoredPosting[],
+): SalaryStatistics[] {
+  const groups = new Map<
+    string,
+    {
+      currency: string;
+      period: string;
+      values: number[];
+      postingIds: Set<string>;
+    }
+  >();
+
+  for (const posting of postings) {
+    const salary = posting.salary;
+
+    if (!salary || !salary.currency || !salary.period) {
+      continue;
+    }
+
+    const key = `${salary.currency}:${salary.period}`;
+
+    if (!groups.has(key)) {
+      groups.set(key, {
+        currency: salary.currency,
+        period: salary.period,
+        values: [],
+        postingIds: new Set(),
+      });
+    }
+
+    const group = groups.get(key)!;
+
+    if (salary.min !== null) {
+      group.values.push(salary.min);
+    }
+
+    if (salary.max !== null) {
+      group.values.push(salary.max);
+    }
+
+    group.postingIds.add(posting.id);
+  }
+
+  return Array.from(groups.values())
+    .filter((group) => group.values.length > 0)
+    .map((group) => ({
+      currency: group.currency,
+      period: group.period,
+      min: Math.min(...group.values),
+      max: Math.max(...group.values),
+      median: calculateMedian(group.values),
+      postingCount: group.postingIds.size,
+    }));
+}
+
+function buildFindings(
+  findings: Array<{
+    postingIds: string[];
+    [key: string]: unknown;
+  }>,
+  validIds: Set<string>,
+  totalPostings: number,
+): MarketFinding[] {
+  return findings
+    .map((finding) => {
+      // Remove IDs that do not correspond to actual postings.
+      const postingIds = [...new Set(finding.postingIds)].filter((id) =>
+        validIds.has(id),
+      );
+
+      const count = postingIds.length;
+
+      return {
+        ...finding,
+        postingIds,
+        count,
+        percentage: Number(((count / totalPostings) * 100).toFixed(1)),
+      } as MarketFinding;
+    })
+    .filter((finding) => finding.count >= 2)
+    .sort((a, b) => b.count - a.count);
+}
+
+export async function analyzeMarket(): Promise<void> {
+  // 1. Prepare directories and locate PDF files.
+
+  await Promise.all([
+    ensureDir(PATHS.postings),
+    ensureDir(PATHS.analysis),
+    ensureDir(PATHS.reports),
+  ]);
+
+  const pdfs = await listFiles(PATHS.inputPostings, ".pdf");
+
+  if (pdfs.length === 0) {
+    throw new Error(
+      `No PDF job postings found in ${PATHS.inputPostings}. ` +
+        "Add at least two job posting PDFs and try again.",
+    );
+  }
+
+  info(`Found ${pdfs.length} PDF posting(s).`);
+
+  // 2. Load the extraction manifest.
+
+  let manifest: Manifest = {};
+
+  if (await fileExists(PATHS.postingManifest)) {
+    const loaded = await readJson<unknown>(PATHS.postingManifest);
+    manifest = ManifestSchema.parse(loaded);
+  }
+
+  // 3. Extract new postings, skipping cached files.
+
+  for (const file of pdfs) {
+    const name = path.basename(file);
+
+    try {
+      const bytes = await readFileBytes(file);
+      const hash = sha256(bytes);
+
+      const cached = manifest[hash];
+
+      if (cached) {
+        const cachedPath = path.join(PATHS.postings, `${cached.slug}.json`);
+
+        if (await fileExists(cachedPath)) {
+          debug("cache", "skipped", {
+            file: name,
+            slug: cached.slug,
+          });
+          continue;
+        }
+      }
+
+      info(`Extracting: ${name}`);
+
+      const text = await extractPdfText(bytes, name);
+      const posting = await extractPosting(text, name);
+
+      const slug = makeSlug(
+        `${posting.company ?? ""} ${posting.jobTitle}`,
+        hash,
+      );
+
+      const extractedAt = new Date().toISOString();
+
+      const storedPosting: StoredPosting = {
+        ...posting,
+        id: slug,
+        sourceFile: name,
+        contentHash: hash,
+        extractedAt,
+        model: MODELS.extract,
+      };
+
+      // Validate the complete object before saving.
+      const validated = StoredPostingSchema.parse(storedPosting);
+
+      await writeJson(path.join(PATHS.postings, `${slug}.json`), validated);
+
+      // Save the manifest immediately after each successful extraction.
+      manifest[hash] = {
+        slug,
+        sourceFile: name,
+        extractedAt,
+      };
+
+      await writeJson(PATHS.postingManifest, manifest);
+
+      debug("extract", "saved posting", {
+        file: name,
+        id: slug,
+      });
+    } catch (e) {
+      warn(`Could not process ${name}: ${(e as Error).message}`);
+      continue;
+    }
+  }
+
+  // 4. Load and validate every stored posting.
+
+  const postingFiles = (await listFiles(PATHS.postings, ".json")).filter(
+    (file) => path.basename(file) !== "manifest.json",
+  );
+
+  const postings: StoredPosting[] = [];
+
+  for (const file of postingFiles) {
+    try {
+      const raw = await readJson<unknown>(file);
+      const posting = StoredPostingSchema.parse(raw);
+      postings.push(posting);
+    } catch (e) {
+      warn(
+        `Skipping invalid stored posting ${path.basename(file)}: ` +
+          `${(e as Error).message}`,
+      );
+    }
+  }
+
+  if (postings.length < 2) {
+    throw new Error(
+      `Market analysis requires at least 2 valid postings. ` +
+        `Currently available: ${postings.length}.`,
+    );
+  }
+
+  info(`Loaded ${postings.length} valid posting(s).`);
+
+  // 5. Send a compact representation to the market analysis model.
+
+  const analysisInput = postings.map((posting) => ({
+    id: posting.id,
+    jobTitle: posting.jobTitle,
+    salary: posting.salary
+      ? {
+          rawText: posting.salary.rawText,
+          currency: posting.salary.currency,
+          period: posting.salary.period,
+        }
+      : null,
+    requiredSkills: posting.requiredSkills,
+    preferredSkills: posting.preferredSkills,
+    experienceLevel: posting.experienceLevel,
+    yearsExperience: posting.yearsExperience,
+    educationRequirements: posting.educationRequirements,
+    responsibilities: posting.responsibilities,
+    interviewSignals: posting.interviewSignals,
+  }));
+
+  const analysis = await structuredCall({
+    schema: MarketAnalysisSchema,
+    schemaName: "market_analysis",
+    system: MARKET_PROMPT,
+    user:
+      "Analyze the following job postings:\n\n" +
+      JSON.stringify(analysisInput, null, 2),
+    scope: "phase1",
+    label: "market-analysis",
+    model: MODELS.analyze,
+  });
+
+  // 6. Validate posting IDs and calculate counts and percentages.
+
+  const validIds = new Set(postings.map((posting) => posting.id));
+  const totalPostings = postings.length;
+
+  const results: FinalMarketAnalysis = {
+    generatedAt: new Date().toISOString(),
+    totalPostings,
+
+    summary: analysis.summary,
+
+    requiredSkills: buildFindings(
+      analysis.commonRequiredSkills,
+      validIds,
+      totalPostings,
+    ),
+
+    preferredSkills: buildFindings(
+      analysis.commonPreferredSkills,
+      validIds,
+      totalPostings,
+    ),
+
+    experienceLevels: buildFindings(
+      analysis.experienceLevels,
+      validIds,
+      totalPostings,
+    ),
+
+    educationRequirements: buildFindings(
+      analysis.educationRequirements,
+      validIds,
+      totalPostings,
+    ),
+
+    responsibilityThemes: buildFindings(
+      analysis.responsibilityThemes,
+      validIds,
+      totalPostings,
+    ),
+
+    emphasizedCompetencies: buildFindings(
+      analysis.emphasizedCompetencies,
+      validIds,
+      totalPostings,
+    ),
+
+    interviewPatterns: buildFindings(
+      analysis.interviewPatterns,
+      validIds,
+      totalPostings,
+    ),
+
+    salaryStatistics: calculateSalaryStatistics(postings),
+
+    salaryNotes: analysis.salaryNotes,
+
+    limitations: analysis.limitations,
+  };
+
+  // 7. Save the final analysis and Markdown report.
+
+  const analysisPath = path.join(PATHS.analysis, "market-analysis.json");
+
+  const reportPath = path.join(PATHS.reports, "market-analysis.md");
+
+  await writeJson(analysisPath, results);
+
+  await writeText(reportPath, renderMarketReport(results));
+
+  // 8. Display completion summary.
+
+  info(`Market analysis complete.`);
+  info(`Analyzed ${totalPostings} posting(s).`);
+  info(`Report: ${reportPath}`);
+  info(`Analysis: ${analysisPath}`);
+  info(`Phase 1 costs: ${formatSummary("phase1")}`);
+}

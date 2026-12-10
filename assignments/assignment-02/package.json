@@ -4,7 +4,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "analyze-market": "tsx src/cli.ts analyze-market"
+    "analyze-market": "tsx src/cli.ts analyze-market",
+    "build-profile": "tsx src/cli.ts build-profile"
   },
   "keywords": [],
   "author": "",

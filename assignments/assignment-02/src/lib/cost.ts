@@ -1,3 +1,5 @@
+// src/lib/cost.ts
+
 import { appendJsonl, PATHS } from "./files.js";
 
 export interface CostEntry {

@@ -1,3 +1,5 @@
+// src/lib/schemas.ts
+
 import { z } from "zod";
 
 /* ---------- Posting (what the LLM extracts) ---------- */

@@ -1,3 +1,5 @@
+// src/lib/log.ts
+
 export type LogCategory =
   | "cache" | "extract" | "llm" | "research" | "interview" | "grade" | "general";
 

@@ -1,3 +1,5 @@
+// src/lib/pdf.ts
+
 import fs from "node:fs/promises";
 import { extractText, getDocumentProxy } from "unpdf";
 import { debug } from "./log.js";

@@ -32,13 +32,6 @@ import { extractPosting } from "./extractPosting.js";
 import { renderMarketReport } from "./renderMarketReport.js";
 import { debug, info, warn } from "../lib/log.js";
 
-console.log("AIP444 Fall 2026 - Assignment 02");
-console.log("Victoria Friesner - 116534249");
-console.log(
-  `Run Date: ${new Date().toISOString().replace("T", " ").substring(0, 19)}`,
-);
-console.log("--------------------------------------------------------------");
-
 const MARKET_PROMPT = `
 You are a job-market research analyst.
 
@@ -51,31 +44,36 @@ RULES:
 - Return the original IDs associated with each finding.
 - Normalize equivalent skill names into consistent names.
   For example, "JavaScript" and "JS" may be grouped together.
+- Merge variants of the same technology into one entry (for example "C#" and
+  ".NET (C#)"). Use specific technology names, not vague categories such as
+  "AI development tools", unless that exact phrase is required in the posting.
 - Do not combine unrelated skills.
 - Keep required skills and preferred skills separate.
 - Never classify a preferred skill as required.
 - Only include skills appearing in at least TWO distinct postings.
+- Treat "entry" and "junior" experience levels as the same group,
+  "entry/junior".
 - Only include experience levels and education requirements supported
   by at least TWO distinct postings.
+- Group education requirements into broad categories (for example
+  "Bachelor's degree in Computer Science or related field", "College diploma",
+  "No degree stated") before counting.
 - Responsibility themes must be supported by at least TWO postings.
 - Emphasized competencies must be explicitly supported by at least
   TWO postings.
 - Interview patterns must be explicitly mentioned in at least
   TWO postings.
+- Interview patterns must describe interview stages, formats, or assessments
+  (for example technical interview, coding test, case study), not hiring
+  logistics or response timelines.
 - Do not infer interview assessments from ordinary job responsibilities.
 - Use concise, meaningful descriptions for responsibility themes.
 - Do not calculate counts or percentages. The application will calculate
   them from the posting IDs.
 - Do not invent salary statistics. Salary calculations are performed
-  separately by the application.
+  separately by the application. Set salaryNotes to null.
 - If no supported findings exist for a category, return an empty array.
 - In limitations, identify relevant data limitations without inventing facts.
-- salaryNotes: write only a short qualitative note about comparability
-  (for example, mixed currencies or pay periods). Do not state numbers.
-  Use null if there is nothing useful to say.
-- Group education requirements into broad categories (for example
-  "Bachelor's degree in Computer Science or related field", "College diploma",
-  "No degree stated") before counting.
 
 Return only structured data matching the supplied schema.
 `;
@@ -220,6 +218,21 @@ export async function analyzeMarket(): Promise<void> {
       if (posting.company && bad.has(posting.company.trim().toLowerCase()))
         posting.company = null;
 
+      // A skill can't be both required and preferred: required wins.
+      const requiredLower = new Set(
+        posting.requiredSkills.map((s) => s.trim().toLowerCase()),
+      );
+      const before = posting.preferredSkills.length;
+      posting.preferredSkills = posting.preferredSkills.filter(
+        (s) => !requiredLower.has(s.trim().toLowerCase()),
+      );
+      if (posting.preferredSkills.length < before) {
+        debug("extract", "removed preferred skills duplicated in required", {
+          file: name,
+          removed: before - posting.preferredSkills.length,
+        });
+      }
+
       const slug = makeSlug(
         `${posting.company ?? ""} ${posting.jobTitle}`,
         hash,
@@ -327,7 +340,11 @@ export async function analyzeMarket(): Promise<void> {
 
   const validIds = new Set(postings.map((posting) => posting.id));
   const totalPostings = postings.length;
-  const withSalary = postings.filter((p) => p.salary).length;
+  const salaryStatistics = calculateSalaryStatistics(postings);
+  const withSalary = postings.filter(
+    (p) => p.salary && (p.salary.min !== null || p.salary.max !== null),
+  ).length;
+  const usedInStats = salaryStatistics.reduce((n, s) => n + s.postingCount, 0);
 
   const results: FinalMarketAnalysis = {
     generatedAt: new Date().toISOString(),
@@ -377,12 +394,15 @@ export async function analyzeMarket(): Promise<void> {
       totalPostings,
     ),
 
-    salaryStatistics: calculateSalaryStatistics(postings),
+    salaryStatistics: salaryStatistics,
 
-    salaryNotes: analysis.salaryNotes,
+    salaryNotes:
+      salaryStatistics.length > 1
+        ? "Salaries are reported separately by currency and pay period and are not converted."
+        : null,
 
     limitations: [
-      `${withSalary} of ${totalPostings} postings list a salary.`,
+      `${withSalary} of ${totalPostings} postings state a salary figure; ${usedInStats} also gave a currency and pay period and are included in the statistics.`,
       ...analysis.limitations,
     ],
   };

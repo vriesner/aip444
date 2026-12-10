@@ -32,6 +32,13 @@ import { extractPosting } from "./extractPosting.js";
 import { renderMarketReport } from "./renderMarketReport.js";
 import { debug, info, warn } from "../lib/log.js";
 
+console.log("AIP444 Fall 2026 - Assignment 02");
+console.log("Victoria Friesner - 116534249");
+console.log(
+  `Run Date: ${new Date().toISOString().replace("T", " ").substring(0, 19)}`,
+);
+console.log("--------------------------------------------------------------");
+
 const MARKET_PROMPT = `
 You are a job-market research analyst.
 
@@ -206,6 +213,9 @@ export async function analyzeMarket(): Promise<void> {
 
       const text = await extractPdfText(bytes, name);
       const posting = await extractPosting(text, name);
+      const bad = new Set(["null", "n/a", "none", "unknown", ""]);
+      if (posting.company && bad.has(posting.company.trim().toLowerCase()))
+        posting.company = null;
 
       const slug = makeSlug(
         `${posting.company ?? ""} ${posting.jobTitle}`,

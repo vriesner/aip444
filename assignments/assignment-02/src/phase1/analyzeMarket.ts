@@ -72,6 +72,7 @@ RULES:
   them from the posting IDs.
 - Do not invent salary statistics. Salary calculations are performed
   separately by the application. Set salaryNotes to null.
+- Do not write any limitations about salary; the application adds those.
 - If no supported findings exist for a category, return an empty array.
 - In limitations, identify relevant data limitations without inventing facts.
 
@@ -107,12 +108,15 @@ function calculateSalaryStatistics(
 
   for (const posting of postings) {
     const s = posting.salary;
-    if (!s || !s.currency || !s.period || s.period === "other") continue;
+    if (!s || !s.period || s.period === "other") continue;
 
     const nums = [s.min, s.max].filter((n): n is number => n !== null);
     if (nums.length === 0) continue;
 
-    const currency = s.currency.toUpperCase();
+    // Unstated currencies are grouped together but never labelled CAD/USD.
+    const currency = s.currency
+      ? s.currency.toUpperCase()
+      : "currency not stated";
     const key = `${currency}:${s.period}`;
     if (!groups.has(key)) {
       groups.set(key, {
@@ -438,8 +442,7 @@ export async function analyzeMarket(): Promise<void> {
         : null,
 
     limitations: [
-      `${withSalary} of ${totalPostings} postings state a salary figure; ${usedInStats} also gave a currency and pay period and are included in the statistics.`,
-      ...analysis.limitations,
+      `${withSalary} of ${totalPostings} postings state a salary figure; ${usedInStats} also gave a pay period and are included in the statistics. Currency is only labelled when the posting names it explicitly.`,      ...analysis.limitations,
     ],
   };
 

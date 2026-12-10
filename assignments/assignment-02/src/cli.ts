@@ -4,6 +4,13 @@ import { Command } from "commander";
 import { setDebug, error } from "./lib/log.js";
 import { analyzeMarket } from "./phase1/analyzeMarket.js";
 
+console.log("AIP444 Fall 2026 - Assignment 02");
+console.log("Victoria Friesner - 116534249");
+console.log(
+  `Run Date: ${new Date().toISOString().replace("T", " ").substring(0, 19)}`,
+);
+console.log("--------------------------------------------------------------");
+
 const program = new Command();
 program
   .name("interview-coach")

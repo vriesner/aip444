@@ -78,6 +78,14 @@ RULES:
 Return only structured data matching the supplied schema.
 `;
 
+/** Currency is only trusted if the salary text itself names it. */
+function resolveCurrency(rawText: string): string | null {
+  const t = rawText.toUpperCase();
+  if (/\bCAD\b|\bCA\$|\bC\$|CANADIAN/.test(t)) return "CAD";
+  if (/\bUSD\b|\bUS\$|\bU\.S\.|US DOLLAR/.test(t)) return "USD";
+  return null;
+}
+
 function calculateMedian(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);
@@ -233,6 +241,18 @@ export async function analyzeMarket(): Promise<void> {
         });
       }
 
+      if (posting.salary) {
+        const resolved = resolveCurrency(posting.salary.rawText);
+        if (resolved !== posting.salary.currency) {
+          debug("extract", "currency overridden by code", {
+            file: name,
+            model: posting.salary.currency,
+            code: resolved,
+          });
+        }
+        posting.salary.currency = resolved;
+      }
+
       const slug = makeSlug(
         `${posting.company ?? ""} ${posting.jobTitle}`,
         hash,
@@ -285,6 +305,22 @@ export async function analyzeMarket(): Promise<void> {
     try {
       const raw = await readJson<unknown>(file);
       const posting = StoredPostingSchema.parse(raw);
+
+      // Re-apply the currency rule to cached postings too, so files extracted
+      // before the rule existed (or with a hallucinated currency) get corrected.
+      if (posting.salary) {
+        const resolved = resolveCurrency(posting.salary.rawText);
+        if (resolved !== posting.salary.currency) {
+          debug("cache", "currency corrected on cached posting", {
+            id: posting.id,
+            was: posting.salary.currency,
+            now: resolved,
+          });
+          posting.salary.currency = resolved;
+          await writeJson(file, posting); // keep the file on disk honest for the spot-check
+        }
+      }
+
       postings.push(posting);
     } catch (e) {
       warn(

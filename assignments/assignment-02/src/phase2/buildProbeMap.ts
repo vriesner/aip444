@@ -246,7 +246,10 @@ const SKILL_CANON: Record<string, string> = {
 
 /** "Python (missing practical evidence)" -> "python" */
 const stripParens = (s: string) =>
-  s.replace(/\s*\([^)]*\)/g, "").trim().toLowerCase();
+  s
+    .replace(/\s*\([^)]*\)/g, "")
+    .trim()
+    .toLowerCase();
 
 const canon = (s: string) => SKILL_CANON[stripParens(s)] ?? stripParens(s);
 const termsFor = (s: string) => SKILL_ALIASES[canon(s)] ?? [canon(s)];
@@ -392,7 +395,7 @@ export async function buildProbeMap(
 
   const validIds = collectResumeIds(resume);
 
-    // ---- Strengths: evidence comes from code, not from the model's refs ----
+  // ---- Strengths: evidence comes from code, not from the model's refs ----
   const strengths: FinalProbeMap["strengths"] = [];
   const fallbackProbes: FinalProbeMap["probes"] = [];
 

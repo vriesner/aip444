@@ -1,6 +1,6 @@
 # Market Analysis
 
-**Generated:** 2026-12-10, 10:59:31 a.m.
+**Generated:** 2026-12-11, 3:05:38 a.m.
 
 **Job postings analyzed:** 8
 
@@ -8,27 +8,28 @@
 
 ## Summary
 
-The job postings highlight a demand for skills in SQL, Python, and C#, with a notable emphasis on AI development tools. Most positions require either entry/junior or intermediate experience levels, with a mix of educational backgrounds including bachelor's degrees and post-secondary education in relevant fields. Roles primarily focus on software development, data management, and collaboration across teams.
+Most roles require technical skills such as Python, SQL, C#, .NET, and JavaScript, with Git and organizational skills also commonly sought. Both entry/junior and intermediate experience levels are represented, with a preference for candidates holding a diploma or bachelor's degree in Computer Science or a related field. Common responsibilities include software development, data management, and cross-functional collaboration.
 
 ---
 
 ## Required Skills
 
-- SQL: 3 of 8 postings (37.5%)
+- SQL: 4 of 8 postings (50%)
 - Python: 3 of 8 postings (37.5%)
-- C#: 3 of 8 postings (37.5%)
-- .NET (C#): 3 of 8 postings (37.5%)
-- Git: 3 of 8 postings (37.5%)
-- AI development tools: 3 of 8 postings (37.5%)
+- Git: 2 of 8 postings (25%)
+- C#: 2 of 8 postings (25%)
+- .NET: 2 of 8 postings (25%)
+- JavaScript: 2 of 8 postings (25%)
+- organizational skills: 2 of 8 postings (25%)
+- attention to detail: 2 of 8 postings (25%)
 
 ---
 
 ## Preferred Skills
 
-- JavaScript: 3 of 8 postings (37.5%)
+- JavaScript: 2 of 8 postings (25%)
 - Azure: 2 of 8 postings (25%)
-- C#/.NET: 2 of 8 postings (25%)
-- relational databases: 2 of 8 postings (25%)
+- CI/CD: 2 of 8 postings (25%)
 
 ---
 
@@ -36,32 +37,33 @@ The job postings highlight a demand for skills in SQL, Python, and C#, with a no
 
 ### Experience Levels
 
-- intermediate: 5 of 8 postings (62.5%)
+- intermediate: 4 of 8 postings (50%)
 - entry/junior: 3 of 8 postings (37.5%)
 
 ### Education Requirements
 
-- Bachelor's degree in Computer Science or related field: 3 of 8 postings (37.5%)
+- Bachelor's degree in Computer Science or related field: 2 of 8 postings (25%)
+- Diploma or bachelor's degree in Computer Science or related field: 2 of 8 postings (25%)
 
 ---
 
 ## Responsibility Themes
 
-### Software Development
+### Collaboration and cross-functional teamwork
 
-Design, develop, and maintain software applications and features.
+Working closely with other teams or departments to achieve project or operational goals.
 
-Mentioned in 3 of 8 postings (37.5%).
+Mentioned in 5 of 8 postings (62.5%).
 
-### Data Management and Analysis
+### Software/application development and maintenance
 
-Manage and analyze data to ensure quality and support decision-making processes.
+Designing, developing, testing, and maintaining software or applications.
 
-Mentioned in 2 of 8 postings (25%).
+Mentioned in 5 of 8 postings (62.5%).
 
-### Collaboration and Communication
+### Data management and quality assurance
 
-Work with cross-functional teams and communicate effectively to achieve project goals.
+Ensuring data quality, consistency, and accuracy through profiling, cleansing, validation, and reporting.
 
 Mentioned in 2 of 8 postings (25%).
 
@@ -69,15 +71,13 @@ Mentioned in 2 of 8 postings (25%).
 
 ## Emphasized Competencies
 
-- Attention to Detail: 2 of 8 postings (25%)
-- Problem Solving: 2 of 8 postings (25%)
-- Communication Skills: 2 of 8 postings (25%)
+_No common findings identified._
 
 ---
 
 ## Interview Patterns
 
-_No common findings identified._
+- technical assessment: 2 of 8 postings (25%)
 
 ---
 
@@ -93,7 +93,8 @@ Salaries are reported separately by currency and pay period and are not converte
 ## Limitations
 
 - 8 of 8 postings state a salary figure; 8 also gave a pay period and are included in the statistics. Currency is only labelled when the posting names it explicitly.
-- Some postings do not specify education requirements, limiting analysis on educational trends.
+- Some postings do not specify experience level or education requirements, limiting the ability to generalize across all roles.
+- Competencies and interview patterns are rarely described in detail, restricting analysis in those categories.
 - Salary statistics only compare postings with matching currencies and pay periods.
 - Missing information in individual postings is not inferred.
 - Findings are based on the available job postings and may not represent the entire job market.

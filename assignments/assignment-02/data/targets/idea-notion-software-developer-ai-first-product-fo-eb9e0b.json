@@ -1,0 +1,64 @@
+{
+  "jobTitle": "Software Developer (AI-First, Product-Focused)",
+  "company": "Idea Notion",
+  "location": "Markham, ON L3R 0G9",
+  "remoteStatus": "onsite",
+  "requiredSkills": [
+    "AI tools",
+    "project management",
+    "clear communication",
+    "technical understanding"
+  ],
+  "preferredSkills": [
+    "Degree in Computer Science",
+    "React",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "C#",
+    ".NET",
+    "WordPress",
+    "PHP",
+    "MS SQL",
+    "MySQL",
+    "Azure",
+    "mobile app experience",
+    "UX/UI design",
+    "marketing experience",
+    "automotive experience",
+    "SaaS experience"
+  ],
+  "experienceLevel": "not_stated",
+  "yearsExperience": null,
+  "educationRequirements": "Degree in Computer Science, Engineering, Design, Business, or a related field, or equivalent experience.",
+  "salary": {
+    "min": 50000,
+    "max": 80000,
+    "currency": null,
+    "period": "year",
+    "rawText": "$50,000–$80,000 a year"
+  },
+  "responsibilities": [
+    "Own projects end to end: scope, plan, build, test, ship, and follow up.",
+    "Use AI tools to build web apps, mobile apps, and internal tools faster than a traditional team could.",
+    "Manage AI like a team. Break work into clear tasks, write good instructions, review what comes back, and catch mistakes before they reach a client.",
+    "Run several workstreams at once, using AI to keep things moving in parallel.",
+    "Work directly with clients. Understand their needs, push back when something won’t serve them, give clear updates, and explain trade-offs in plain language.",
+    "Make the product feel good to use. Spot confusing screens, clunky flows, and unclear wording, and fix them before anyone asks.",
+    "Help launch what you ship: release notes, demo videos, help docs, and short posts that show customers the value.",
+    "Share what works. Show teammates new tools, prompts, and workflows."
+  ],
+  "interviewSignals": {
+    "processDescription": "We thank all applicants for their interest. Only those selected for an interview will be contacted.",
+    "technicalAssessments": [],
+    "competenciesAndValues": [
+      "Ownership"
+    ]
+  },
+  "id": "idea-notion-software-developer-ai-first-product-fo-eb9e0b",
+  "sourceFile": "ca.indeed.com-Software Developer AI-First Product-Focused - Markham ON L3R 0G9.pdf",
+  "contentHash": "eb9e0b0afbabe519cd3c8b58a29d664d01f64cb1e83ab89f13c70a36de339533",
+  "extractedAt": "2026-12-11T09:16:40.186Z",
+  "model": "openai/gpt-4o-mini",
+  "postingText": "Software Developer (AI-First, Product-Focused) -\nMarkham, ON L3R 0G9\nca.indeed.com/viewjob\nJob details\n$50,000–$80,000 a year\nPaid time off, Vision care, Dental care, Casual dress, Extended health care, Work\nfrom home, On-site parking\nPermanent, Full-time\nMarkham, ON L3R 0G9\nFull job description\nCompany Overview\nIdea Notion is a Toronto-based software company. We design, build, and deliver\ndigital solutions that help businesses run better. Our team builds well-crafted software\nfor premium clients, and we invest heavily in AI, lean operations, and agile delivery so\nwe can move faster than traditional software shops. We also build and run\nDealerAI.com, an AI platform used by car dealerships across North America.\nRole Overview\n1/3\nThe job of a software developer has changed. AI now writes much of the code. What\nwe need is someone who can take a problem from a client conversation all the way to\na shipped product people enjoy using, and then help tell people about it.\nYou’ll direct AI tools to do much of the building. Your judgment matters most: what to\nbuild, how it should feel, and whether it’s good enough to ship. You’ll work on client\nprojects and on DealerAI.com.\nWhat You'll Do\nOwn projects end to end: scope, plan, build, test, ship, and follow up.\nUse AI tools (coding agents, AI assistants, design and automation tools) to build\nweb apps, mobile apps, and internal tools faster than a traditional team could.\nManage AI like a team. Break work into clear tasks, write good instructions,\nreview what comes back, and catch mistakes before they reach a client.\nRun several workstreams at once, using AI to keep things moving in parallel.\nWork directly with clients. Understand their needs, push back when something\nwon’t serve them, give clear updates, and explain trade-offs in plain language.\nMake the product feel good to use. Spot confusing screens, clunky flows, and\nunclear wording, and fix them before anyone asks.\nHelp launch what you ship: release notes, demo videos, help docs, and short\nposts that show customers the value.\nShare what works. Show teammates new tools, prompts, and workflows.\nWhat We're Looking For\nA track record of shipping things real people use. Side projects count.\nDaily, hands-on experience with AI tools (for example Claude, ChatGPT, Cursor,\nClaude Code, Lovable, or v0). Tell us which ones and what you built.\nGood product taste. You notice when something is hard to use, and you know\nhow to make it simpler.\nProject management skills. You can plan work, set priorities, estimate, and hit\ndates without someone checking in.\nClear, confident communication, written and verbal, with clients and teammates.\nEnough technical understanding to judge AI output: read code, spot when\nsomething is off, test properly, and know when to ask for help. You don’t need to\nbe the strongest coder in the room.\nComfort switching between tasks and contexts in a single day.\nCuriosity and initiative. AI tools change every month, and you enjoy keeping up.\nNice to Have\n2/3\nDegree in Computer Science, Engineering, Design, Business, or a related field,\nor equivalent experience.\nFamiliarity with our stack: React, HTML/CSS/JavaScript, C# and .NET,\nWordPress and PHP, MS SQL and MySQL, Azure.\nMobile app experience.\nUX/UI design experience (Figma or similar).\nMarketing or content experience: writing, video, or social media.\nAutomotive or SaaS experience.\nHow to Apply\nAlong with your resume, send us one thing you built with AI. This can be a link, a\nrepo, or a short screen recording (2 minutes max) that shows what it does, how you\nused AI to build it, and one decision you made about how it should work. We weigh\nthis more than your resume.\nWe thank all applicants for their interest. Only those selected for an interview will be\ncontacted.\nKey Success Factor\nOwnership. You don’t wait to be told what’s next. You use every tool you have to get\ngood work into customers’ hands.\nJob Types: Full-time, Permanent\nPay: $50,000.00-$80,000.00 per year\nBenefits:\nCasual dress\nDental care\nExtended health care\nOn-site parking\nPaid time off\nVision care\nWork from home\nWork Location: In person\n3/3"
+}

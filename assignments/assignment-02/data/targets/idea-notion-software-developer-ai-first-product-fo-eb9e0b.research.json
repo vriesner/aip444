@@ -1,0 +1,225 @@
+{
+  "targetSlug": "idea-notion-software-developer-ai-first-product-fo-eb9e0b",
+  "company": "Idea Notion",
+  "generatedAt": "2026-12-11T09:19:19.042Z",
+  "model": "openai/gpt-4.1-mini",
+  "limits": {
+    "maxSearches": 6,
+    "maxTurns": 10
+  },
+  "turnsUsed": 6,
+  "searches": [
+    {
+      "query": "Idea Notion company Markham ON",
+      "resultCount": 5,
+      "urls": [
+        "https://tavily.com/knowledge/company/BeOI2Boc0vbH",
+        "https://tracxn.com/d/companies/idea-notion/__OptTvIWijS-jqizHTfwgN93P31kmu88kN54SX54rbe8",
+        "https://www.mapquest.com/ca/ontario/idea-notion-development-inc-454662139",
+        "https://ww4.yorkmaps.ca/locateit/BusinessDirectory/Markham/54/80461.html",
+        "https://www.datanyze.com/companies/idea-notion-development/355896725"
+      ],
+      "error": null
+    },
+    {
+      "query": "Idea Notion recent news 2023 2024",
+      "resultCount": 5,
+      "urls": [
+        "https://thomasjfrank.com/every-notion-feature-released-in-2024",
+        "https://www.saastr.com/notion-and-growing-into-your-10b-valuation-a-masterclass-in-patience",
+        "https://finance.yahoo.com/news/notion-vtec-berhad-second-quarter-222207631.html",
+        "https://finance.yahoo.com/news/notion-vtec-berhad-third-quarter-222805709.html",
+        "https://www.notion.com/releases"
+      ],
+      "error": null
+    },
+    {
+      "query": "Idea Notion company culture values Markham",
+      "resultCount": 5,
+      "urls": [
+        "https://www.glassdoor.ca/Overview/Working-at-Idea-Notion-Development-EI_IE767765.11,34.htm",
+        "https://businessmodelcanvastemplate.com/blogs/mission/notion-mission",
+        "https://tips@builtin.com/company/notion/faq/culture-values",
+        "https://www.studocu.com/en-us/document/florida-gulf-coast-university/human-resource-management/team-learning-project-markham-norton-man-3623-analysis-and-insights/143218811",
+        "https://tavily.com/knowledge/company/BeOI2Boc0vbH"
+      ],
+      "error": null
+    },
+    {
+      "query": "Idea Notion interview process Markham",
+      "resultCount": 5,
+      "urls": [
+        "https://www.glassdoor.com/Interview/Idea-Notion-Development-Interview-Questions-E767765.htm",
+        "https://techscreen.app/articles/notion-technical-interview-process-2026",
+        "https://frontendlead.com/company-specific-questions/notion",
+        "https://www.cleverprep.com/companies/notion",
+        "https://www.fastprep.io/experience/notion-interviews-2026-bxskhop5bg"
+      ],
+      "error": null
+    },
+    {
+      "query": "Idea Notion technology stack AI tools",
+      "resultCount": 5,
+      "urls": [
+        "https://venturebeat.com/technology/to-scale-agentic-ai-notion-tore-down-its-tech-stack-and-started-fresh",
+        "https://topai.tools/s/idea-organization",
+        "https://www.ideaplan.io/case-studies/notion-ai-feature-integration",
+        "https://www.youtube.com/watch?v=ur1KS7i-C3Q",
+        "https://tavily.com/knowledge/company/BeOI2Boc0vbH"
+      ],
+      "error": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tavily.com/knowledge/company/BeOI2Boc0vbH",
+      "title": "Idea Notion Development Inc."
+    },
+    {
+      "url": "https://tracxn.com/d/companies/idea-notion/__OptTvIWijS-jqizHTfwgN93P31kmu88kN54SX54rbe8",
+      "title": "Idea Notion - 2026 Company Profile & Competitors - Tracxn"
+    },
+    {
+      "url": "https://www.mapquest.com/ca/ontario/idea-notion-development-inc-454662139",
+      "title": "Idea Notion Development Inc., 570 Hood Road, Unit 15, Markham, ON L3R 4G7, CA - MapQuest"
+    },
+    {
+      "url": "https://ww4.yorkmaps.ca/locateit/BusinessDirectory/Markham/54/80461.html",
+      "title": "Idea Notion - 3075 14th Avenue, Unit 8,Markham | YorkMaps"
+    },
+    {
+      "url": "https://www.datanyze.com/companies/idea-notion-development/355896725",
+      "title": "Idea Notion Development Company Profile | Management and Employees List"
+    },
+    {
+      "url": "https://thomasjfrank.com/every-notion-feature-released-in-2024",
+      "title": "Every Notion Feature Released in 2024 - Thomas Frank"
+    },
+    {
+      "url": "https://www.saastr.com/notion-and-growing-into-your-10b-valuation-a-masterclass-in-patience",
+      "title": "Notion at $11 Billion: The Art of Growing Into Your Valuation — And After 14 Years, Into One Of The Next Great B2B IPOs | SaaStrAI"
+    },
+    {
+      "url": "https://finance.yahoo.com/news/notion-vtec-berhad-second-quarter-222207631.html",
+      "title": "Notion VTec Berhad Second Quarter 2024 Earnings: EPS: RM0.027 (vs RM0.015 loss in 2Q 2023)"
+    },
+    {
+      "url": "https://finance.yahoo.com/news/notion-vtec-berhad-third-quarter-222805709.html",
+      "title": "Notion VTec Berhad Third Quarter 2024 Earnings: EPS: RM0.039 (vs RM0.004 in 3Q 2023)"
+    },
+    {
+      "url": "https://www.notion.com/releases",
+      "title": "What’s New – Notion"
+    },
+    {
+      "url": "https://www.glassdoor.ca/Overview/Working-at-Idea-Notion-Development-EI_IE767765.11,34.htm",
+      "title": "What is Idea Notion Development? Company Culture, Mission, Values"
+    },
+    {
+      "url": "https://businessmodelcanvastemplate.com/blogs/mission/notion-mission",
+      "title": "What are Mission Vision & Core Values of Notion Company? – businessmodelcanvastemplate.com"
+    },
+    {
+      "url": "https://tips@builtin.com/company/notion/faq/culture-values",
+      "title": "What's the Company Culture Like at Notion 2026? | Built In"
+    },
+    {
+      "url": "https://www.studocu.com/en-us/document/florida-gulf-coast-university/human-resource-management/team-learning-project-markham-norton-man-3623-analysis-and-insights/143218811",
+      "title": "TEAM LEARNING PROJECT: MARKHAM NORTON (MAN 3623) Analysis and Insights"
+    },
+    {
+      "url": "https://www.glassdoor.com/Interview/Idea-Notion-Development-Interview-Questions-E767765.htm",
+      "title": "Idea Notion Development Interview Experience & Questions (2026) | Glassdoor"
+    },
+    {
+      "url": "https://techscreen.app/articles/notion-technical-interview-process-2026",
+      "title": "The Notion Technical Interview Process in 2026: The Insider Guide | TechScreen"
+    },
+    {
+      "url": "https://frontendlead.com/company-specific-questions/notion",
+      "title": "Notion Front End Interview Guide (2026): Process, Questions & Prep"
+    },
+    {
+      "url": "https://www.cleverprep.com/companies/notion",
+      "title": "Notion Interview Prep | CleverPrep Companies"
+    },
+    {
+      "url": "https://www.fastprep.io/experience/notion-interviews-2026-bxskhop5bg",
+      "title": "Notion interviews · 2026 | FastPrep"
+    },
+    {
+      "url": "https://venturebeat.com/technology/to-scale-agentic-ai-notion-tore-down-its-tech-stack-and-started-fresh",
+      "title": "To scale agentic AI, Notion tore down its tech stack and started fresh | VentureBeat"
+    },
+    {
+      "url": "https://topai.tools/s/idea-organization",
+      "title": "Idea Organization - Top AI tools"
+    },
+    {
+      "url": "https://www.ideaplan.io/case-studies/notion-ai-feature-integration",
+      "title": "How Notion Added AI Without Breaking Its Core Product"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ur1KS7i-C3Q",
+      "title": "I Made Notion My Single AI Operating System: Full Tour"
+    }
+  ],
+  "status": "complete",
+  "statusReason": null,
+  "companySummary": "Idea Notion Development Inc. is a privately held software development company founded in 2010 and headquartered in Markham, Ontario, Canada. It specializes in AI, machine learning, custom software solutions, web and mobile development, cloud integration, and technology consulting to help businesses optimize operations and enhance productivity.",
+  "findings": [
+    {
+      "category": "business",
+      "claim": "Idea Notion Development Inc. is a privately held software development company based in Markham, Ontario, Canada, founded in 2010, with about 4 to 6 employees and approximately $1.3 million in revenue.",
+      "sourceType": "third_party",
+      "confidence": "high",
+      "sourceUrls": [
+        "https://tavily.com/knowledge/company/BeOI2Boc0vbH",
+        "https://tracxn.com/d/companies/idea-notion/__OptTvIWijS-jqizHTfwgN93P31kmu88kN54SX54rbe8",
+        "https://www.datanyze.com/companies/idea-notion-development/355896725"
+      ]
+    },
+    {
+      "category": "business",
+      "claim": "The company offers comprehensive digital transformation services focusing on AI, machine learning, predictive data analytics, AI workflow automation, custom software solutions, web development, mobile solutions, and cloud integration.",
+      "sourceType": "company_statement",
+      "confidence": "high",
+      "sourceUrls": [
+        "https://www.mapquest.com/ca/ontario/idea-notion-development-inc-454662139"
+      ]
+    },
+    {
+      "category": "culture",
+      "claim": "Employee reviews on Glassdoor rate Idea Notion Development highly for culture and values (5/5), work/life balance (5/5), and senior management (4/5), indicating a positive and supportive work environment despite being a very small company.",
+      "sourceType": "third_party",
+      "confidence": "medium",
+      "sourceUrls": [
+        "https://www.glassdoor.ca/Overview/Working-at-Idea-Notion-Development-EI_IE767765.11,34.htm"
+      ]
+    },
+    {
+      "category": "interview_process",
+      "claim": "The software developer interview at Idea Notion Development involves a 45-minute technical assessment with four LeetCode-style programming questions completed in JavaScript using CodeSandbox.",
+      "sourceType": "third_party",
+      "confidence": "high",
+      "sourceUrls": [
+        "https://www.glassdoor.com/Interview/Idea-Notion-Development-Interview-Questions-E767765.htm"
+      ]
+    },
+    {
+      "category": "interview_process",
+      "claim": "Candidates report the interview process includes a recruiter screen, hiring manager call, and technical assessments focusing on coding and problem-solving skills, with an emphasis on JavaScript.",
+      "sourceType": "third_party",
+      "confidence": "medium",
+      "sourceUrls": [
+        "https://www.glassdoor.com/Interview/Idea-Notion-Development-Interview-Questions-E767765.htm"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "No direct information found about the company's specific AI tools or technology stack despite references to AI and machine learning services.",
+    "No detailed information about company culture beyond limited employee reviews and no official statements on mission or values.",
+    "No information found about the interview process specific to AI-first or product-focused roles beyond general software developer interview reports.",
+    "Some search results mention 'Notion' company unrelated to Idea Notion Development, which may cause confusion; these have been excluded from findings."
+  ]
+}

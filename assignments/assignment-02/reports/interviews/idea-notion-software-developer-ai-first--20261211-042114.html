@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview report: Software Developer (AI-First, Product-Focused) at Idea Notion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
+<style>
+:root {
+  --page: #f3f5f8; --paper: #ffffff; --ink: #1b2638; --muted: #5a6577; --line: #dde2ea;
+  --teal: #0e6f6a; --teal-bg: #e3f2f0; --amber: #9a5806; --amber-bg: #fbf0df;
+  --red: #a2402f; --red-bg: #f8e6e2; --na-bg: #eef0f3;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #10151d; --paper: #18202b; --ink: #e5e9f0; --muted: #9aa5b5; --line: #2b3542;
+    --teal: #5cc2b8; --teal-bg: #15322f; --amber: #e3a54f; --amber-bg: #33270f;
+    --red: #e68a79; --red-bg: #3a1d18; --na-bg: #222b37;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 var(--sans); }
+main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 650; line-height: 1.25; }
+h1 { font-size: 2.1rem; margin: 0 0 6px; }
+h2 { font-size: 1.5rem; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+h3 { font-size: 1.15rem; margin: 28px 0 10px; }
+.sub { color: var(--muted); margin: 0; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
+dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0 0 20px; }
+dl.meta dt { color: var(--muted); }
+dl.meta dd { margin: 0; }
+.avg { display: grid; grid-template-columns: 150px 1fr 44px; align-items: center; gap: 12px; margin: 8px 0; }
+.avg-track { height: 10px; background: var(--na-bg); border-radius: 5px; overflow: hidden; }
+.avg-fill { display: block; height: 100%; border-radius: 5px; }
+.avg-fill.hi { background: var(--teal); } .avg-fill.mid { background: var(--amber); } .avg-fill.lo { background: var(--red); }
+.avg-val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hint { color: var(--muted); font-size: .9rem; margin: 14px 0 0; }
+.stage h3 { color: var(--muted); font-family: var(--sans); font-weight: 600; font-size: 1rem; }
+.ex { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; margin: 0 0 18px; }
+.turn { margin-bottom: 14px; }
+.turn.follow { margin-left: 18px; padding-left: 14px; border-left: 3px solid var(--line); }
+.q { font-family: var(--serif); font-size: 1.08rem; margin: 0 0 6px; }
+.who { display: inline-block; font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--muted); margin-right: 8px; }
+.a { margin: 0; white-space: pre-wrap; max-width: 72ch; }
+.a.missing, .note { color: var(--muted); font-style: italic; }
+.strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 18px 0 14px; }
+.cell { border-radius: 6px; padding: 8px 6px; text-align: center; }
+.cell.hi { background: var(--teal-bg); color: var(--teal); }
+.cell.mid { background: var(--amber-bg); color: var(--amber); }
+.cell.lo { background: var(--red-bg); color: var(--red); }
+.cell.na { background: var(--na-bg); color: var(--muted); }
+.cell-val { display: block; font-size: 1.35rem; font-weight: 600; line-height: 1.1; }
+.cell-lab { display: block; font-size: .74rem; }
+.evidence { margin: 0 0 12px; padding: 10px 16px; border-left: 4px solid var(--teal); background: var(--teal-bg); border-radius: 0 8px 8px 0; }
+.evidence.flagged { border-left-color: var(--amber); background: var(--amber-bg); }
+.evidence blockquote { margin: 0 0 6px; font-family: var(--serif); font-style: italic; }
+.badge { font-size: .82rem; font-weight: 600; }
+.badge.ok { color: var(--teal); } .badge.warn { color: var(--amber); }
+.fb { margin: 0 0 8px; }
+.next { margin: 0; }
+.sw { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sw-item { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; border-top: 4px solid var(--teal); }
+.sw-item.work { border-top-color: var(--amber); }
+.sw-item h3 { margin-top: 0; }
+.sw-item p { margin: 0; }
+.probe { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+.probe p { margin: 4px 0; }
+.probe-topic { font-weight: 600; }
+.triage { font-weight: 500; font-size: .82rem; color: var(--amber); margin-left: 8px; }
+.practice { padding-left: 1.2em; }
+.practice li { margin-bottom: 8px; }
+footer { margin-top: 56px; color: var(--muted); font-size: .88rem; }
+@media (max-width: 620px) {
+  .sw { grid-template-columns: 1fr; }
+  .strip { grid-template-columns: repeat(3, 1fr); }
+  .avg { grid-template-columns: 110px 1fr 40px; }
+  dl.meta { grid-template-columns: 1fr; gap: 0; } dl.meta dd { margin-bottom: 8px; }
+}
+@media print { body { background: #fff; } .ex, .panel { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mock interview: Software Developer (AI-First, Product-Focused) at Idea Notion</h1>
+    <p class="sub">Session idea-notion-software-developer-ai-first--20261211-042114</p>
+  </header>
+
+  <h2>Session summary</h2>
+  <div class="panel">
+    <dl class="meta">
+      <dt>Target</dt><dd>Software Developer (AI-First, Product-Focused) at Idea Notion</dd>
+      <dt>Date</dt><dd>2026-12-11, 4:21:14 a.m.</dd>
+      <dt>Stages</dt><dd>Resume deep-dive, Technical, Behavioural</dd>
+      <dt>Questions scored</dt><dd>8 of 8</dd>
+      <dt>Session ended</dt><dd>Reached session question limit after completing key stages and questions.</dd>
+      <dt>Evidence quotes</dt><dd>8 verified, 0 flagged</dd>
+      <dt>Models</dt><dd>Interviewer openai/gpt-4.1-mini; grader openai/gpt-4.1</dd>
+      <dt>Session cost</dt><dd>$0.0952 USD, including grading ($0.0637), 30 calls</dd>
+    </dl>
+    <div class="avg">
+      <span class="avg-label">Specificity</span>
+      <span class="avg-track"><span class="avg-fill mid" style="width:57.599999999999994%"></span></span>
+      <span class="avg-val">2.9</span>
+    </div><div class="avg">
+      <span class="avg-label">Structure</span>
+      <span class="avg-track"><span class="avg-fill mid" style="width:57.599999999999994%"></span></span>
+      <span class="avg-val">2.9</span>
+    </div><div class="avg">
+      <span class="avg-label">Technical accuracy</span>
+      <span class="avg-track"><span class="avg-fill hi" style="width:76.6%"></span></span>
+      <span class="avg-val">3.8</span>
+    </div><div class="avg">
+      <span class="avg-label">Relevance</span>
+      <span class="avg-track"><span class="avg-fill hi" style="width:85%"></span></span>
+      <span class="avg-val">4.3</span>
+    </div><div class="avg">
+      <span class="avg-label">Evidence</span>
+      <span class="avg-track"><span class="avg-fill mid" style="width:55.00000000000001%"></span></span>
+      <span class="avg-val">2.8</span>
+    </div>
+    <p class="hint">Average score out of 5 per dimension. Not-applicable technical scores are left out of the average.</p>
+    
+  </div>
+
+  <h2>Question review</h2>
+  <section class="stage"><h3>Resume deep-dive</h3>
+      <article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q1</span>Can you walk me through your role and key contributions in the Central Client Database Implementation &amp; Data Management Project at Fred Victor? What specific tasks did you handle, and what impact did your work have on the project or organization?</p>
+    <p class="a">I gathered data from EMHWare and aranged them into visuals to demonstrate how well Fred Victor is managing its clients. I used excel and Power BI to create graphs displaying intake, client graduation from programs, and other statistics, like how old their clients are in certain programs. I handled the transfer of clients from the different databases Fred Victor uses into the Central Client Database.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q1.f1</span>You mentioned transferring clients from different databases into the Central Client Database. Can you describe the process you followed for this transfer and any challenges you faced during it?</p>
+    <p class="a">The biggest problem was the legallity of moving the data around. Data safety laws are very extensive. My team needed lots of approvals for each of the different databases. The exporting and uploading of clients happened every week on Sunday.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q1.f2</span>How did you ensure the accuracy and consistency of the client data during these weekly transfers? Were there any specific data validation or quality checks you performed?</p>
+    <p class="a">Typically I&#39;d check the filtering system on Excel to check for any entry errors. Fred Victor especially cracked down on data accuracy while I internshiped with them, which I assisted in particioating in the meetings.</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Specificity</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Structure</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Technical accuracy</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">5</span><span class="cell-lab">Relevance</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>I gathered data from EMHWare and aranged them into visuals to demonstrate how well Fred Victor is managing its clients. I used excel and Power BI to create graphs displaying intake, client graduation from programs, and other statistics, like how old their clients are in certain programs.</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You described your tasks and tools (Excel, Power BI, data transfer) and mentioned legal/data safety challenges. However, your answers lacked detail on the technical process, specific validation steps, or measurable impact.</p>
+    <p class="next"><strong>Next time:</strong> Next time, specify the exact validation checks you performed, any scripts or automation used, and quantify the impact (e.g., &#39;reduced data errors by X%&#39;).</p>
+  </article><article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q2</span>Tell me about your RAG-Based Node.js Documentation Assistant project. What was your role, and how did you design and implement the retrieval and reranking pipeline using AI tools?</p>
+    <p class="a">It was a solo project called ask-node, designed to answer questions about the official Node.js API documentation. I designed the application around two stages: indexing and retrieval. For retrieval and reranking, queried ChromaDB for the 25 most relevant candidate chunks. I then passed those candidates, together with the original question, to OpenRouter&#39;s reranking API using Cohere&#39;s rerank-v3.5 model.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q2.f1</span>You mentioned using ChromaDB and OpenRouter&#39;s reranking API. How did you evaluate the effectiveness of your retrieval and reranking pipeline? Did you measure any improvements in answer relevance or accuracy?</p>
+    <p class="a">I compared the original ChromaDB retrieval rankings against the reranked results. reranking improved retrieval in some important cases, but my testing showed that it was not a complete solution to retrieval quality</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q2.f2</span>What were some specific challenges you encountered when integrating the language model for generating context-grounded responses, and how did you address them?</p>
+    <p class="a">One of the biggest challenges was making sure the language model generated answers based on the retrieved Node.js documentation rather than relying on its general training knowledge. Using examples in prompts helps a lot.</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Specificity</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Structure</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">5</span><span class="cell-lab">Technical accuracy</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">5</span><span class="cell-lab">Relevance</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>For retrieval and reranking, queried ChromaDB for the 25 most relevant candidate chunks. I then passed those candidates, together with the original question, to OpenRouter&#39;s reranking API using Cohere&#39;s rerank-v3.5 model.</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You clearly explained your technical approach, naming tools and models, and described a challenge with grounding LLM responses. You briefly discussed evaluation but lacked quantitative results.</p>
+    <p class="next"><strong>Next time:</strong> Include a concrete example or metric showing how reranking improved results, or describe a specific test case and its outcome.</p>
+  </article><article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q3</span>Regarding your Online Retailer Web Application project, can you describe a specific feature you implemented using JavaScript and how you ensured it worked correctly across different environments?</p>
+    <p class="a">I used JavaScript to support the checkout workflow and make the purchasing process interactive</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q3.f1</span>Can you explain how you tested the checkout workflow feature to ensure it was reliable and user-friendly across different browsers or devices?</p>
+    <p class="a">I ran through the whole process multiple times, tried adding and removing items from the cart, checked the order total calculation</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q3.f2</span>Did you receive any user feedback or observe any impact from this feature on the overall user experience or sales?</p>
+    <p class="a">I recieved feadback from my Professor throughout the process of creating the app.</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Specificity</span></div><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Structure</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Technical accuracy</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Relevance</span></div><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>I used JavaScript to support the checkout workflow and make the purchasing process interactive</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You identified the feature (checkout workflow) and basic testing steps, but your answers were vague and lacked technical or user impact details.</p>
+    <p class="next"><strong>Next time:</strong> Describe a specific bug you found, a cross-browser issue you solved, or share user feedback that led to an improvement.</p>
+  </article></section><section class="stage"><h3>Technical</h3>
+      <article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q4</span>You have experience with SQL in your Coffee Shop Database System project. Can you describe a challenging query or constraint you implemented and how you resolved any issues that arose?</p>
+    <p class="a">At the time, normalization was my biggest struggle. Queries were fairly simple.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q4.f1</span>Can you explain what specific normalization challenges you faced and what steps you took to overcome them in your database design?</p>
+    <p class="a">Making sure that joins don&#39;t break normalization rules</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q4.f2</span>How did you test or verify that your joins maintained normalization and did not introduce anomalies or redundancies?</p>
+    <p class="a">The primary and foreign keys need to exist. Always check the result for Redundant rows created by bad joins distort SUM(), AVG(), and COUNT() calculations.</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Specificity</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Structure</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Technical accuracy</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Relevance</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>The primary and foreign keys need to exist. Always check the result for Redundant rows created by bad joins distort SUM(), AVG(), and COUNT() calculations.</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You acknowledged normalization and join challenges and mentioned checking for redundant rows, but did not provide a concrete example or describe a specific issue you resolved.</p>
+    <p class="next"><strong>Next time:</strong> Give a specific example of a normalization problem you encountered, how you detected it, and the steps you took to fix it.</p>
+  </article><article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q5</span>You list Python as a skill but no projects mention it. Can you describe how you would use Python for data analysis or automation in a project like your Coffee Shop Database System?</p>
+    <p class="a">Python has a lot of data-manipulation libraries like pandas anf excels at connecting different systems and eliminating manual file or system operations. We could use it to validate data</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q5.f1</span>Can you give a specific example of a data validation task you would automate with Python in the Coffee Shop Database System?</p>
+    <p class="a">You validating order records before they are inserted into the database</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q5.f2</span>What Python libraries or tools would you use to implement this validation, and how would you integrate it with your existing database system?</p>
+    <p class="a">Pydantic</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Specificity</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Structure</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Technical accuracy</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Relevance</span></div><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>Python has a lot of data-manipulation libraries like pandas anf excels at connecting different systems and eliminating manual file or system operations. We could use it to validate data</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You mentioned relevant libraries (pandas, Pydantic) and a plausible use case (order validation), but your example was generic and lacked implementation details.</p>
+    <p class="next"><strong>Next time:</strong> Describe a specific validation rule (e.g., checking for duplicate order IDs) and how you would connect Python to your database (e.g., using SQLAlchemy or a connector library).</p>
+  </article><article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q6</span>Tell me about your experience with C#. If you have none, how would you approach learning and using C# for a project similar to your Coffee Shop Database System?</p>
+    <p class="a">I don&#39;t have experience with C#, but I hear its sunukar ti Java. If I was to learn it, I would like use quizzing tools and online learning.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q6.f1</span>Given your Java experience, what similarities and differences do you expect between Java and C# that would help or challenge you in adapting your skills?</p>
+    <p class="a">Both are statically typed, object-oriented, use curly braces, and compile to intermediate bytecode run by a virtual machine. C# has more built-in syntactic sugar</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q6.f2</span>How would you leverage your existing Java development tools or practices when starting a new C# project?</p>
+    <p class="a">Starting a project is relatively the same across languages. You just need an IDE</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Specificity</span></div><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Structure</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Technical accuracy</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Relevance</span></div><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>Both are statically typed, object-oriented, use curly braces, and compile to intermediate bytecode run by a virtual machine. C# has more built-in syntactic sugar</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You recognized similarities between Java and C#, but your answers were brief and did not discuss learning strategies or tool adaptation in depth.</p>
+    <p class="next"><strong>Next time:</strong> Outline a concrete learning plan (e.g., specific C# resources, sample project ideas) and mention how you would transfer Java practices (like unit testing or build tools) to C#.</p>
+  </article></section><section class="stage"><h3>Behavioural</h3>
+      <article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q7</span>Describe a time when you had to manage multiple tasks or projects simultaneously. How did you prioritize your work and ensure everything progressed smoothly?</p>
+    <p class="a">I prioratize by deadline, then by grade weight. I try to start as soon as I&#39;m assigned work to avoid procrastination</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q7.f1</span>Can you share an example from your experience where this prioritization approach helped you successfully meet a tight deadline or handle unexpected challenges?</p>
+    <p class="a">I had 2 assignments due on the same day, another on the next day, and te last one on the day after that. I started on the long assignment first and then focused on the soonest due dates.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q7.f2</span>How do you handle situations when priorities change suddenly or new urgent tasks arise while you are managing multiple projects?</p>
+    <p class="a">I always contact my higher up aabout any delays or problems</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Specificity</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Structure</span></div><div class="cell na" role="listitem">
+      <span class="cell-val">n/a</span><span class="cell-lab">Technical accuracy</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Relevance</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>I had 2 assignments due on the same day, another on the next day, and te last one on the day after that. I started on the long assignment first and then focused on the soonest due dates.</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You described your prioritization method and gave a relevant example, but the scenario was academic and lacked detail on how you tracked progress or handled shifting priorities.</p>
+    <p class="next"><strong>Next time:</strong> Describe a work or project-based example, and explain how you tracked tasks (e.g., using a tool or checklist) and adapted to changes.</p>
+  </article><article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q8</span>Tell me about a time when you had to explain a technical concept to a non-technical client or teammate. How did you ensure they understood?</p>
+    <p class="a">I try to compare to similar, well known concepts exxperienced in daily life. Asking them questions also helps.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q8.f1</span>Can you provide a specific example of a technical concept you explained this way and how the person responded or applied that understanding?</p>
+    <p class="a">I had to explain how Power BI was automatically updating any incorrect data. When my supervisor asked for an explanation, I tried to keep it simply, explaining the basics.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q8.f2</span>What strategies did you use to check that your supervisor understood your explanation and to clarify any confusion?</p>
+    <p class="a">I used comparisions, questions, and examples</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Specificity</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Structure</span></div><div class="cell na" role="listitem">
+      <span class="cell-val">n/a</span><span class="cell-lab">Technical accuracy</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Relevance</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>I had to explain how Power BI was automatically updating any incorrect data. When my supervisor asked for an explanation, I tried to keep it simply, explaining the basics.</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You explained your approach (using comparisons and questions) and gave a relevant example, but did not detail the outcome or how you confirmed understanding.</p>
+    <p class="next"><strong>Next time:</strong> Describe the specific analogy or example you used, and explain how you checked for understanding (e.g., by asking the supervisor to summarize or apply the concept).</p>
+  </article></section>
+
+  <h2>What to practice</h2>
+  <div class="sw">
+      <div class="sw-item good"><h3>Top strength</h3><p>You demonstrated solid technical understanding and familiarity with relevant tools, especially in your AI and database projects.</p></div>
+      <div class="sw-item work"><h3>Top weakness</h3><p>Your answers often lacked specific examples, measurable outcomes, and detailed descriptions of your process or impact.</p></div>
+    </div>
+    <h3>Related probe-map entries</h3><div class="probe"><p class="probe-topic">Python
+          <span class="triage">Needs work first</span></p>
+          <p>Extend the Coffee Shop Database System by implementing a data analysis script in Python that generates summary statistics or reports from the database, then practise explaining your approach and results.</p></div><div class="probe"><p class="probe-topic">Online Retailer Web Application: no measurable outcomes
+          <span class="triage">Talking point</span></p>
+          <p>If you can verify real numbers, prepare to discuss user adoption, feedback, or performance metrics for the Online Retailer Web Application. Otherwise, focus on technical challenges you overcame and lessons learned.</p></div><div class="probe"><p class="probe-topic">Fred Victor database: no measurable outcomes
+          <span class="triage">Talking point</span></p>
+          <p>If you can verify real numbers, prepare to discuss any improvements in data quality, workflow efficiency, or reporting accuracy resulting from your work. Otherwise, be ready to explain the process improvements you supported and how you contributed to the team.</p></div>
+    <h3>Practice items</h3>
+    <ul class="practice"><li>Re-answer q1, specifying the exact data validation steps and any measurable improvements in data quality.</li><li>Re-answer q3, describing a specific bug or user feedback you addressed and how it improved the checkout workflow.</li><li>Re-answer q5, outlining a concrete Python validation script and how it would connect to your database.</li></ul>
+
+  <footer>Generated 2026-12-11, 6:06:11 p.m. by the Interview Coach. Scores come from a separate grading call; quotes are checked against your recorded answers by code.</footer>
+</main>
+</body>
+</html>

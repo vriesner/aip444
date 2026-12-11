@@ -1,0 +1,322 @@
+{
+  "sessionId": "idea-notion-software-developer-ai-first--20261211-042114",
+  "targetSlug": "idea-notion-software-developer-ai-first-product-fo-eb9e0b",
+  "targetTitle": "Software Developer (AI-First, Product-Focused)",
+  "company": "Idea Notion",
+  "startedAt": "2026-12-11T09:21:14.386Z",
+  "gradedAt": "2026-12-11T23:06:11.701Z",
+  "interviewModel": "openai/gpt-4.1-mini",
+  "graderModel": "openai/gpt-4.1",
+  "stagesVisited": [
+    "resume_deep_dive",
+    "technical",
+    "behavioural"
+  ],
+  "endReason": "Reached session question limit after completing key stages and questions.",
+  "exchanges": [
+    {
+      "questionId": "q1",
+      "stage": "resume_deep_dive",
+      "main": {
+        "questionId": "q1",
+        "question": "Can you walk me through your role and key contributions in the Central Client Database Implementation & Data Management Project at Fred Victor? What specific tasks did you handle, and what impact did your work have on the project or organization?",
+        "answer": "I gathered data from EMHWare and aranged them into visuals to demonstrate how well Fred Victor is managing its clients. I used excel and Power BI to create graphs displaying intake, client graduation from programs, and other statistics, like how old their clients are in certain programs. I handled the transfer of clients from the different databases Fred Victor uses into the Central Client Database."
+      },
+      "followups": [
+        {
+          "questionId": "q1.f1",
+          "question": "You mentioned transferring clients from different databases into the Central Client Database. Can you describe the process you followed for this transfer and any challenges you faced during it?",
+          "answer": "The biggest problem was the legallity of moving the data around. Data safety laws are very extensive. My team needed lots of approvals for each of the different databases. The exporting and uploading of clients happened every week on Sunday."
+        },
+        {
+          "questionId": "q1.f2",
+          "question": "How did you ensure the accuracy and consistency of the client data during these weekly transfers? Were there any specific data validation or quality checks you performed?",
+          "answer": "Typically I'd check the filtering system on Excel to check for any entry errors. Fred Victor especially cracked down on data accuracy while I internshiped with them, which I assisted in particioating in the meetings."
+        }
+      ],
+      "scores": {
+        "specificity": 3,
+        "structure": 3,
+        "technicalAccuracy": 4,
+        "relevance": 5,
+        "evidence": 3
+      },
+      "evidenceQuote": "I gathered data from EMHWare and aranged them into visuals to demonstrate how well Fred Victor is managing its clients. I used excel and Power BI to create graphs displaying intake, client graduation from programs, and other statistics, like how old their clients are in certain programs.",
+      "quoteStatus": "verified",
+      "feedback": "You described your tasks and tools (Excel, Power BI, data transfer) and mentioned legal/data safety challenges. However, your answers lacked detail on the technical process, specific validation steps, or measurable impact.",
+      "improvement": "Next time, specify the exact validation checks you performed, any scripts or automation used, and quantify the impact (e.g., 'reduced data errors by X%').",
+      "graded": true,
+      "gradeNote": null
+    },
+    {
+      "questionId": "q2",
+      "stage": "resume_deep_dive",
+      "main": {
+        "questionId": "q2",
+        "question": "Tell me about your RAG-Based Node.js Documentation Assistant project. What was your role, and how did you design and implement the retrieval and reranking pipeline using AI tools?",
+        "answer": "It was a solo project called ask-node, designed to answer questions about the official Node.js API documentation. I designed the application around two stages: indexing and retrieval. For retrieval and reranking, queried ChromaDB for the 25 most relevant candidate chunks. I then passed those candidates, together with the original question, to OpenRouter's reranking API using Cohere's rerank-v3.5 model."
+      },
+      "followups": [
+        {
+          "questionId": "q2.f1",
+          "question": "You mentioned using ChromaDB and OpenRouter's reranking API. How did you evaluate the effectiveness of your retrieval and reranking pipeline? Did you measure any improvements in answer relevance or accuracy?",
+          "answer": "I compared the original ChromaDB retrieval rankings against the reranked results. reranking improved retrieval in some important cases, but my testing showed that it was not a complete solution to retrieval quality"
+        },
+        {
+          "questionId": "q2.f2",
+          "question": "What were some specific challenges you encountered when integrating the language model for generating context-grounded responses, and how did you address them?",
+          "answer": "One of the biggest challenges was making sure the language model generated answers based on the retrieved Node.js documentation rather than relying on its general training knowledge. Using examples in prompts helps a lot."
+        }
+      ],
+      "scores": {
+        "specificity": 4,
+        "structure": 4,
+        "technicalAccuracy": 5,
+        "relevance": 5,
+        "evidence": 4
+      },
+      "evidenceQuote": "For retrieval and reranking, queried ChromaDB for the 25 most relevant candidate chunks. I then passed those candidates, together with the original question, to OpenRouter's reranking API using Cohere's rerank-v3.5 model.",
+      "quoteStatus": "verified",
+      "feedback": "You clearly explained your technical approach, naming tools and models, and described a challenge with grounding LLM responses. You briefly discussed evaluation but lacked quantitative results.",
+      "improvement": "Include a concrete example or metric showing how reranking improved results, or describe a specific test case and its outcome.",
+      "graded": true,
+      "gradeNote": null
+    },
+    {
+      "questionId": "q3",
+      "stage": "resume_deep_dive",
+      "main": {
+        "questionId": "q3",
+        "question": "Regarding your Online Retailer Web Application project, can you describe a specific feature you implemented using JavaScript and how you ensured it worked correctly across different environments?",
+        "answer": "I used JavaScript to support the checkout workflow and make the purchasing process interactive"
+      },
+      "followups": [
+        {
+          "questionId": "q3.f1",
+          "question": "Can you explain how you tested the checkout workflow feature to ensure it was reliable and user-friendly across different browsers or devices?",
+          "answer": "I ran through the whole process multiple times, tried adding and removing items from the cart, checked the order total calculation"
+        },
+        {
+          "questionId": "q3.f2",
+          "question": "Did you receive any user feedback or observe any impact from this feature on the overall user experience or sales?",
+          "answer": "I recieved feadback from my Professor throughout the process of creating the app."
+        }
+      ],
+      "scores": {
+        "specificity": 2,
+        "structure": 2,
+        "technicalAccuracy": 3,
+        "relevance": 4,
+        "evidence": 2
+      },
+      "evidenceQuote": "I used JavaScript to support the checkout workflow and make the purchasing process interactive",
+      "quoteStatus": "verified",
+      "feedback": "You identified the feature (checkout workflow) and basic testing steps, but your answers were vague and lacked technical or user impact details.",
+      "improvement": "Describe a specific bug you found, a cross-browser issue you solved, or share user feedback that led to an improvement.",
+      "graded": true,
+      "gradeNote": null
+    },
+    {
+      "questionId": "q4",
+      "stage": "technical",
+      "main": {
+        "questionId": "q4",
+        "question": "You have experience with SQL in your Coffee Shop Database System project. Can you describe a challenging query or constraint you implemented and how you resolved any issues that arose?",
+        "answer": "At the time, normalization was my biggest struggle. Queries were fairly simple."
+      },
+      "followups": [
+        {
+          "questionId": "q4.f1",
+          "question": "Can you explain what specific normalization challenges you faced and what steps you took to overcome them in your database design?",
+          "answer": "Making sure that joins don't break normalization rules"
+        },
+        {
+          "questionId": "q4.f2",
+          "question": "How did you test or verify that your joins maintained normalization and did not introduce anomalies or redundancies?",
+          "answer": "The primary and foreign keys need to exist. Always check the result for Redundant rows created by bad joins distort SUM(), AVG(), and COUNT() calculations."
+        }
+      ],
+      "scores": {
+        "specificity": 3,
+        "structure": 3,
+        "technicalAccuracy": 4,
+        "relevance": 4,
+        "evidence": 3
+      },
+      "evidenceQuote": "The primary and foreign keys need to exist. Always check the result for Redundant rows created by bad joins distort SUM(), AVG(), and COUNT() calculations.",
+      "quoteStatus": "verified",
+      "feedback": "You acknowledged normalization and join challenges and mentioned checking for redundant rows, but did not provide a concrete example or describe a specific issue you resolved.",
+      "improvement": "Give a specific example of a normalization problem you encountered, how you detected it, and the steps you took to fix it.",
+      "graded": true,
+      "gradeNote": null
+    },
+    {
+      "questionId": "q5",
+      "stage": "technical",
+      "main": {
+        "questionId": "q5",
+        "question": "You list Python as a skill but no projects mention it. Can you describe how you would use Python for data analysis or automation in a project like your Coffee Shop Database System?",
+        "answer": "Python has a lot of data-manipulation libraries like pandas anf excels at connecting different systems and eliminating manual file or system operations. We could use it to validate data"
+      },
+      "followups": [
+        {
+          "questionId": "q5.f1",
+          "question": "Can you give a specific example of a data validation task you would automate with Python in the Coffee Shop Database System?",
+          "answer": "You validating order records before they are inserted into the database"
+        },
+        {
+          "questionId": "q5.f2",
+          "question": "What Python libraries or tools would you use to implement this validation, and how would you integrate it with your existing database system?",
+          "answer": "Pydantic"
+        }
+      ],
+      "scores": {
+        "specificity": 3,
+        "structure": 3,
+        "technicalAccuracy": 4,
+        "relevance": 4,
+        "evidence": 2
+      },
+      "evidenceQuote": "Python has a lot of data-manipulation libraries like pandas anf excels at connecting different systems and eliminating manual file or system operations. We could use it to validate data",
+      "quoteStatus": "verified",
+      "feedback": "You mentioned relevant libraries (pandas, Pydantic) and a plausible use case (order validation), but your example was generic and lacked implementation details.",
+      "improvement": "Describe a specific validation rule (e.g., checking for duplicate order IDs) and how you would connect Python to your database (e.g., using SQLAlchemy or a connector library).",
+      "graded": true,
+      "gradeNote": null
+    },
+    {
+      "questionId": "q6",
+      "stage": "technical",
+      "main": {
+        "questionId": "q6",
+        "question": "Tell me about your experience with C#. If you have none, how would you approach learning and using C# for a project similar to your Coffee Shop Database System?",
+        "answer": "I don't have experience with C#, but I hear its sunukar ti Java. If I was to learn it, I would like use quizzing tools and online learning."
+      },
+      "followups": [
+        {
+          "questionId": "q6.f1",
+          "question": "Given your Java experience, what similarities and differences do you expect between Java and C# that would help or challenge you in adapting your skills?",
+          "answer": "Both are statically typed, object-oriented, use curly braces, and compile to intermediate bytecode run by a virtual machine. C# has more built-in syntactic sugar"
+        },
+        {
+          "questionId": "q6.f2",
+          "question": "How would you leverage your existing Java development tools or practices when starting a new C# project?",
+          "answer": "Starting a project is relatively the same across languages. You just need an IDE"
+        }
+      ],
+      "scores": {
+        "specificity": 2,
+        "structure": 2,
+        "technicalAccuracy": 3,
+        "relevance": 4,
+        "evidence": 2
+      },
+      "evidenceQuote": "Both are statically typed, object-oriented, use curly braces, and compile to intermediate bytecode run by a virtual machine. C# has more built-in syntactic sugar",
+      "quoteStatus": "verified",
+      "feedback": "You recognized similarities between Java and C#, but your answers were brief and did not discuss learning strategies or tool adaptation in depth.",
+      "improvement": "Outline a concrete learning plan (e.g., specific C# resources, sample project ideas) and mention how you would transfer Java practices (like unit testing or build tools) to C#.",
+      "graded": true,
+      "gradeNote": null
+    },
+    {
+      "questionId": "q7",
+      "stage": "behavioural",
+      "main": {
+        "questionId": "q7",
+        "question": "Describe a time when you had to manage multiple tasks or projects simultaneously. How did you prioritize your work and ensure everything progressed smoothly?",
+        "answer": "I prioratize by deadline, then by grade weight. I try to start as soon as I'm assigned work to avoid procrastination"
+      },
+      "followups": [
+        {
+          "questionId": "q7.f1",
+          "question": "Can you share an example from your experience where this prioritization approach helped you successfully meet a tight deadline or handle unexpected challenges?",
+          "answer": "I had 2 assignments due on the same day, another on the next day, and te last one on the day after that. I started on the long assignment first and then focused on the soonest due dates."
+        },
+        {
+          "questionId": "q7.f2",
+          "question": "How do you handle situations when priorities change suddenly or new urgent tasks arise while you are managing multiple projects?",
+          "answer": "I always contact my higher up aabout any delays or problems"
+        }
+      ],
+      "scores": {
+        "specificity": 3,
+        "structure": 3,
+        "technicalAccuracy": null,
+        "relevance": 4,
+        "evidence": 3
+      },
+      "evidenceQuote": "I had 2 assignments due on the same day, another on the next day, and te last one on the day after that. I started on the long assignment first and then focused on the soonest due dates.",
+      "quoteStatus": "verified",
+      "feedback": "You described your prioritization method and gave a relevant example, but the scenario was academic and lacked detail on how you tracked progress or handled shifting priorities.",
+      "improvement": "Describe a work or project-based example, and explain how you tracked tasks (e.g., using a tool or checklist) and adapted to changes.",
+      "graded": true,
+      "gradeNote": null
+    },
+    {
+      "questionId": "q8",
+      "stage": "behavioural",
+      "main": {
+        "questionId": "q8",
+        "question": "Tell me about a time when you had to explain a technical concept to a non-technical client or teammate. How did you ensure they understood?",
+        "answer": "I try to compare to similar, well known concepts exxperienced in daily life. Asking them questions also helps."
+      },
+      "followups": [
+        {
+          "questionId": "q8.f1",
+          "question": "Can you provide a specific example of a technical concept you explained this way and how the person responded or applied that understanding?",
+          "answer": "I had to explain how Power BI was automatically updating any incorrect data. When my supervisor asked for an explanation, I tried to keep it simply, explaining the basics."
+        },
+        {
+          "questionId": "q8.f2",
+          "question": "What strategies did you use to check that your supervisor understood your explanation and to clarify any confusion?",
+          "answer": "I used comparisions, questions, and examples"
+        }
+      ],
+      "scores": {
+        "specificity": 3,
+        "structure": 3,
+        "technicalAccuracy": null,
+        "relevance": 4,
+        "evidence": 3
+      },
+      "evidenceQuote": "I had to explain how Power BI was automatically updating any incorrect data. When my supervisor asked for an explanation, I tried to keep it simply, explaining the basics.",
+      "quoteStatus": "verified",
+      "feedback": "You explained your approach (using comparisons and questions) and gave a relevant example, but did not detail the outcome or how you confirmed understanding.",
+      "improvement": "Describe the specific analogy or example you used, and explain how you checked for understanding (e.g., by asking the supervisor to summarize or apply the concept).",
+      "graded": true,
+      "gradeNote": null
+    }
+  ],
+  "averages": {
+    "specificity": 2.88,
+    "structure": 2.88,
+    "technicalAccuracy": 3.83,
+    "relevance": 4.25,
+    "evidence": 2.75
+  },
+  "quoteSummary": {
+    "verified": 8,
+    "invalid": 0
+  },
+  "topStrength": "You demonstrated solid technical understanding and familiarity with relevant tools, especially in your AI and database projects.",
+  "topWeakness": "Your answers often lacked specific examples, measurable outcomes, and detailed descriptions of your process or impact.",
+  "weaknessProbeTopics": [
+    "Python",
+    "Online Retailer Web Application: no measurable outcomes",
+    "Fred Victor database: no measurable outcomes"
+  ],
+  "practiceItems": [
+    "Re-answer q1, specifying the exact data validation steps and any measurable improvements in data quality.",
+    "Re-answer q3, describing a specific bug or user feedback you addressed and how it improved the checkout workflow.",
+    "Re-answer q5, outlining a concrete Python validation script and how it would connect to your database."
+  ],
+  "manipulationAttemptDetected": false,
+  "cost": {
+    "calls": 30,
+    "promptTokens": 255222,
+    "completionTokens": 3903,
+    "costUsd": 0.09522,
+    "estimated": false,
+    "gradingCostUsd": 0.063672
+  }
+}

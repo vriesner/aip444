@@ -9,15 +9,9 @@ export function redactPii(text: string): RedactionResult {
   const counts: Record<string, number> = {};
   let out = text;
 
-  const rules: Array<
-    [name: string, pattern: RegExp, replacement: string]
-  > = [
+  const rules: Array<[name: string, pattern: RegExp, replacement: string]> = [
     // Email addresses.
-    [
-      "email",
-      /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/gi,
-      "[EMAIL]",
-    ],
+    ["email", /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/gi, "[EMAIL]"],
 
     // North American phone numbers.
     [
@@ -52,6 +46,22 @@ export function redactPii(text: string): RedactionResult {
     out = out.replace(pattern, () => {
       counts[name] = (counts[name] ?? 0) + 1;
       return replacement;
+    });
+  }
+
+  // Personal terms from .env, e.g. REDACT_TERMS=Victoria Friesner,Friesner,vriesner
+  // Runs AFTER the email rule so "vfriesner@..." is already gone.
+  const terms = (process.env.REDACT_TERMS ?? "")
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length); // longest first
+
+  for (const term of terms) {
+    const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    out = out.replace(re, () => {
+      counts.name = (counts.name ?? 0) + 1;
+      return "[NAME]";
     });
   }
 

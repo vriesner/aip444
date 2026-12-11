@@ -38,6 +38,16 @@ CATEGORIES:
 - Include a strength for every market skill that appears in the technologies,
   highlights, or responsibilities of at least one resume item.
 - Never write "proficiency", "expert", or "strong" unless the resume says so.
+- Soft skills and broad themes (organizational skills, attention to detail,
+  collaboration, data management, software development) are strengths only if a
+  resume item clearly shows them. Cite that item and describe what it says.
+  Otherwise omit them. Never make a missing_skill probe for them.
+  - Soft skills and broad themes (organizational skills, attention to detail,
+  collaboration, data management, software development) are strengths only if a
+  resume item clearly shows them. Cite that item and describe what it says.
+  Otherwise omit them. Never make a probe for them.
+- Never suggest that the candidate describe or claim experience the resume
+  does not state.
 
 2. PROBES
 Identify potential interview questions or weaknesses in three categories:
@@ -287,6 +297,33 @@ function isListed(resume: StoredResume, skill: string): boolean {
   return resume.skills.some((s) => terms.includes(stripParens(s)));
 }
 
+/** Soft skills and broad themes can't be judged by keyword matching. */
+const SOFT_RE =
+  /organi[sz]ation|attention to detail|communicat|collaborat|teamwork|cross-functional|problem[- ]solving|leadership|time management|interpersonal|adaptab|analytical|quality assurance|data management|development and maintenance/i;
+
+function isAbstract(name: string, market: FinalMarketAnalysis): boolean {
+  const key = canon(name);
+  const fromThemes = [
+    ...market.emphasizedCompetencies,
+    ...market.responsibilityThemes,
+  ].some((f) => canon(findingLabel(f)) === key);
+  return fromThemes || SOFT_RE.test(name);
+}
+
+const RISKY_STRATEGY =
+  /even if (it'?s )?not|not explicitly|pretend|as if you|claim (it|you)|how you (would|'d) use/i;
+
+/** Replace a strategy that coaches the candidate to overstate experience. */
+function safeStrategy(strategy: string, skill: string): string {
+  if (!RISKY_STRATEGY.test(strategy)) return strategy;
+  debug("llm", "risky strategy replaced", { skill });
+  return (
+    `If you have really used ${skill} in a project or course, add a bullet with a ` +
+    `concrete example and prepare to explain it. Otherwise treat it as future work ` +
+    `and do not present it as experience until you have done it.`
+  );
+}
+
 /** Evidence text written by code, so it can't be fabricated. */
 function skillEvidence(resume: StoredResume, skill: string): string {
   const name = skill.replace(/\s*\([^)]*\)/g, "").trim();
@@ -400,6 +437,23 @@ export async function buildProbeMap(
   const fallbackProbes: FinalProbeMap["probes"] = [];
 
   for (const s of raw.strengths) {
+    // Abstract competencies: code only checks that the cited IDs exist.
+    if (isAbstract(s.skill, market)) {
+      const refs = cleanRefs(s.resumeRefs, validIds, "strength:abstract");
+      if (refs.length > 0) {
+        strengths.push({
+          ...s,
+          resumeRefs: refs,
+          marketEvidence: lookupMarket(s.marketFinding, market),
+        });
+      } else {
+        debug("llm", "abstract strength dropped: no valid refs", {
+          skill: s.skill,
+        });
+      }
+      continue;
+    }
+
     const found = supportingIds(resume, s.skill);
 
     if (found.length === 0) {
@@ -453,6 +507,11 @@ export async function buildProbeMap(
       ];
     }
 
+    if (isAbstract(probe.topic, market)) {
+      debug("llm", "abstract probe dropped", { topic: probe.topic });
+      return [];
+    }
+
     // Skill probes: ignore the model's claim and classify from the resume itself.
     if (supportingIds(resume, probe.topic).length > 0) {
       debug("llm", "skill probe dropped: resume already supports it", {
@@ -470,11 +529,27 @@ export async function buildProbeMap(
           : "missing_skill",
         resumeRefs: [],
         evidenceSummary: skillEvidence(resume, probe.topic),
+        preparationStrategy: safeStrategy(
+          probe.preparationStrategy,
+          probe.topic,
+        ),
         triage: "needs_work_first",
         marketEvidence: lookupMarket(probe.marketFinding, market),
       },
     ];
   });
+
+  // Coverage: every technical market skill the resume doesn't support gets a probe,
+  // whether or not the model wrote one.
+  const coverage = [...market.requiredSkills, ...market.preferredSkills]
+    .map(findingLabel)
+    .filter(
+      (name) =>
+        name &&
+        !isAbstract(name, market) &&
+        supportingIds(resume, name).length === 0,
+    )
+    .map((name) => fallbackSkillProbe(resume, name, name, market));
 
   // One probe per skill. The model's versions come first, so they win over fallbacks.
   const seen = new Set<string>();

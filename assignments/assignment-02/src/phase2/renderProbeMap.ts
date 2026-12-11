@@ -1,9 +1,6 @@
 // src/phase2/renderProbeMap.ts
 
-import type {
-  FinalProbeMap,
-  MarketEvidence,
-} from "../lib/schemas.js";
+import type { FinalProbeMap, MarketEvidence } from "../lib/schemas.js";
 
 const TRIAGE_LABEL = {
   talking_point: "Talking point",
@@ -55,39 +52,37 @@ function renderProbes(pm: FinalProbeMap): string {
     return "_No probes identified._";
   }
 
-  const sections = (
-    ["needs_work_first", "talking_point"] as const
-  ).map((triage) => {
-    const matching = pm.probes.filter(
-      (probe) => probe.triage === triage,
-    );
+  const sections = (["needs_work_first", "talking_point"] as const).map(
+    (triage) => {
+      const matching = pm.probes.filter((probe) => probe.triage === triage);
 
-    if (matching.length === 0) {
-      return "";
-    }
+      if (matching.length === 0) {
+        return "";
+      }
 
-    const entries = matching
-      .map(
-        (probe) => `### ${probe.topic}
+      const entries = matching
+        .map(
+          (probe) => `#### ${probe.topic}
 
 **Type:** \`${probe.kind}\`
 
 **Likely interview question:** ${probe.likelyQuestion}
 
-**Evidence:** ${probe.evidenceSummary}
+**Evidence:** ${probe.evidenceSummary || "Not found on resume."}
 
 **Resume references:** ${renderRefs(probe.resumeRefs)}
 
 **Market evidence:** ${renderMarket(probe.marketEvidence)}
 
 **Preparation strategy:** ${probe.preparationStrategy}`,
-      )
-      .join("\n\n");
+        )
+        .join("\n\n");
 
-    return `## ${TRIAGE_LABEL[triage]}
+      return `### ${TRIAGE_LABEL[triage]}
 
 ${entries}`;
-  });
+    },
+  );
 
   return sections.filter(Boolean).join("\n\n---\n\n");
 }

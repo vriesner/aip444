@@ -35,6 +35,9 @@ CATEGORIES:
   Example: "Prepare to explain the retrieve-then-rerank pipeline in your RAG
   assistant: why you added it, one difficulty you hit, and how you judged that
   retrieval improved." Name a specific project or role.
+- Include a strength for every market skill that appears in the technologies,
+  highlights, or responsibilities of at least one resume item.
+- Never write "proficiency", "expert", or "strong" unless the resume says so.
 
 2. PROBES
 Identify potential interview questions or weaknesses in three categories:
@@ -42,16 +45,23 @@ Identify potential interview questions or weaknesses in three categories:
 - missing_skill:
   A market-relevant skill that is not demonstrated in the resume.
   resumeRefs must be an empty array.
-
 - vague_claim:
   A claim in the resume that lacks enough detail to demonstrate its
   scope, technical depth, or measurable result.
   Reference the resume item containing the claim.
-
 - unsupported_skill:
   A skill listed in the resume without supporting work experience,
   project evidence, or an explicitly described practical example.
   Reference the resume item containing the skill when possible.
+  - If a market finding is a broad category (for example "AI development tools")
+  and the resume has related items (for example RAG or LLM integration), do NOT
+  use missing_skill. Use a vague_claim probe that references those items and asks
+  which specific tools were used.
+- topic must be specific and name the item, for example
+  "Fred Victor database: no measurable outcomes", never "vague claim about project details".
+- Good vague_claim ideas: results with no metrics, "improve retrieval accuracy"
+  with no stated evaluation, a project that duplicates a job entry (proj-1 and
+  exp-1). Do not claim details are missing when the bullets already state them.
 
 3. UNIQUE VALUE
 - Identify genuine differentiators supported by the resume.
@@ -60,14 +70,21 @@ Identify potential interview questions or weaknesses in three categories:
 - They do not have to be common market requirements.
 - Every entry must reference at least one resume item ID.
 - Explain how the candidate could communicate this differentiator.
+- Every technology or claim in description must appear in the cited items.
+  When combining two areas, cite at least one item for each area.
+- howToUse must name a concrete example from the cited items. Avoid phrases
+  like "innovative solutions".
+- Good differentiators to look for: breadth from low-level systems work to AI,
+  and handling sensitive client data in a regulated social-service setting.
 
 EVIDENCE AND REFERENCES:
 - resumeRefs must contain only IDs explicitly provided in <resume>.
 - Never invent or modify a resume ID.
 - Strengths and unique-value entries require at least one reference.
 - missing_skill probes must have an empty resumeRefs array.
-- vague_claim and unsupported_skill probes must reference an existing
-  resume item.
+- vague_claim probes must reference an existing resume item. unsupported_skill
+  probes reference an item only if one actually mentions the skill; otherwise
+  use an empty resumeRefs array.  resume item.
 - evidenceSummary must describe only what the referenced resume item says.
 - marketFinding must be the exact name of a finding in <market_analysis>.
 - Use null when no relevant market finding exists.
@@ -93,6 +110,12 @@ PREPARATION STRATEGIES:
 - When recommending new work, explicitly phrase it as future work:
   "Build...", "Practise...", "Implement...", or "Study...".
 - Never describe a suggested future project as already completed.
+- Every strategy for a missing_skill must name one of the candidate's existing
+  projects to extend or reimplement, plus a concrete deliverable.
+  Example: "Build a small C# console app that reimplements the Coffee Shop
+  Database System queries using ADO.NET, then practise explaining how it
+  differs from your MySQL version."
+- "Study X", "research X", or "consider using X" alone is not acceptable.
 
 HONESTY:
 - Never invent, exaggerate, or embellish experience.
@@ -216,8 +239,10 @@ function lookupMarket(
   name: string | null,
   market: FinalMarketAnalysis,
 ): MarketEvidence | null {
-  if (!name?.trim()) return null;
-
+  const clean = name?.trim().toLowerCase();
+  if (!clean || ["null", "none", "n/a", "unknown"].includes(clean)) {
+    return null;
+  }
   const allFindings = [
     ...market.requiredSkills,
     ...market.preferredSkills,
@@ -229,8 +254,7 @@ function lookupMarket(
   ];
 
   const match = allFindings.find(
-    (finding) =>
-      findingLabel(finding).toLowerCase() === name.trim().toLowerCase(),
+    (finding) => findingLabel(finding).toLowerCase() === clean,
   );
 
   if (!match) {
@@ -302,30 +326,56 @@ export async function buildProbeMap(
       marketFinding: s.marketFinding,
       resumeRefs: [],
       evidenceSummary: `${s.skill} appears in the skills list, but no experience or project describes using it.`,
-      preparationStrategy: `Future work: build a small project that uses ${s.skill} and practise explaining your design choices. Until then, be upfront that your experience is limited to coursework or learning.`,
+      preparationStrategy:
+        `If you have really used ${s.skill} in a project or course, add it to that ` +
+        `project's bullets on your resume and prepare one concrete example. If not, ` +
+        `plan future work: use ${s.skill} in your next project and keep notes on your ` +
+        `decisions. Do not describe it as experience until you have done it.`,
       triage: "needs_work_first",
       marketEvidence: lookupMarket(s.marketFinding, market),
     });
     return [];
   });
 
+  // Debug aid: market skills the resume supports but the model left out.
+  const covered = new Set(strengths.map((s) => s.skill.toLowerCase()));
+  const missed = [...market.requiredSkills, ...market.preferredSkills]
+    .map(findingLabel)
+    .filter(
+      (name) =>
+        name &&
+        !covered.has(name.toLowerCase()) &&
+        [...resume.experience, ...resume.projects].some((i) =>
+          refSupports(resume, i.id, name),
+        ),
+    );
+  if (missed.length > 0) {
+    debug("llm", "supported market skills missing from strengths", { missed });
+  }
+
   // Probes: enforce refs and triage in code, not just in the prompt.
   const checkedProbes = raw.probes
     .map((probe) => {
-      const refs =
+      let refs =
         probe.kind === "missing_skill"
           ? []
           : cleanRefs(probe.resumeRefs, validIds, `probe:${probe.kind}`);
+
+      // An unsupported_skill's refs must actually mention the skill.
+      if (probe.kind === "unsupported_skill") {
+        const before = refs.length;
+        refs = refs.filter((id) => refSupports(resume, id, probe.topic));
+        if (refs.length < before) {
+          debug("llm", "dropped irrelevant refs", { topic: probe.topic });
+        }
+      }
 
       let { kind, triage } = probe;
 
       if (kind === "missing_skill") {
         triage = "needs_work_first";
-      } else if (
-        kind === "unsupported_skill" &&
-        refs.some((id) => refSupports(resume, id, probe.topic))
-      ) {
-        // The resume does support it: it's just thin on detail.
+      } else if (kind === "unsupported_skill" && refs.length > 0) {
+        // The resume does mention it, so it's thin on detail rather than unsupported.
         kind = "vague_claim";
         triage = "talking_point";
       } else if (kind === "vague_claim") {
@@ -342,7 +392,8 @@ export async function buildProbeMap(
         marketEvidence: lookupMarket(probe.marketFinding, market),
       };
     })
-    .filter((p) => p.kind === "missing_skill" || p.resumeRefs.length > 0);
+    // Only vague claims must point at the resume; unsupported skills legitimately have no refs.
+    .filter((p) => p.kind !== "vague_claim" || p.resumeRefs.length > 0);
 
   const probes = [...checkedProbes, ...demoted];
 

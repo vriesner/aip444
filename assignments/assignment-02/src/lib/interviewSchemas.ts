@@ -111,7 +111,7 @@ export const DIMENSIONS = [
 ] as const;
 export type Dimension = (typeof DIMENSIONS)[number];
 
-export type QuoteStatus = "verified" | "not_found" | "empty";
+export type QuoteStatus = "verified" | "not_found" | "empty" | "too_long";
 
 export interface ExchangeTurn {
   questionId: string;

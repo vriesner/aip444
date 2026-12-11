@@ -147,6 +147,7 @@ function normalizeForQuote(s: string): string {
 export function verifyQuote(quote: string, answers: string[]): QuoteStatus {
   const q = normalizeForQuote(quote).replace(/^["']+|["']+$/g, "").trim();
   if (!q) return "empty";
+  if (q.split(" ").length > 50) return "too_long";
   return answers.some((a) => normalizeForQuote(a).includes(q)) ? "verified" : "not_found";
 }
 

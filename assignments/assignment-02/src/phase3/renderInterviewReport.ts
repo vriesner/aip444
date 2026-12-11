@@ -73,7 +73,9 @@ function exchangeBlock(x: ScoredExchange): string {
     ? `<span class="badge ok">Quote verified in your answer</span>`
     : x.quoteStatus === "empty"
       ? `<span class="badge warn">No quote given</span>`
-      : `<span class="badge warn">Quote not found verbatim in your answers</span>`;
+      : x.quoteStatus === "too_long"
+        ? `<span class="badge warn">Quote is too long</span>`
+        : `<span class="badge warn">Quote not found verbatim in your answers</span>`;
 
   return `<article class="ex">
     ${turns}

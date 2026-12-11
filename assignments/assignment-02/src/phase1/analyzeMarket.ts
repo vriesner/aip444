@@ -26,6 +26,7 @@ import {
   type FinalMarketAnalysis,
 } from "../lib/schemas.js";
 
+import { normalizePosting, resolveCurrency } from "./processPosting.js";
 import { MODELS, structuredCall } from "../lib/llm.js";
 import { extractPdfText, readFileBytes } from "../lib/pdf.js";
 import { extractPosting } from "./extractPosting.js";
@@ -80,14 +81,6 @@ RULES:
 
 Return only structured data matching the supplied schema.
 `;
-
-/** Currency is only trusted if the salary text itself names it. */
-function resolveCurrency(rawText: string): string | null {
-  const t = rawText.toUpperCase();
-  if (/\bCAD\b|\bCA\$|\bC\$|CANADIAN/.test(t)) return "CAD";
-  if (/\bUSD\b|\bUS\$|\bU\.S\.|US DOLLAR/.test(t)) return "USD";
-  return null;
-}
 
 function calculateMedian(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
@@ -227,37 +220,7 @@ export async function analyzeMarket(): Promise<void> {
       info(`Extracting: ${name}`);
 
       const text = await extractPdfText(bytes, name);
-      const posting = await extractPosting(text, name);
-      const bad = new Set(["null", "n/a", "none", "unknown", ""]);
-      if (posting.company && bad.has(posting.company.trim().toLowerCase()))
-        posting.company = null;
-
-      // A skill can't be both required and preferred: required wins.
-      const requiredLower = new Set(
-        posting.requiredSkills.map((s) => s.trim().toLowerCase()),
-      );
-      const before = posting.preferredSkills.length;
-      posting.preferredSkills = posting.preferredSkills.filter(
-        (s) => !requiredLower.has(s.trim().toLowerCase()),
-      );
-      if (posting.preferredSkills.length < before) {
-        debug("extract", "removed preferred skills duplicated in required", {
-          file: name,
-          removed: before - posting.preferredSkills.length,
-        });
-      }
-
-      if (posting.salary) {
-        const resolved = resolveCurrency(posting.salary.rawText);
-        if (resolved !== posting.salary.currency) {
-          debug("extract", "currency overridden by code", {
-            file: name,
-            model: posting.salary.currency,
-            code: resolved,
-          });
-        }
-        posting.salary.currency = resolved;
-      }
+      const posting = normalizePosting(await extractPosting(text, name), name);
 
       const slug = makeSlug(
         `${posting.company ?? ""} ${posting.jobTitle}`,

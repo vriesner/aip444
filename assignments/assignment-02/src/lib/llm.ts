@@ -37,7 +37,7 @@ export function getClient(): OpenAI {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Retry only transient failures (429, 5xx, network). Exponential backoff, bounded. */
-async function createWithRetry(
+export async function createWithRetry(
   params: Record<string, unknown>,
   maxRetries: number,
   label: string,

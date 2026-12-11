@@ -53,6 +53,14 @@ export function defineTool(
   };
 }
 
+/** Models whose providers rejected the strict tool options (remembered per run). */
+const relaxedModels = new Set<string>();
+
+function relax(params: Record<string, unknown>): Record<string, unknown> {
+  const { parallel_tool_calls: _p, ...rest } = params;
+  return { ...rest, tool_choice: "auto" };
+}
+
 export async function agentStep(opts: {
   model: string;
   messages: Msg[];
@@ -72,7 +80,25 @@ export async function agentStep(opts: {
     usage: { include: true },
   };
 
-  const res = await createWithRetry(params, 2, opts.label);
+  let res: OpenAI.Chat.ChatCompletion;
+  if (relaxedModels.has(opts.model)) {
+    res = await createWithRetry(relax(params), 2, opts.label);
+  } else {
+    try {
+      res = await createWithRetry(params, 2, opts.label);
+    } catch (e) {
+      const msg = (e as Error).message;
+      if (!/HTTP 404/.test(msg) || !/no endpoints/i.test(msg)) throw e;
+      // No provider for this model supports tool_choice="required" or
+      // parallel_tool_calls. Code already rejects turns without a tool call
+      // and processes only the first call, so the relaxed form is safe.
+      relaxedModels.add(opts.model);
+      debug("llm", "provider lacks tool_choice=required/parallel_tool_calls; using tool_choice=auto", {
+        model: opts.model,
+      });
+      res = await createWithRetry(relax(params), 2, opts.label);
+    }
+  }
 
   const usage = res.usage as
     | (OpenAI.CompletionUsage & { cost?: number })

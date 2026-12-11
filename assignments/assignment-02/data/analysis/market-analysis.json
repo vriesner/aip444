@@ -1,44 +1,25 @@
 {
-  "generatedAt": "2026-12-10T15:59:31.572Z",
+  "generatedAt": "2026-12-11T08:05:38.650Z",
   "totalPostings": 8,
-  "summary": "The job postings highlight a demand for skills in SQL, Python, and C#, with a notable emphasis on AI development tools. Most positions require either entry/junior or intermediate experience levels, with a mix of educational backgrounds including bachelor's degrees and post-secondary education in relevant fields. Roles primarily focus on software development, data management, and collaboration across teams.",
+  "summary": "Most roles require technical skills such as Python, SQL, C#, .NET, and JavaScript, with Git and organizational skills also commonly sought. Both entry/junior and intermediate experience levels are represented, with a preference for candidates holding a diploma or bachelor's degree in Computer Science or a related field. Common responsibilities include software development, data management, and cross-functional collaboration.",
   "requiredSkills": [
     {
       "skill": "SQL",
       "postingIds": [
         "amaris-consulting-software-engineer-sql-c-b856ce",
         "clarke-north-america-analyst-information-technolog-043a9c",
+        "max-advanced-brakes-junior-ai-developer-d4082d",
         "pala-interactive-canada-inc-junior-database-admini-673dde"
       ],
-      "count": 3,
-      "percentage": 37.5
+      "count": 4,
+      "percentage": 50
     },
     {
       "skill": "Python",
       "postingIds": [
-        "max-advanced-brakes-junior-ai-developer-d4082d",
         "clarke-north-america-analyst-information-technolog-043a9c",
+        "max-advanced-brakes-junior-ai-developer-d4082d",
         "opifiny-corp-applied-ai-engineer-c0576b"
-      ],
-      "count": 3,
-      "percentage": 37.5
-    },
-    {
-      "skill": "C#",
-      "postingIds": [
-        "amaris-consulting-software-engineer-sql-c-b856ce",
-        "opifiny-corp-applied-ai-engineer-c0576b",
-        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
-      ],
-      "count": 3,
-      "percentage": 37.5
-    },
-    {
-      "skill": ".NET (C#)",
-      "postingIds": [
-        "amaris-consulting-software-engineer-sql-c-b856ce",
-        "opifiny-corp-applied-ai-engineer-c0576b",
-        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
       ],
       "count": 3,
       "percentage": 37.5
@@ -46,37 +27,32 @@
     {
       "skill": "Git",
       "postingIds": [
-        "max-advanced-brakes-junior-ai-developer-d4082d",
         "clarke-north-america-analyst-information-technolog-043a9c",
-        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
+        "max-advanced-brakes-junior-ai-developer-d4082d"
       ],
-      "count": 3,
-      "percentage": 37.5
+      "count": 2,
+      "percentage": 25
     },
     {
-      "skill": "AI development tools",
+      "skill": "C#",
       "postingIds": [
         "amaris-consulting-software-engineer-sql-c-b856ce",
-        "clarke-north-america-analyst-information-technolog-043a9c",
-        "opifiny-corp-applied-ai-engineer-c0576b"
+        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
       ],
-      "count": 3,
-      "percentage": 37.5
-    }
-  ],
-  "preferredSkills": [
+      "count": 2,
+      "percentage": 25
+    },
+    {
+      "skill": ".NET",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
+      ],
+      "count": 2,
+      "percentage": 25
+    },
     {
       "skill": "JavaScript",
-      "postingIds": [
-        "amaris-consulting-software-engineer-sql-c-b856ce",
-        "max-advanced-brakes-junior-ai-developer-d4082d",
-        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
-      ],
-      "count": 3,
-      "percentage": 37.5
-    },
-    {
-      "skill": "Azure",
       "postingIds": [
         "clarke-north-america-analyst-information-technolog-043a9c",
         "amaris-consulting-software-engineer-sql-c-b856ce"
@@ -85,19 +61,48 @@
       "percentage": 25
     },
     {
-      "skill": "C#/.NET",
+      "skill": "organizational skills",
       "postingIds": [
-        "clarke-north-america-analyst-information-technolog-043a9c",
-        "pala-interactive-canada-inc-junior-database-admini-673dde"
+        "altfinance-junior-erp-data-analyst-ac02c3",
+        "chanel-canada-ulc-client-data-steward-73dc64"
       ],
       "count": 2,
       "percentage": 25
     },
     {
-      "skill": "relational databases",
+      "skill": "attention to detail",
+      "postingIds": [
+        "altfinance-junior-erp-data-analyst-ac02c3",
+        "chanel-canada-ulc-client-data-steward-73dc64"
+      ],
+      "count": 2,
+      "percentage": 25
+    }
+  ],
+  "preferredSkills": [
+    {
+      "skill": "JavaScript",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "max-advanced-brakes-junior-ai-developer-d4082d"
+      ],
+      "count": 2,
+      "percentage": 25
+    },
+    {
+      "skill": "Azure",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "clarke-north-america-analyst-information-technolog-043a9c"
+      ],
+      "count": 2,
+      "percentage": 25
+    },
+    {
+      "skill": "CI/CD",
       "postingIds": [
         "clarke-north-america-analyst-information-technolog-043a9c",
-        "pala-interactive-canada-inc-junior-database-admini-673dde"
+        "max-advanced-brakes-junior-ai-developer-d4082d"
       ],
       "count": 2,
       "percentage": 25
@@ -109,12 +114,11 @@
       "postingIds": [
         "amaris-consulting-software-engineer-sql-c-b856ce",
         "chanel-canada-ulc-client-data-steward-73dc64",
-        "clarke-north-america-analyst-information-technolog-043a9c",
         "opifiny-corp-applied-ai-engineer-c0576b",
         "pala-interactive-canada-inc-junior-database-admini-673dde"
       ],
-      "count": 5,
-      "percentage": 62.5
+      "count": 4,
+      "percentage": 50
     },
     {
       "level": "entry/junior",
@@ -132,67 +136,51 @@
       "requirement": "Bachelor's degree in Computer Science or related field",
       "postingIds": [
         "amaris-consulting-software-engineer-sql-c-b856ce",
-        "opifiny-corp-applied-ai-engineer-c0576b",
         "pala-interactive-canada-inc-junior-database-admini-673dde"
       ],
-      "count": 3,
-      "percentage": 37.5
+      "count": 2,
+      "percentage": 25
+    },
+    {
+      "requirement": "Diploma or bachelor's degree in Computer Science or related field",
+      "postingIds": [
+        "max-advanced-brakes-junior-ai-developer-d4082d",
+        "pala-interactive-canada-inc-junior-database-admini-673dde"
+      ],
+      "count": 2,
+      "percentage": 25
     }
   ],
   "responsibilityThemes": [
     {
-      "theme": "Software Development",
-      "description": "Design, develop, and maintain software applications and features.",
+      "theme": "Collaboration and cross-functional teamwork",
+      "description": "Working closely with other teams or departments to achieve project or operational goals.",
       "postingIds": [
-        "amaris-consulting-software-engineer-sql-c-b856ce",
-        "max-advanced-brakes-junior-ai-developer-d4082d",
+        "altfinance-junior-erp-data-analyst-ac02c3",
+        "opifiny-corp-applied-ai-engineer-c0576b",
+        "clarke-north-america-analyst-information-technolog-043a9c",
+        "pala-interactive-canada-inc-junior-database-admini-673dde",
         "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
       ],
-      "count": 3,
-      "percentage": 37.5
+      "count": 5,
+      "percentage": 62.5
     },
     {
-      "theme": "Data Management and Analysis",
-      "description": "Manage and analyze data to ensure quality and support decision-making processes.",
-      "postingIds": [
-        "altfinance-junior-erp-data-analyst-ac02c3",
-        "chanel-canada-ulc-client-data-steward-73dc64"
-      ],
-      "count": 2,
-      "percentage": 25
-    },
-    {
-      "theme": "Collaboration and Communication",
-      "description": "Work with cross-functional teams and communicate effectively to achieve project goals.",
+      "theme": "Software/application development and maintenance",
+      "description": "Designing, developing, testing, and maintaining software or applications.",
       "postingIds": [
         "amaris-consulting-software-engineer-sql-c-b856ce",
-        "clarke-north-america-analyst-information-technolog-043a9c"
+        "clarke-north-america-analyst-information-technolog-043a9c",
+        "max-advanced-brakes-junior-ai-developer-d4082d",
+        "opifiny-corp-applied-ai-engineer-c0576b",
+        "wolf-advanced-technology-jr-software-engineer-new-7dc9f0"
       ],
-      "count": 2,
-      "percentage": 25
-    }
-  ],
-  "emphasizedCompetencies": [
-    {
-      "competency": "Attention to Detail",
-      "postingIds": [
-        "altfinance-junior-erp-data-analyst-ac02c3",
-        "chanel-canada-ulc-client-data-steward-73dc64"
-      ],
-      "count": 2,
-      "percentage": 25
+      "count": 5,
+      "percentage": 62.5
     },
     {
-      "competency": "Problem Solving",
-      "postingIds": [
-        "altfinance-junior-erp-data-analyst-ac02c3",
-        "opifiny-corp-applied-ai-engineer-c0576b"
-      ],
-      "count": 2,
-      "percentage": 25
-    },
-    {
-      "competency": "Communication Skills",
+      "theme": "Data management and quality assurance",
+      "description": "Ensuring data quality, consistency, and accuracy through profiling, cleansing, validation, and reporting.",
       "postingIds": [
         "altfinance-junior-erp-data-analyst-ac02c3",
         "chanel-canada-ulc-client-data-steward-73dc64"
@@ -201,7 +189,18 @@
       "percentage": 25
     }
   ],
-  "interviewPatterns": [],
+  "emphasizedCompetencies": [],
+  "interviewPatterns": [
+    {
+      "pattern": "technical assessment",
+      "postingIds": [
+        "amaris-consulting-software-engineer-sql-c-b856ce",
+        "altfinance-junior-erp-data-analyst-ac02c3"
+      ],
+      "count": 2,
+      "percentage": 25
+    }
+  ],
   "salaryStatistics": [
     {
       "currency": "currency not stated",
@@ -223,6 +222,7 @@
   "salaryNotes": "Salaries are reported separately by currency and pay period and are not converted.",
   "limitations": [
     "8 of 8 postings state a salary figure; 8 also gave a pay period and are included in the statistics. Currency is only labelled when the posting names it explicitly.",
-    "Some postings do not specify education requirements, limiting analysis on educational trends."
+    "Some postings do not specify experience level or education requirements, limiting the ability to generalize across all roles.",
+    "Competencies and interview patterns are rarely described in detail, restricting analysis in those categories."
   ]
 }

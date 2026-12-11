@@ -1,0 +1,197 @@
+{
+  "skills": [
+    "C",
+    "POSIX C",
+    "C++",
+    "TypeScript",
+    "JavaScript (ES6+)",
+    "SQL",
+    "Python",
+    "Java",
+    "Bash",
+    "Retrieval-Augmented Generation (RAG)",
+    "ChromaDB",
+    "Vector Embeddings",
+    "Semantic Search",
+    "Reranking",
+    "LLM Integration (OpenRouter)",
+    "Linux (Debian)",
+    "MQTT",
+    "TLS",
+    "Socket Programming",
+    "Node.js",
+    "Express.js",
+    "HTML5",
+    "CSS3",
+    "Bootstrap",
+    "Vercel",
+    "MySQL",
+    "Oracle SQL Developer",
+    "Oracle 12c",
+    "PostgreSQL",
+    "IBM DB2",
+    "MongoDB",
+    "Git",
+    "GitHub",
+    "Bitbucket",
+    "Azure DevOps",
+    "Visual Studio",
+    "IntelliJ IDEA",
+    "Eclipse",
+    "Power BI",
+    "Figma",
+    "Microsoft Office Suite",
+    "JavaFX",
+    "Unity",
+    "Unreal Engine 5",
+    "OpenGL",
+    "Blender",
+    "Adobe XD",
+    "Miro"
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "title": "Student Client Data Coordinator",
+      "organization": "Fred Victor",
+      "startDate": "Sep 2025",
+      "endDate": "Dec 2025",
+      "responsibilities": [
+        "Participated in the Excellence through Quality Improvement (E-QIP) program, a province-wide Quality Improvement initiative led by AMHO and CMHA Ontario in collaboration with Ontario Health.",
+        "Supported the development, implementation, and maintenance of Fred Victor's Central Client Database, helping maintain accurate, secure, and consistent client data across multiple programs and locations.",
+        "Assisted with database administration, including user account setup, access permissions, and documentation of role-based security protocols.",
+        "Validated and maintained datasets through systematic data-quality checks and audits.",
+        "Prepared clean datasets and reports to support program evaluation, data analysis, and operational planning.",
+        "Collaborated with technical staff and program teams to troubleshoot issues and improve data-management workflows."
+      ],
+      "achievements": [],
+      "technologies": []
+    },
+    {
+      "id": "exp-2",
+      "title": "Game Master",
+      "organization": "Trapped Vaughan",
+      "startDate": "June 2022",
+      "endDate": "April 2024",
+      "responsibilities": [
+        "Managed an online client database for bookings and scheduling, maintaining accurate records and supporting efficient operations.",
+        "Provided technical support for web-based booking software, documenting recurring issues and solutions to improve the user experience.",
+        "Monitored groups of 30 or more participants while maintaining game rooms and ensuring a safe, organized, and engaging experience.",
+        "Communicated instructions clearly, supported problem-solving, and adapted to different customer needs."
+      ],
+      "achievements": [],
+      "technologies": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "name": "Central Client Database Implementation & Data Management Project - Fred Victor",
+      "description": null,
+      "highlights": [
+        "Supported the implementation of a centralized database system for organization-wide client data",
+        "Assisted with database administration, including access control, permissions, and documentation of protocols",
+        "Validated and maintained large datasets using systematic data quality checks and audits",
+        "Generated reports and prepared clean datasets for program evaluation and operational planning",
+        "Worked closely with technical staff and program teams to troubleshoot issues and improve workflows"
+      ],
+      "technologies": [],
+      "outcomes": []
+    },
+    {
+      "id": "proj-2",
+      "name": "RAG-Based Node.js Documentation Assistant",
+      "description": null,
+      "highlights": [
+        "Developed a Retrieval-Augmented Generation (RAG) application using TypeScript, Node.js, ChromaDB, and OpenRouter to answer questions using official Node.js API documentation.",
+        "Implemented document ingestion and structure-aware Markdown chunking, preserving document hierarchy and contextual metadata to improve retrieval.",
+        "Integrated embedding generation, vector database storage, and semantic search to retrieve relevant documentation.",
+        "Implemented a retrieve-then-rerank pipeline to refine search results before supplying context to a language model.",
+        "Generated context-grounded responses with source attribution and safeguards against unsupported answers."
+      ],
+      "technologies": [
+        "TypeScript",
+        "Node.js",
+        "ChromaDB",
+        "OpenRouter"
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "proj-3",
+      "name": "EV Logging Daemon & Electric Vehicle Simulator – UNX511 Capstone",
+      "description": null,
+      "highlights": [
+        "Developed a Linux-based EV logging daemon in C to receive and process electric vehicle charge-event data through MQTT messaging.",
+        "Implemented MQTT communication over TLS, subscribing to vehicle telemetry topics and publishing acknowledgements and resend requests.",
+        "Implemented JSON Schema-based payload validation and per-vehicle rotating log files, with lifecycle events recorded through syslog.",
+        "Developed an EV simulator to generate synthetic charge-event data, process acknowledgements, and handle message retransmission.",
+        "Integrated the daemon as a systemd service with automatic restart policies and service dependencies on Debian Linux."
+      ],
+      "technologies": [
+        "C",
+        "MQTT",
+        "TLS",
+        "JSON Schema",
+        "systemd",
+        "Debian Linux"
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "proj-4",
+      "name": "Online Retailer Web Application",
+      "description": null,
+      "highlights": [
+        "Developed backend functionality using Node.js and Express, integrating a database for product and order management.",
+        "Designed responsive front-end interfaces using HTML, CSS, Bootstrap, and JavaScript.",
+        "Implemented CRUD operations and tested application functionality across multiple environments.",
+        "Deployed and hosted the application using Vercel."
+      ],
+      "technologies": [
+        "Node.js",
+        "Express",
+        "HTML",
+        "CSS",
+        "Bootstrap",
+        "JavaScript",
+        "Vercel"
+      ],
+      "outcomes": []
+    },
+    {
+      "id": "proj-5",
+      "name": "Coffee Shop Database System",
+      "description": null,
+      "highlights": [
+        "Designed and implemented a relational database using MySQL and Oracle SQL Developer.",
+        "Created tables, constraints, and queries to support order processing, inventory, and customer data.",
+        "Applied database normalization and data-integrity principles to support maintainability and reliable data management."
+      ],
+      "technologies": [
+        "MySQL",
+        "Oracle SQL Developer"
+      ],
+      "outcomes": []
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "credential": "Computer Programming & Analysis",
+      "institution": "Seneca Polytechnic",
+      "dates": "May 2024 – December 2026",
+      "gpa": "3.9"
+    }
+  ],
+  "certifications": [],
+  "accomplishments": [],
+  "sourceFile": "resume.pdf",
+  "contentHash": "02e3914c2d06820f90e3aefc88bd5416eecc3ad73943643f0ef9da5daa3abb02",
+  "extractedAt": "2026-12-11T08:06:22.882Z",
+  "model": "openai/gpt-4o-mini",
+  "schemaVersion": 2,
+  "redactions": {
+    "profileUrl": 1
+  }
+}

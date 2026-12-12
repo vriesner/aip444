@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-11T08:16:28.163Z",
+  "generatedAt": "2026-12-12T03:28:25.565Z",
   "model": "openai/gpt-4.1",
   "resumeHash": "02e3914c2d06820f90e3aefc88bd5416eecc3ad73943643f0ef9da5daa3abb02",
-  "marketGeneratedAt": "2026-12-11T08:05:38.650Z",
+  "marketGeneratedAt": "2026-12-12T03:26:44.653Z",
   "strengths": [
     {
       "skill": "SQL",
@@ -11,11 +11,25 @@
         "proj-5"
       ],
       "evidenceSummary": "The Coffee Shop Database System project describes designing and implementing a relational database using MySQL and Oracle SQL Developer, including creating tables, constraints, and queries.",
-      "storyPrompt": "Prepare to explain how you designed and implemented the Coffee Shop Database System using MySQL and Oracle SQL Developer, including one challenge you faced with queries or constraints and how you resolved it.",
+      "storyPrompt": "Prepare to explain how you designed and implemented the Coffee Shop Database System using MySQL and Oracle SQL Developer, including one challenge you faced with SQL queries and how you resolved it.",
       "marketEvidence": {
         "finding": "SQL",
         "count": 4,
-        "totalPostings": 8
+        "totalPostings": 9
+      }
+    },
+    {
+      "skill": "TypeScript",
+      "marketFinding": "TypeScript",
+      "resumeRefs": [
+        "proj-2"
+      ],
+      "evidenceSummary": "The RAG-Based Node.js Documentation Assistant project states that TypeScript was used to develop the application.",
+      "storyPrompt": "Be ready to describe your use of TypeScript in the RAG-Based Node.js Documentation Assistant, including why you chose TypeScript and how it helped with type safety or code organization.",
+      "marketEvidence": {
+        "finding": "TypeScript",
+        "count": 2,
+        "totalPostings": 9
       }
     },
     {
@@ -25,41 +39,11 @@
         "proj-4"
       ],
       "evidenceSummary": "The Online Retailer Web Application project highlights the use of JavaScript for designing responsive front-end interfaces and testing application functionality.",
-      "storyPrompt": "Be ready to describe your use of JavaScript in the Online Retailer Web Application, focusing on a specific feature you implemented and how you ensured it worked across different environments.",
+      "storyPrompt": "Prepare to discuss how you used JavaScript in the Online Retailer Web Application, focusing on a specific feature you implemented or debugged.",
       "marketEvidence": {
         "finding": "JavaScript",
         "count": 2,
-        "totalPostings": 8
-      }
-    },
-    {
-      "skill": "Data management and quality assurance",
-      "marketFinding": "Data management and quality assurance",
-      "resumeRefs": [
-        "exp-1",
-        "proj-1"
-      ],
-      "evidenceSummary": "Both the Fred Victor experience and the Central Client Database Implementation project describe validating and maintaining datasets, performing data-quality checks and audits, and preparing clean datasets for analysis and planning.",
-      "storyPrompt": "Prepare to discuss your role in validating and maintaining datasets at Fred Victor, including a specific example of a data-quality check or audit you performed and its impact.",
-      "marketEvidence": {
-        "finding": "Data management and quality assurance",
-        "count": 2,
-        "totalPostings": 8
-      }
-    },
-    {
-      "skill": "Collaboration and cross-functional teamwork",
-      "marketFinding": "Collaboration and cross-functional teamwork",
-      "resumeRefs": [
-        "exp-1",
-        "proj-1"
-      ],
-      "evidenceSummary": "The Fred Victor experience and related project mention collaborating with technical staff and program teams to troubleshoot issues and improve workflows.",
-      "storyPrompt": "Be ready to explain how you collaborated with technical staff and program teams at Fred Victor to troubleshoot a data-management issue, including your communication approach.",
-      "marketEvidence": {
-        "finding": "Collaboration and cross-functional teamwork",
-        "count": 5,
-        "totalPostings": 8
+        "totalPostings": 9
       }
     }
   ],
@@ -71,89 +55,111 @@
       "marketFinding": "Python",
       "resumeRefs": [],
       "evidenceSummary": "Python is in your skills list, but no experience or project mentions it.",
-      "preparationStrategy": "Extend the Coffee Shop Database System by implementing a data analysis script in Python that generates summary statistics or reports from the database, then practise explaining your approach and results.",
+      "preparationStrategy": "Practise implementing a small data analysis or scripting task using Python, such as re-creating a data validation or reporting feature from the Fred Victor project in Python, and be ready to explain your approach and results.",
       "triage": "needs_work_first",
       "marketEvidence": {
         "finding": "Python",
         "count": 3,
-        "totalPostings": 8
+        "totalPostings": 9
       }
     },
     {
       "topic": "C#",
       "kind": "missing_skill",
-      "likelyQuestion": "Tell us about your experience developing with C#.",
+      "likelyQuestion": "Have you developed any applications using C#?",
       "marketFinding": "C#",
       "resumeRefs": [],
       "evidenceSummary": "No experience, project, or skills-list entry mentions C#.",
-      "preparationStrategy": "Reimplement a feature of the Coffee Shop Database System in C#, such as order processing or inventory management, and practise explaining the differences from your MySQL/Oracle implementation.",
+      "preparationStrategy": "Build a simple C# console application that implements a feature from your Coffee Shop Database System, such as order processing or inventory management, and practise explaining the differences from your MySQL implementation.",
       "triage": "needs_work_first",
       "marketEvidence": {
         "finding": "C#",
         "count": 2,
-        "totalPostings": 8
+        "totalPostings": 9
       }
     },
     {
-      "topic": "Git",
-      "kind": "unsupported_skill",
-      "likelyQuestion": "How have you used Git in your projects?",
-      "marketFinding": "Git",
+      "topic": "Azure",
+      "kind": "missing_skill",
+      "likelyQuestion": "Have you deployed or developed applications using Azure services?",
+      "marketFinding": "Azure",
       "resumeRefs": [],
-      "evidenceSummary": "Git is in your skills list, but no experience or project mentions it.",
-      "preparationStrategy": "Practise describing how you would use Git to manage version control for one of your projects, such as the RAG-Based Node.js Documentation Assistant, including branching and collaboration strategies.",
+      "evidenceSummary": "No experience or project mentions Azure. Your skills list has \"Azure DevOps\", which is related but not the same thing.",
+      "preparationStrategy": "Deploy a small web application (such as your Online Retailer Web Application) to Azure App Service, document the deployment steps, and practise explaining the process and any challenges you encountered.",
       "triage": "needs_work_first",
       "marketEvidence": {
-        "finding": "Git",
-        "count": 2,
-        "totalPostings": 8
+        "finding": "Azure",
+        "count": 3,
+        "totalPostings": 9
       }
-    },
-    {
-      "topic": "Online Retailer Web Application: no measurable outcomes",
-      "kind": "vague_claim",
-      "likelyQuestion": "What was the impact of your Online Retailer Web Application? Can you share any results or user feedback?",
-      "marketFinding": null,
-      "resumeRefs": [
-        "proj-4"
-      ],
-      "evidenceSummary": "The project describes technical implementation but does not mention any outcomes, user adoption, or measurable results.",
-      "preparationStrategy": "If you can verify real numbers, prepare to discuss user adoption, feedback, or performance metrics for the Online Retailer Web Application. Otherwise, focus on technical challenges you overcame and lessons learned.",
-      "triage": "talking_point",
-      "marketEvidence": null
     },
     {
       "topic": "Fred Victor database: no measurable outcomes",
       "kind": "vague_claim",
-      "likelyQuestion": "What improvements or results came from your work on the Fred Victor Central Client Database?",
+      "likelyQuestion": "What measurable improvements or outcomes resulted from your work on the Fred Victor Central Client Database?",
       "marketFinding": null,
       "resumeRefs": [
         "exp-1",
         "proj-1"
       ],
-      "evidenceSummary": "The experience and project describe supporting and maintaining the database but do not mention specific improvements, metrics, or outcomes.",
-      "preparationStrategy": "If you can verify real numbers, prepare to discuss any improvements in data quality, workflow efficiency, or reporting accuracy resulting from your work. Otherwise, be ready to explain the process improvements you supported and how you contributed to the team.",
+      "evidenceSummary": "The resume describes supporting database administration and data quality checks but does not mention any specific improvements, metrics, or outcomes.",
+      "preparationStrategy": "If you can verify real numbers, prepare to describe any measurable improvements in data quality, reporting accuracy, or workflow efficiency from your work on the Fred Victor Central Client Database. Otherwise, focus on the process and your specific contributions.",
       "triage": "talking_point",
       "marketEvidence": null
+    },
+    {
+      "topic": "Online Retailer Web Application: database technology unspecified",
+      "kind": "vague_claim",
+      "likelyQuestion": "Which database technology did you use for the Online Retailer Web Application, and how did you integrate it with Node.js and Express?",
+      "marketFinding": "SQL",
+      "resumeRefs": [
+        "proj-4"
+      ],
+      "evidenceSummary": "The project mentions integrating a database for product and order management but does not specify which database was used or how it was implemented.",
+      "preparationStrategy": "Be ready to specify which database you used (if any), describe how you integrated it with Node.js and Express, and explain your approach to database schema design and CRUD operations.",
+      "triage": "talking_point",
+      "marketEvidence": {
+        "finding": "SQL",
+        "count": 4,
+        "totalPostings": 9
+      }
+    },
+    {
+      "topic": "Git",
+      "kind": "unsupported_skill",
+      "likelyQuestion": "You list Git. Can you describe a project where you used it?",
+      "marketFinding": "Git",
+      "resumeRefs": [],
+      "evidenceSummary": "Git is in your skills list, but no experience or project mentions it.",
+      "preparationStrategy": "If you have really used Git in a project or course, add a bullet with a concrete example and prepare to explain it. Otherwise treat it as future work: build a small project that uses Git and practise explaining your decisions. Do not present it as experience until you have done it.",
+      "triage": "needs_work_first",
+      "marketEvidence": {
+        "finding": "Git",
+        "count": 3,
+        "totalPostings": 9
+      }
     }
   ],
   "uniqueValue": [
     {
-      "description": "Experience supporting client data management and quality assurance in a mental health and addiction services organization (Fred Victor), combined with technical project work in database systems and modern web applications.",
+      "description": "Experience supporting client data management and database administration in a mental health and addiction services organization (Fred Victor), combined with technical project work in RAG, EV telemetry, and web applications.",
       "resumeRefs": [
         "exp-1",
         "proj-1",
-        "proj-5"
+        "proj-2",
+        "proj-3",
+        "proj-4"
       ],
-      "howToUse": "Highlight your ability to bridge client data management in a real-world mental health and addiction services context (Fred Victor) with hands-on technical skills from your Coffee Shop Database System and web application projects. Prepare to give a concrete example of how your data-quality work at Fred Victor informed your approach to designing reliable databases."
+      "howToUse": "Highlight your ability to work with sensitive client data and support database administration in a real-world setting (Fred Victor), while also developing technical projects such as a RAG-based documentation assistant and an EV logging daemon. Prepare to explain how your experience with client data management informs your approach to data quality and security in technical projects."
     },
     {
-      "description": "Breadth of technical experience from low-level systems programming (Linux-based EV logging daemon in C) to advanced AI application development (RAG-Based Node.js Documentation Assistant).",
+      "description": "Breadth of technical experience from low-level systems programming in C (EV Logging Daemon) to advanced AI application development (RAG-Based Node.js Documentation Assistant) and full-stack web development.",
       "resumeRefs": [
+        "proj-2",
         "proj-3",
-        "proj-2"
+        "proj-4"
       ],
-      "howToUse": "Emphasize your range from developing a Linux-based EV logging daemon in C (proj-3) to building a Retrieval-Augmented Generation application with Node.js and TypeScript (proj-2). Prepare to explain how skills from systems programming helped you design robust, scalable AI applications."
+      "howToUse": "Emphasize your ability to work across the stack, from developing a Linux daemon in C for EV telemetry (proj-3) to building a RAG-based AI assistant in TypeScript/Node.js (proj-2) and a full-stack web application (proj-4). Prepare to discuss how you adapt your approach to different technical domains."
     }
   ]
 }

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview report: Software Developer (AI-First, Product-Focused) at Idea Notion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
+<style>
+:root {
+  --page: #f3f5f8; --paper: #ffffff; --ink: #1b2638; --muted: #5a6577; --line: #dde2ea;
+  --teal: #0e6f6a; --teal-bg: #e3f2f0; --amber: #9a5806; --amber-bg: #fbf0df;
+  --red: #a2402f; --red-bg: #f8e6e2; --na-bg: #eef0f3;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #10151d; --paper: #18202b; --ink: #e5e9f0; --muted: #9aa5b5; --line: #2b3542;
+    --teal: #5cc2b8; --teal-bg: #15322f; --amber: #e3a54f; --amber-bg: #33270f;
+    --red: #e68a79; --red-bg: #3a1d18; --na-bg: #222b37;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 var(--sans); }
+main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 650; line-height: 1.25; }
+h1 { font-size: 2.1rem; margin: 0 0 6px; }
+h2 { font-size: 1.5rem; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+h3 { font-size: 1.15rem; margin: 28px 0 10px; }
+.sub { color: var(--muted); margin: 0; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
+dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0 0 20px; }
+dl.meta dt { color: var(--muted); }
+dl.meta dd { margin: 0; }
+.avg { display: grid; grid-template-columns: 150px 1fr 44px; align-items: center; gap: 12px; margin: 8px 0; }
+.avg-track { height: 10px; background: var(--na-bg); border-radius: 5px; overflow: hidden; }
+.avg-fill { display: block; height: 100%; border-radius: 5px; }
+.avg-fill.hi { background: var(--teal); } .avg-fill.mid { background: var(--amber); } .avg-fill.lo { background: var(--red); }
+.avg-val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hint { color: var(--muted); font-size: .9rem; margin: 14px 0 0; }
+.stage h3 { color: var(--muted); font-family: var(--sans); font-weight: 600; font-size: 1rem; }
+.ex { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; margin: 0 0 18px; }
+.turn { margin-bottom: 14px; }
+.turn.follow { margin-left: 18px; padding-left: 14px; border-left: 3px solid var(--line); }
+.q { font-family: var(--serif); font-size: 1.08rem; margin: 0 0 6px; }
+.who { display: inline-block; font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--muted); margin-right: 8px; }
+.a { margin: 0; white-space: pre-wrap; max-width: 72ch; }
+.a.missing, .note { color: var(--muted); font-style: italic; }
+.strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 18px 0 14px; }
+.cell { border-radius: 6px; padding: 8px 6px; text-align: center; }
+.cell.hi { background: var(--teal-bg); color: var(--teal); }
+.cell.mid { background: var(--amber-bg); color: var(--amber); }
+.cell.lo { background: var(--red-bg); color: var(--red); }
+.cell.na { background: var(--na-bg); color: var(--muted); }
+.cell-val { display: block; font-size: 1.35rem; font-weight: 600; line-height: 1.1; }
+.cell-lab { display: block; font-size: .74rem; }
+.evidence { margin: 0 0 12px; padding: 10px 16px; border-left: 4px solid var(--teal); background: var(--teal-bg); border-radius: 0 8px 8px 0; }
+.evidence.flagged { border-left-color: var(--amber); background: var(--amber-bg); }
+.evidence blockquote { margin: 0 0 6px; font-family: var(--serif); font-style: italic; }
+.badge { font-size: .82rem; font-weight: 600; }
+.badge.ok { color: var(--teal); } .badge.warn { color: var(--amber); }
+.fb { margin: 0 0 8px; }
+.next { margin: 0; }
+.sw { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sw-item { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; border-top: 4px solid var(--teal); }
+.sw-item.work { border-top-color: var(--amber); }
+.sw-item h3 { margin-top: 0; }
+.sw-item p { margin: 0; }
+.probe { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+.probe p { margin: 4px 0; }
+.probe-topic { font-weight: 600; }
+.triage { font-weight: 500; font-size: .82rem; color: var(--amber); margin-left: 8px; }
+.practice { padding-left: 1.2em; }
+.practice li { margin-bottom: 8px; }
+footer { margin-top: 56px; color: var(--muted); font-size: .88rem; }
+@media (max-width: 620px) {
+  .sw { grid-template-columns: 1fr; }
+  .strip { grid-template-columns: repeat(3, 1fr); }
+  .avg { grid-template-columns: 110px 1fr 40px; }
+  dl.meta { grid-template-columns: 1fr; gap: 0; } dl.meta dd { margin-bottom: 8px; }
+}
+@media print { body { background: #fff; } .ex, .panel { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mock interview: Software Developer (AI-First, Product-Focused) at Idea Notion</h1>
+    <p class="sub">Session idea-notion-software-developer-ai-first--20261211-223211</p>
+  </header>
+
+  <h2>Session summary</h2>
+  <div class="panel">
+    <dl class="meta">
+      <dt>Target</dt><dd>Software Developer (AI-First, Product-Focused) at Idea Notion</dd>
+      <dt>Date</dt><dd>2026-12-11, 10:32:11 p.m.</dd>
+      <dt>Stages</dt><dd>Resume deep-dive</dd>
+      <dt>Questions scored</dt><dd>2 of 2</dd>
+      <dt>Session ended</dt><dd>candidate ended the session early</dd>
+      <dt>Evidence quotes</dt><dd>2 verified, 0 flagged</dd>
+      <dt>Models</dt><dd>Interviewer openai/gpt-4.1-mini; grader openai/gpt-4.1</dd>
+      <dt>Session cost</dt><dd>$0.0158 USD, including grading ($0.0115), 4 calls</dd>
+    </dl>
+    <div class="avg">
+      <span class="avg-label">Specificity</span>
+      <span class="avg-track"><span class="avg-fill mid" style="width:50%"></span></span>
+      <span class="avg-val">2.5</span>
+    </div><div class="avg">
+      <span class="avg-label">Structure</span>
+      <span class="avg-track"><span class="avg-fill mid" style="width:50%"></span></span>
+      <span class="avg-val">2.5</span>
+    </div><div class="avg">
+      <span class="avg-label">Technical accuracy</span>
+      <span class="avg-track"><span class="avg-fill hi" style="width:70%"></span></span>
+      <span class="avg-val">3.5</span>
+    </div><div class="avg">
+      <span class="avg-label">Relevance</span>
+      <span class="avg-track"><span class="avg-fill hi" style="width:70%"></span></span>
+      <span class="avg-val">3.5</span>
+    </div><div class="avg">
+      <span class="avg-label">Evidence</span>
+      <span class="avg-track"><span class="avg-fill mid" style="width:50%"></span></span>
+      <span class="avg-val">2.5</span>
+    </div>
+    <p class="hint">Average score out of 5 per dimension. Not-applicable technical scores are left out of the average.</p>
+    
+  </div>
+
+  <h2>Question review</h2>
+  <section class="stage"><h3>Resume deep-dive</h3>
+      <article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q1</span>In your RAG-Based Node.js Documentation Assistant project, you used TypeScript, Node.js, ChromaDB, and OpenRouter. Can you describe your specific role in this project, the key technical challenges you faced, and how you addressed them?</p>
+    <p class="a">I wrote the ingestion scripts to parse and chunk the Node.js documentation, configured the ChromaDB vector collections with metadata, and built the retrieval and generation layer using OpenRouter so the assistant could route queries to different LLMs through a single OpenAI-compatible interface without vendor lock-in</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Specificity</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Structure</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">5</span><span class="cell-lab">Technical accuracy</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">5</span><span class="cell-lab">Relevance</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>I wrote the ingestion scripts to parse and chunk the Node.js documentation, configured the ChromaDB vector collections with metadata, and built the retrieval and generation layer using OpenRouter so the assistant could route queries to different LLMs through a single OpenAI-compatible interface without vendor lock-in</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You clearly described your hands-on contributions, including ingestion, vector database setup, and LLM integration. The answer is technically accurate and relevant, but lacks detail on specific technical challenges and how you addressed them.</p>
+    <p class="next"><strong>Next time:</strong> Next time, mention a concrete technical challenge you faced (e.g., handling document structure or retrieval accuracy) and explain how you solved it, including any tools or methods used.</p>
+  </article><article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q2</span>Regarding your Coffee Shop Database System project, can you explain how you designed and implemented the database using MySQL and Oracle SQL Developer? Please include a challenge you encountered with SQL queries and how you resolved it.</p>
+    <p class="a">I injected a bunch of data using tables</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q2.f1</span>You mentioned injecting data using tables. Could you elaborate on the database schema design, any constraints you implemented, and a specific SQL query challenge you faced during the Coffee Shop Database System project?</p>
+    <p class="a missing">No answer recorded.</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell lo" role="listitem">
+      <span class="cell-val">1</span><span class="cell-lab">Specificity</span></div><div class="cell lo" role="listitem">
+      <span class="cell-val">1</span><span class="cell-lab">Structure</span></div><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Technical accuracy</span></div><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Relevance</span></div><div class="cell lo" role="listitem">
+      <span class="cell-val">1</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>I injected a bunch of data using tables</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">Your answer is too vague and does not address the question about schema design, constraints, or SQL query challenges. It lacks technical detail and does not demonstrate your database skills.</p>
+    <p class="next"><strong>Next time:</strong> Provide a brief description of your schema (e.g., tables and relationships), mention at least one constraint you implemented, and describe a specific SQL query challenge you encountered and how you resolved it.</p>
+  </article></section>
+
+  <h2>What to practice</h2>
+  <div class="sw">
+      <div class="sw-item good"><h3>Top strength</h3><p>You demonstrated clear technical ownership and understanding in your RAG-Based Node.js Documentation Assistant project, especially around LLM integration and vector database setup.</p></div>
+      <div class="sw-item work"><h3>Top weakness</h3><p>Your answer about the Coffee Shop Database System lacked detail and did not address the technical aspects or challenges requested.</p></div>
+    </div>
+    <h3>Related probe-map entries</h3><div class="probe"><p class="probe-topic">Online Retailer Web Application: database technology unspecified
+          <span class="triage">Talking point</span></p>
+          <p>Be ready to specify which database you used (if any), describe how you integrated it with Node.js and Express, and explain your approach to database schema design and CRUD operations.</p></div>
+    <h3>Practice items</h3>
+    <ul class="practice"><li>Re-answer q1 by describing a specific technical challenge you faced and how you solved it, including tools or methods.</li><li>Re-answer q2 by outlining your schema design, naming at least one constraint, and describing a specific SQL query challenge and its resolution.</li></ul>
+
+  <footer>Generated 2026-12-11, 10:34:48 p.m. by the Interview Coach. Scores come from a separate grading call; quotes are checked against your recorded answers by code.</footer>
+</main>
+</body>
+</html>

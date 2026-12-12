@@ -1,35 +1,32 @@
 # Market Analysis
 
-**Generated:** 2026-12-11, 3:05:38 a.m.
+**Generated:** 2026-12-11, 10:26:44 p.m.
 
-**Job postings analyzed:** 8
+**Job postings analyzed:** 9
 
 ---
 
 ## Summary
 
-Most roles require technical skills such as Python, SQL, C#, .NET, and JavaScript, with Git and organizational skills also commonly sought. Both entry/junior and intermediate experience levels are represented, with a preference for candidates holding a diploma or bachelor's degree in Computer Science or a related field. Common responsibilities include software development, data management, and cross-functional collaboration.
+The most common required skills across these postings are Python, SQL, Git, TypeScript, JavaScript, and C#/.NET, reflecting a strong demand for software and data engineering capabilities. Both entry/junior and intermediate experience levels are well represented, with many roles requiring or preferring a bachelor's degree in Computer Science or a related field. Collaboration, testing, and documentation are recurring themes in job responsibilities, indicating the importance of teamwork and quality assurance in these positions.
 
 ---
 
 ## Required Skills
 
-- SQL: 4 of 8 postings (50%)
-- Python: 3 of 8 postings (37.5%)
-- Git: 2 of 8 postings (25%)
-- C#: 2 of 8 postings (25%)
-- .NET: 2 of 8 postings (25%)
-- JavaScript: 2 of 8 postings (25%)
-- organizational skills: 2 of 8 postings (25%)
-- attention to detail: 2 of 8 postings (25%)
+- SQL: 4 of 9 postings (44.4%)
+- Python: 3 of 9 postings (33.3%)
+- Git: 3 of 9 postings (33.3%)
+- TypeScript: 2 of 9 postings (22.2%)
+- JavaScript: 2 of 9 postings (22.2%)
+- C#: 2 of 9 postings (22.2%)
+- .NET: 2 of 9 postings (22.2%)
 
 ---
 
 ## Preferred Skills
 
-- JavaScript: 2 of 8 postings (25%)
-- Azure: 2 of 8 postings (25%)
-- CI/CD: 2 of 8 postings (25%)
+- Azure: 3 of 9 postings (33.3%)
 
 ---
 
@@ -37,13 +34,13 @@ Most roles require technical skills such as Python, SQL, C#, .NET, and JavaScrip
 
 ### Experience Levels
 
-- intermediate: 4 of 8 postings (50%)
-- entry/junior: 3 of 8 postings (37.5%)
+- intermediate: 4 of 9 postings (44.4%)
+- entry/junior: 3 of 9 postings (33.3%)
 
 ### Education Requirements
 
-- Bachelor's degree in Computer Science or related field: 2 of 8 postings (25%)
-- Diploma or bachelor's degree in Computer Science or related field: 2 of 8 postings (25%)
+- Bachelor's degree in Computer Science or related field: 3 of 9 postings (33.3%)
+- Diploma or bachelor's degree in Computer Science or related field: 2 of 9 postings (22.2%)
 
 ---
 
@@ -51,21 +48,21 @@ Most roles require technical skills such as Python, SQL, C#, .NET, and JavaScrip
 
 ### Collaboration and cross-functional teamwork
 
-Working closely with other teams or departments to achieve project or operational goals.
+Work with other teams or stakeholders to deliver project outcomes or support business needs.
 
-Mentioned in 5 of 8 postings (62.5%).
+Mentioned in 5 of 9 postings (55.6%).
 
-### Software/application development and maintenance
+### Testing and quality assurance
 
-Designing, developing, testing, and maintaining software or applications.
+Write, maintain, or execute tests to ensure software or data quality.
 
-Mentioned in 5 of 8 postings (62.5%).
+Mentioned in 4 of 9 postings (44.4%).
 
-### Data management and quality assurance
+### Documentation and reporting
 
-Ensuring data quality, consistency, and accuracy through profiling, cleansing, validation, and reporting.
+Prepare, maintain, or contribute to documentation or reports related to projects, data, or processes.
 
-Mentioned in 2 of 8 postings (25%).
+Mentioned in 3 of 9 postings (33.3%).
 
 ---
 
@@ -77,14 +74,14 @@ _No common findings identified._
 
 ## Interview Patterns
 
-- technical assessment: 2 of 8 postings (25%)
+_No common findings identified._
 
 ---
 
 ## Salary
 
 - **currency not stated (hour):** Minimum 23, maximum 26, median 24.5 (1 posting(s))
-- **currency not stated (year):** Minimum 58000, maximum 120000, median 90000 (7 posting(s))
+- **currency not stated (year):** Minimum 58000, maximum 120000, median 92500 (8 posting(s))
 
 Salaries are reported separately by currency and pay period and are not converted.
 
@@ -92,9 +89,10 @@ Salaries are reported separately by currency and pay period and are not converte
 
 ## Limitations
 
-- 8 of 8 postings state a salary figure; 8 also gave a pay period and are included in the statistics. Currency is only labelled when the posting names it explicitly.
+- 9 of 9 postings state a salary figure; 9 also gave a pay period and are included in the statistics. Currency is only labelled when the posting names it explicitly.
 - Some postings do not specify experience level or education requirements, limiting the ability to generalize across all roles.
-- Competencies and interview patterns are rarely described in detail, restricting analysis in those categories.
+- Interview patterns and emphasized competencies are rarely described explicitly in the supplied postings.
+- Some skill names and requirements are unique to single postings and thus excluded from common findings.
 - Salary statistics only compare postings with matching currencies and pay periods.
 - Missing information in individual postings is not inferred.
 - Findings are based on the available job postings and may not represent the entire job market.

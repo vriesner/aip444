@@ -1,0 +1,56 @@
+{
+  "jobTitle": "AI-Native Software Developer",
+  "company": "WeVend",
+  "location": "North York, ON",
+  "remoteStatus": "hybrid",
+  "requiredSkills": [
+    "Claude Code",
+    "Node.js",
+    "TypeScript",
+    "Git",
+    "terminal"
+  ],
+  "preferredSkills": [
+    "Cursor",
+    "Copilot",
+    "AWS",
+    "Azure",
+    "GCP",
+    "payments",
+    "fintech",
+    "PCI DSS compliance",
+    "product",
+    "QA / test automation",
+    "technical support",
+    "solutions engineering",
+    "data"
+  ],
+  "experienceLevel": "not_stated",
+  "yearsExperience": null,
+  "educationRequirements": "a degree or diploma in Computer Engineering, Computer Science, Systems Design or a related technical field, or equivalent hands-on experience building with AI tools",
+  "salary": {
+    "min": 80000,
+    "max": 110000,
+    "currency": null,
+    "period": "year",
+    "rawText": "$80,000–$110,000 a year"
+  },
+  "responsibilities": [
+    "Turn requirements into specs",
+    "Direct Claude Code",
+    "Maintain the agent’s working environment",
+    "Verify everything",
+    "Ship to the cloud",
+    "Improve how we work"
+  ],
+  "interviewSignals": {
+    "processDescription": "We’ll start by meeting to talk about your background and the Claude Code work you’ve done. Next, you’ll do a 60-minute practical session. We’ll have the environment set up ahead of time with Claude Code configured, and give you a small enhancement to one of our existing solutions. You’ll use Claude to scope it and Claude Code to build and test it, talking us through your decisions as you go.",
+    "technicalAssessments": [],
+    "competenciesAndValues": []
+  },
+  "id": "wevend-ai-native-software-developer-a9e6f1",
+  "sourceFile": "ca.indeed.com-AI-Native Software Developer - North York ON.pdf",
+  "contentHash": "a9e6f1f0fe7cebe13f5567862ef0f3efd5e95257c0743d0600bda1df56a405cc",
+  "extractedAt": "2026-12-12T03:26:38.562Z",
+  "model": "openai/gpt-4o-mini"
+}

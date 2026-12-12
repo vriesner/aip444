@@ -1,0 +1,97 @@
+{
+  "sessionId": "idea-notion-software-developer-ai-first--20261211-223211",
+  "targetSlug": "idea-notion-software-developer-ai-first-product-fo-eb9e0b",
+  "targetTitle": "Software Developer (AI-First, Product-Focused)",
+  "company": "Idea Notion",
+  "startedAt": "2026-12-12T03:32:11.519Z",
+  "gradedAt": "2026-12-12T03:34:48.454Z",
+  "interviewModel": "openai/gpt-4.1-mini",
+  "graderModel": "openai/gpt-4.1",
+  "stagesVisited": [
+    "resume_deep_dive"
+  ],
+  "endReason": "candidate ended the session early",
+  "exchanges": [
+    {
+      "questionId": "q1",
+      "stage": "resume_deep_dive",
+      "main": {
+        "questionId": "q1",
+        "question": "In your RAG-Based Node.js Documentation Assistant project, you used TypeScript, Node.js, ChromaDB, and OpenRouter. Can you describe your specific role in this project, the key technical challenges you faced, and how you addressed them?",
+        "answer": "I wrote the ingestion scripts to parse and chunk the Node.js documentation, configured the ChromaDB vector collections with metadata, and built the retrieval and generation layer using OpenRouter so the assistant could route queries to different LLMs through a single OpenAI-compatible interface without vendor lock-in"
+      },
+      "followups": [],
+      "scores": {
+        "specificity": 4,
+        "structure": 4,
+        "technicalAccuracy": 5,
+        "relevance": 5,
+        "evidence": 4
+      },
+      "evidenceQuote": "I wrote the ingestion scripts to parse and chunk the Node.js documentation, configured the ChromaDB vector collections with metadata, and built the retrieval and generation layer using OpenRouter so the assistant could route queries to different LLMs through a single OpenAI-compatible interface without vendor lock-in",
+      "quoteStatus": "verified",
+      "feedback": "You clearly described your hands-on contributions, including ingestion, vector database setup, and LLM integration. The answer is technically accurate and relevant, but lacks detail on specific technical challenges and how you addressed them.",
+      "improvement": "Next time, mention a concrete technical challenge you faced (e.g., handling document structure or retrieval accuracy) and explain how you solved it, including any tools or methods used.",
+      "graded": true,
+      "gradeNote": null
+    },
+    {
+      "questionId": "q2",
+      "stage": "resume_deep_dive",
+      "main": {
+        "questionId": "q2",
+        "question": "Regarding your Coffee Shop Database System project, can you explain how you designed and implemented the database using MySQL and Oracle SQL Developer? Please include a challenge you encountered with SQL queries and how you resolved it.",
+        "answer": "I injected a bunch of data using tables"
+      },
+      "followups": [
+        {
+          "questionId": "q2.f1",
+          "question": "You mentioned injecting data using tables. Could you elaborate on the database schema design, any constraints you implemented, and a specific SQL query challenge you faced during the Coffee Shop Database System project?",
+          "answer": null
+        }
+      ],
+      "scores": {
+        "specificity": 1,
+        "structure": 1,
+        "technicalAccuracy": 2,
+        "relevance": 2,
+        "evidence": 1
+      },
+      "evidenceQuote": "I injected a bunch of data using tables",
+      "quoteStatus": "verified",
+      "feedback": "Your answer is too vague and does not address the question about schema design, constraints, or SQL query challenges. It lacks technical detail and does not demonstrate your database skills.",
+      "improvement": "Provide a brief description of your schema (e.g., tables and relationships), mention at least one constraint you implemented, and describe a specific SQL query challenge you encountered and how you resolved it.",
+      "graded": true,
+      "gradeNote": null
+    }
+  ],
+  "averages": {
+    "specificity": 2.5,
+    "structure": 2.5,
+    "technicalAccuracy": 3.5,
+    "relevance": 3.5,
+    "evidence": 2.5
+  },
+  "quoteSummary": {
+    "verified": 2,
+    "invalid": 0
+  },
+  "topStrength": "You demonstrated clear technical ownership and understanding in your RAG-Based Node.js Documentation Assistant project, especially around LLM integration and vector database setup.",
+  "topWeakness": "Your answer about the Coffee Shop Database System lacked detail and did not address the technical aspects or challenges requested.",
+  "weaknessProbeTopics": [
+    "Online Retailer Web Application: database technology unspecified"
+  ],
+  "practiceItems": [
+    "Re-answer q1 by describing a specific technical challenge you faced and how you solved it, including tools or methods.",
+    "Re-answer q2 by outlining your schema design, naming at least one constraint, and describing a specific SQL query challenge and its resolution."
+  ],
+  "manipulationAttemptDetected": false,
+  "cost": {
+    "calls": 4,
+    "promptTokens": 23735,
+    "completionTokens": 627,
+    "costUsd": 0.0158188,
+    "estimated": false,
+    "gradingCostUsd": 0.0115
+  }
+}

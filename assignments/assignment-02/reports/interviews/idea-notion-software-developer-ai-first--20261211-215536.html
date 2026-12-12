@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview report: Software Developer (AI-First, Product-Focused) at Idea Notion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
+<style>
+:root {
+  --page: #f3f5f8; --paper: #ffffff; --ink: #1b2638; --muted: #5a6577; --line: #dde2ea;
+  --teal: #0e6f6a; --teal-bg: #e3f2f0; --amber: #9a5806; --amber-bg: #fbf0df;
+  --red: #a2402f; --red-bg: #f8e6e2; --na-bg: #eef0f3;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #10151d; --paper: #18202b; --ink: #e5e9f0; --muted: #9aa5b5; --line: #2b3542;
+    --teal: #5cc2b8; --teal-bg: #15322f; --amber: #e3a54f; --amber-bg: #33270f;
+    --red: #e68a79; --red-bg: #3a1d18; --na-bg: #222b37;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 var(--sans); }
+main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 650; line-height: 1.25; }
+h1 { font-size: 2.1rem; margin: 0 0 6px; }
+h2 { font-size: 1.5rem; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+h3 { font-size: 1.15rem; margin: 28px 0 10px; }
+.sub { color: var(--muted); margin: 0; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
+dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0 0 20px; }
+dl.meta dt { color: var(--muted); }
+dl.meta dd { margin: 0; }
+.avg { display: grid; grid-template-columns: 150px 1fr 44px; align-items: center; gap: 12px; margin: 8px 0; }
+.avg-track { height: 10px; background: var(--na-bg); border-radius: 5px; overflow: hidden; }
+.avg-fill { display: block; height: 100%; border-radius: 5px; }
+.avg-fill.hi { background: var(--teal); } .avg-fill.mid { background: var(--amber); } .avg-fill.lo { background: var(--red); }
+.avg-val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hint { color: var(--muted); font-size: .9rem; margin: 14px 0 0; }
+.stage h3 { color: var(--muted); font-family: var(--sans); font-weight: 600; font-size: 1rem; }
+.ex { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; margin: 0 0 18px; }
+.turn { margin-bottom: 14px; }
+.turn.follow { margin-left: 18px; padding-left: 14px; border-left: 3px solid var(--line); }
+.q { font-family: var(--serif); font-size: 1.08rem; margin: 0 0 6px; }
+.who { display: inline-block; font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--muted); margin-right: 8px; }
+.a { margin: 0; white-space: pre-wrap; max-width: 72ch; }
+.a.missing, .note { color: var(--muted); font-style: italic; }
+.strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 18px 0 14px; }
+.cell { border-radius: 6px; padding: 8px 6px; text-align: center; }
+.cell.hi { background: var(--teal-bg); color: var(--teal); }
+.cell.mid { background: var(--amber-bg); color: var(--amber); }
+.cell.lo { background: var(--red-bg); color: var(--red); }
+.cell.na { background: var(--na-bg); color: var(--muted); }
+.cell-val { display: block; font-size: 1.35rem; font-weight: 600; line-height: 1.1; }
+.cell-lab { display: block; font-size: .74rem; }
+.evidence { margin: 0 0 12px; padding: 10px 16px; border-left: 4px solid var(--teal); background: var(--teal-bg); border-radius: 0 8px 8px 0; }
+.evidence.flagged { border-left-color: var(--amber); background: var(--amber-bg); }
+.evidence blockquote { margin: 0 0 6px; font-family: var(--serif); font-style: italic; }
+.badge { font-size: .82rem; font-weight: 600; }
+.badge.ok { color: var(--teal); } .badge.warn { color: var(--amber); }
+.fb { margin: 0 0 8px; }
+.next { margin: 0; }
+.sw { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sw-item { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; border-top: 4px solid var(--teal); }
+.sw-item.work { border-top-color: var(--amber); }
+.sw-item h3 { margin-top: 0; }
+.sw-item p { margin: 0; }
+.probe { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+.probe p { margin: 4px 0; }
+.probe-topic { font-weight: 600; }
+.triage { font-weight: 500; font-size: .82rem; color: var(--amber); margin-left: 8px; }
+.practice { padding-left: 1.2em; }
+.practice li { margin-bottom: 8px; }
+footer { margin-top: 56px; color: var(--muted); font-size: .88rem; }
+@media (max-width: 620px) {
+  .sw { grid-template-columns: 1fr; }
+  .strip { grid-template-columns: repeat(3, 1fr); }
+  .avg { grid-template-columns: 110px 1fr 40px; }
+  dl.meta { grid-template-columns: 1fr; gap: 0; } dl.meta dd { margin-bottom: 8px; }
+}
+@media print { body { background: #fff; } .ex, .panel { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mock interview: Software Developer (AI-First, Product-Focused) at Idea Notion</h1>
+    <p class="sub">Session idea-notion-software-developer-ai-first--20261211-215536</p>
+  </header>
+
+  <h2>Session summary</h2>
+  <div class="panel">
+    <dl class="meta">
+      <dt>Target</dt><dd>Software Developer (AI-First, Product-Focused) at Idea Notion</dd>
+      <dt>Date</dt><dd>2026-12-11, 9:55:36 p.m.</dd>
+      <dt>Stages</dt><dd>Resume deep-dive</dd>
+      <dt>Questions scored</dt><dd>3 of 3</dd>
+      <dt>Session ended</dt><dd>candidate ended the session early</dd>
+      <dt>Evidence quotes</dt><dd>3 verified, 0 flagged</dd>
+      <dt>Models</dt><dd>Interviewer openai/gpt-4.1-mini; grader openai/gpt-4.1</dd>
+      <dt>Session cost</dt><dd>$0.0254 USD, including grading ($0.0161), 9 calls</dd>
+    </dl>
+    <div class="avg">
+      <span class="avg-label">Specificity</span>
+      <span class="avg-track"><span class="avg-fill mid" style="width:60%"></span></span>
+      <span class="avg-val">3.0</span>
+    </div><div class="avg">
+      <span class="avg-label">Structure</span>
+      <span class="avg-track"><span class="avg-fill mid" style="width:60%"></span></span>
+      <span class="avg-val">3.0</span>
+    </div><div class="avg">
+      <span class="avg-label">Technical accuracy</span>
+      <span class="avg-track"><span class="avg-fill hi" style="width:80%"></span></span>
+      <span class="avg-val">4.0</span>
+    </div><div class="avg">
+      <span class="avg-label">Relevance</span>
+      <span class="avg-track"><span class="avg-fill hi" style="width:86.6%"></span></span>
+      <span class="avg-val">4.3</span>
+    </div><div class="avg">
+      <span class="avg-label">Evidence</span>
+      <span class="avg-track"><span class="avg-fill mid" style="width:53.400000000000006%"></span></span>
+      <span class="avg-val">2.7</span>
+    </div>
+    <p class="hint">Average score out of 5 per dimension. Not-applicable technical scores are left out of the average.</p>
+    
+  </div>
+
+  <h2>Question review</h2>
+  <section class="stage"><h3>Resume deep-dive</h3>
+      <article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q1</span>Can you describe your role and specific contributions in the Central Client Database Implementation &amp; Data Management Project at Fred Victor? What challenges did you face and how did you address them?</p>
+    <p class="a">I focused mostly on the moving of data. Data usually contains very sensitive information that should be kept private and there are lots of laws in Canada that surround data safety. The hardest part was making sure that the data was treated well and never leaked</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q1.f1</span>You mentioned ensuring data privacy and compliance with laws. Can you explain the specific steps or methods you used to protect the sensitive client data during the database implementation?</p>
+    <p class="a">When moving data from the many databases Fred Victor uses into the Central Client Database, Fred Victor made sure to consult with lawyers about the legality of having all of our client and employee data in one place.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q1.f2</span>Besides legal consultation, what technical measures or tools did you personally use or implement to ensure data security and privacy during the database migration?</p>
+    <p class="a">We avoided a &#39;middleman&#39; as we moved raw CSVs. We didn&#39;t use any unencrypted channels or emails. Our access controls were strict and we have validationa nd secure cleanups</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Specificity</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Structure</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Technical accuracy</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">5</span><span class="cell-lab">Relevance</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>We avoided a &#39;middleman&#39; as we moved raw CSVs. We didn&#39;t use any unencrypted channels or emails. Our access controls were strict and we have validationa nd secure cleanups</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You addressed the importance of data privacy and mentioned some technical steps like avoiding unencrypted channels and enforcing strict access controls. However, your answers were somewhat general and lacked concrete examples or outcomes.</p>
+    <p class="next"><strong>Next time:</strong> Describe a specific technical process or tool you used (e.g., encryption method, access control mechanism), and mention any measurable results or incidents avoided due to your approach.</p>
+  </article><article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q2</span>In your RAG-Based Node.js Documentation Assistant project, how did you decide on the architecture and technologies like TypeScript, Node.js, and ChromaDB? What was your role in the development process?</p>
+    <p class="a">RAG mostly makes async network calls so Node.js is a good fit. Typescript is better than JS because passing chucks, metadatam and API payloads gets error-prone quickly and stict typing caught shape mismatches at compile time.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q2.f1</span>You mentioned strict typing in TypeScript helped catch errors. Can you give an example of a specific issue you caught during development and how it impacted the project?</p>
+    <p class="a">ChromaDB&#39;s collection.query() returns nested arraysto support batch queries. TypeScript flagged Object is possibly &#39;null&#39; when mapping chunks into the LLM prompt.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q2.f2</span>How did you resolve the &#39;possibly null&#39; issue flagged by TypeScript in your code? What changes did you make to ensure safe handling of the nested arrays?</p>
+    <p class="a">Unwrapped the batch array safely. Paired documents with metadata before filtering. Validated the metadata shape</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Specificity</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">4</span><span class="cell-lab">Structure</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">5</span><span class="cell-lab">Technical accuracy</span></div><div class="cell hi" role="listitem">
+      <span class="cell-val">5</span><span class="cell-lab">Relevance</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>RAG mostly makes async network calls so Node.js is a good fit. Typescript is better than JS because passing chucks, metadatam and API payloads gets error-prone quickly and stict typing caught shape mismatches at compile time.</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You explained your technology choices clearly and gave a relevant example of a TypeScript error caught during development. The technical explanation was accurate, but you could have provided more detail about your role and the project&#39;s impact.</p>
+    <p class="next"><strong>Next time:</strong> Expand on your personal contributions and describe the outcome or improvement resulting from catching and fixing the TypeScript error.</p>
+  </article><article class="ex">
+    <div class="turn">
+    <p class="q"><span class="who">q3</span>Regarding your Online Retailer Web Application project, can you describe a specific feature you implemented using JavaScript and how you tested and debugged it?</p>
+    <p class="a">The application had a fully working cart and checkout system, excluding the actual payment API.</p>
+  </div><div class="turn follow">
+    <p class="q"><span class="who">Follow-up q3.f1</span>Can you explain how you implemented the cart and checkout system using JavaScript? What were the key challenges and how did you ensure the system worked correctly?</p>
+    <p class="a missing">No answer recorded.</p>
+  </div>
+    <div class="strip" role="list" aria-label="Scores out of 5"><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Specificity</span></div><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Structure</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Technical accuracy</span></div><div class="cell mid" role="listitem">
+      <span class="cell-val">3</span><span class="cell-lab">Relevance</span></div><div class="cell lo" role="listitem">
+      <span class="cell-val">2</span><span class="cell-lab">Evidence</span></div></div>
+    <figure class="evidence">
+      <blockquote>The application had a fully working cart and checkout system, excluding the actual payment API.</blockquote>
+      <figcaption><span class="badge ok">Quote verified in your answer</span></figcaption>
+    </figure>
+    <p class="fb">You briefly mentioned implementing a cart and checkout system but did not provide details on how you built, tested, or debugged it. The answer lacks specifics and outcomes.</p>
+    <p class="next"><strong>Next time:</strong> Describe the JavaScript logic you used for the cart, a challenge you faced, and how you tested or debugged the feature. Include any tools or methods used.</p>
+  </article></section>
+
+  <h2>What to practice</h2>
+  <div class="sw">
+      <div class="sw-item good"><h3>Top strength</h3><p>You demonstrated a solid understanding of technical choices and error handling, especially in your RAG-Based Node.js Documentation Assistant project.</p></div>
+      <div class="sw-item work"><h3>Top weakness</h3><p>Your answers often lacked specific examples, measurable outcomes, and detailed descriptions of your personal contributions.</p></div>
+    </div>
+    <h3>Related probe-map entries</h3><div class="probe"><p class="probe-topic">organizational skills
+          <span class="triage">Talking point</span></p>
+          <p>Identify a concrete example from your Fred Victor experience where your organizational skills made a difference, such as managing data audits or coordinating with teams, and be ready to describe your process and results.</p></div><div class="probe"><p class="probe-topic">attention to detail
+          <span class="triage">Talking point</span></p>
+          <p>Prepare to describe a specific instance from Fred Victor where your attention to detail caught an error or improved data quality, and explain the steps you took and the impact if you can verify real numbers.</p></div><div class="probe"><p class="probe-topic">Testing, debugging, and quality assurance
+          <span class="triage">Talking point</span></p>
+          <p>Review your testing process for the Online Retailer Web Application, identify a specific bug you found and fixed, and be ready to explain your approach and the tools you used.</p></div><div class="probe"><p class="probe-topic">RAG-Based Node.js Documentation Assistant: no measurable outcomes
+          <span class="triage">Talking point</span></p>
+          <p>If you have any usage data or feedback, prepare to share it. Otherwise, consider running a small evaluation (such as accuracy or user satisfaction) and be ready to discuss your findings.</p></div><div class="probe"><p class="probe-topic">Fred Victor database: no measurable outcomes
+          <span class="triage">Talking point</span></p>
+          <p>If you can verify any improvements or results (such as error reduction or improved data quality), prepare to discuss them. Otherwise, focus on describing your process and the value of your contributions.</p></div>
+    <h3>Practice items</h3>
+    <ul class="practice"><li>Re-answer q1 by describing a specific technical security measure you implemented and its effect on data safety.</li><li>Re-answer q2 by detailing your personal role and the impact of catching the TypeScript error on the project outcome.</li><li>Re-answer q3 using STAR, naming the JavaScript logic for the cart, a challenge, and your testing/debugging process.</li></ul>
+
+  <footer>Generated 2026-12-11, 10:06:36 p.m. by the Interview Coach. Scores come from a separate grading call; quotes are checked against your recorded answers by code.</footer>
+</main>
+</body>
+</html>

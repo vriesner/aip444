@@ -1,0 +1,147 @@
+{
+  "sessionId": "idea-notion-software-developer-ai-first--20261211-215536",
+  "targetSlug": "idea-notion-software-developer-ai-first-product-fo-eb9e0b",
+  "targetTitle": "Software Developer (AI-First, Product-Focused)",
+  "company": "Idea Notion",
+  "startedAt": "2026-12-12T02:55:36.552Z",
+  "gradedAt": "2026-12-12T03:06:36.203Z",
+  "interviewModel": "openai/gpt-4.1-mini",
+  "graderModel": "openai/gpt-4.1",
+  "stagesVisited": [
+    "resume_deep_dive"
+  ],
+  "endReason": "candidate ended the session early",
+  "exchanges": [
+    {
+      "questionId": "q1",
+      "stage": "resume_deep_dive",
+      "main": {
+        "questionId": "q1",
+        "question": "Can you describe your role and specific contributions in the Central Client Database Implementation & Data Management Project at Fred Victor? What challenges did you face and how did you address them?",
+        "answer": "I focused mostly on the moving of data. Data usually contains very sensitive information that should be kept private and there are lots of laws in Canada that surround data safety. The hardest part was making sure that the data was treated well and never leaked"
+      },
+      "followups": [
+        {
+          "questionId": "q1.f1",
+          "question": "You mentioned ensuring data privacy and compliance with laws. Can you explain the specific steps or methods you used to protect the sensitive client data during the database implementation?",
+          "answer": "When moving data from the many databases Fred Victor uses into the Central Client Database, Fred Victor made sure to consult with lawyers about the legality of having all of our client and employee data in one place."
+        },
+        {
+          "questionId": "q1.f2",
+          "question": "Besides legal consultation, what technical measures or tools did you personally use or implement to ensure data security and privacy during the database migration?",
+          "answer": "We avoided a 'middleman' as we moved raw CSVs. We didn't use any unencrypted channels or emails. Our access controls were strict and we have validationa nd secure cleanups"
+        }
+      ],
+      "scores": {
+        "specificity": 3,
+        "structure": 3,
+        "technicalAccuracy": 4,
+        "relevance": 5,
+        "evidence": 3
+      },
+      "evidenceQuote": "We avoided a 'middleman' as we moved raw CSVs. We didn't use any unencrypted channels or emails. Our access controls were strict and we have validationa nd secure cleanups",
+      "quoteStatus": "verified",
+      "feedback": "You addressed the importance of data privacy and mentioned some technical steps like avoiding unencrypted channels and enforcing strict access controls. However, your answers were somewhat general and lacked concrete examples or outcomes.",
+      "improvement": "Describe a specific technical process or tool you used (e.g., encryption method, access control mechanism), and mention any measurable results or incidents avoided due to your approach.",
+      "graded": true,
+      "gradeNote": null
+    },
+    {
+      "questionId": "q2",
+      "stage": "resume_deep_dive",
+      "main": {
+        "questionId": "q2",
+        "question": "In your RAG-Based Node.js Documentation Assistant project, how did you decide on the architecture and technologies like TypeScript, Node.js, and ChromaDB? What was your role in the development process?",
+        "answer": "RAG mostly makes async network calls so Node.js is a good fit. Typescript is better than JS because passing chucks, metadatam and API payloads gets error-prone quickly and stict typing caught shape mismatches at compile time."
+      },
+      "followups": [
+        {
+          "questionId": "q2.f1",
+          "question": "You mentioned strict typing in TypeScript helped catch errors. Can you give an example of a specific issue you caught during development and how it impacted the project?",
+          "answer": "ChromaDB's collection.query() returns nested arraysto support batch queries. TypeScript flagged Object is possibly 'null' when mapping chunks into the LLM prompt."
+        },
+        {
+          "questionId": "q2.f2",
+          "question": "How did you resolve the 'possibly null' issue flagged by TypeScript in your code? What changes did you make to ensure safe handling of the nested arrays?",
+          "answer": "Unwrapped the batch array safely. Paired documents with metadata before filtering. Validated the metadata shape"
+        }
+      ],
+      "scores": {
+        "specificity": 4,
+        "structure": 4,
+        "technicalAccuracy": 5,
+        "relevance": 5,
+        "evidence": 3
+      },
+      "evidenceQuote": "RAG mostly makes async network calls so Node.js is a good fit. Typescript is better than JS because passing chucks, metadatam and API payloads gets error-prone quickly and stict typing caught shape mismatches at compile time.",
+      "quoteStatus": "verified",
+      "feedback": "You explained your technology choices clearly and gave a relevant example of a TypeScript error caught during development. The technical explanation was accurate, but you could have provided more detail about your role and the project's impact.",
+      "improvement": "Expand on your personal contributions and describe the outcome or improvement resulting from catching and fixing the TypeScript error.",
+      "graded": true,
+      "gradeNote": null
+    },
+    {
+      "questionId": "q3",
+      "stage": "resume_deep_dive",
+      "main": {
+        "questionId": "q3",
+        "question": "Regarding your Online Retailer Web Application project, can you describe a specific feature you implemented using JavaScript and how you tested and debugged it?",
+        "answer": "The application had a fully working cart and checkout system, excluding the actual payment API."
+      },
+      "followups": [
+        {
+          "questionId": "q3.f1",
+          "question": "Can you explain how you implemented the cart and checkout system using JavaScript? What were the key challenges and how did you ensure the system worked correctly?",
+          "answer": null
+        }
+      ],
+      "scores": {
+        "specificity": 2,
+        "structure": 2,
+        "technicalAccuracy": 3,
+        "relevance": 3,
+        "evidence": 2
+      },
+      "evidenceQuote": "The application had a fully working cart and checkout system, excluding the actual payment API.",
+      "quoteStatus": "verified",
+      "feedback": "You briefly mentioned implementing a cart and checkout system but did not provide details on how you built, tested, or debugged it. The answer lacks specifics and outcomes.",
+      "improvement": "Describe the JavaScript logic you used for the cart, a challenge you faced, and how you tested or debugged the feature. Include any tools or methods used.",
+      "graded": true,
+      "gradeNote": null
+    }
+  ],
+  "averages": {
+    "specificity": 3,
+    "structure": 3,
+    "technicalAccuracy": 4,
+    "relevance": 4.33,
+    "evidence": 2.67
+  },
+  "quoteSummary": {
+    "verified": 3,
+    "invalid": 0
+  },
+  "topStrength": "You demonstrated a solid understanding of technical choices and error handling, especially in your RAG-Based Node.js Documentation Assistant project.",
+  "topWeakness": "Your answers often lacked specific examples, measurable outcomes, and detailed descriptions of your personal contributions.",
+  "weaknessProbeTopics": [
+    "organizational skills",
+    "attention to detail",
+    "Testing, debugging, and quality assurance",
+    "RAG-Based Node.js Documentation Assistant: no measurable outcomes",
+    "Fred Victor database: no measurable outcomes"
+  ],
+  "practiceItems": [
+    "Re-answer q1 by describing a specific technical security measure you implemented and its effect on data safety.",
+    "Re-answer q2 by detailing your personal role and the impact of catching the TypeScript error on the project outcome.",
+    "Re-answer q3 using STAR, naming the JavaScript logic for the cart, a challenge, and your testing/debugging process."
+  ],
+  "manipulationAttemptDetected": false,
+  "cost": {
+    "calls": 9,
+    "promptTokens": 66603,
+    "completionTokens": 1023,
+    "costUsd": 0.025377199999999996,
+    "estimated": false,
+    "gradingCostUsd": 0.016054
+  }
+}

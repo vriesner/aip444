@@ -11,19 +11,19 @@ import type { DataURI } from './types.js';
 const PREFIX = 'data:';
 const MARKER = ';base64,';
 
-/**
- * Canonical standard Base64: alphabet, length multiple of 4, and
- * padding (0-2 "=") only at the very end.
- */
-const BASE64_STRUCTURE =
-  /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
+/** Standard Base64 alphabet with up to two trailing padding characters. */
+const BASE64_STRUCTURE = /^[A-Za-z0-9+/]*={0,2}$/;
+const MAX_BASE64_LENGTH = Math.ceil(MAX_MEDIA_BYTES / 3) * 4;
 
 /** Validate canonical Base64 and return the decoded bytes. */
 function decodeStrictBase64(payload: string): Buffer {
   if (payload.length === 0) {
     throw new DataURIError('Data URI payload is empty.');
   }
-  if (!BASE64_STRUCTURE.test(payload)) {
+  if (payload.length > MAX_BASE64_LENGTH) {
+    throw new DataURIError(`Decoded content exceeds the maximum of ${MAX_MEDIA_BYTES} bytes.`);
+  }
+  if (payload.length % 4 !== 0 || !BASE64_STRUCTURE.test(payload)) {
     throw new DataURIError(
       'Payload is not canonical standard Base64 (check alphabet, whitespace, and padding).',
     );

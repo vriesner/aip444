@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname } from 'node:path';
 import {
   DataURIError,
@@ -28,7 +28,8 @@ function mimeFromExtension(filePath: string): MediaType {
 /**
  * Read a media file and return a DataURI.
  *
- * Infer MIME type from the final extension, case-insensitively.
+ * Infer MIME type from the final extension, case-insensitively. Contents are
+ * not identified or validated, and SVG content is not sanitized.
  * Throw DataURIError for unsupported extensions, empty files,
  * or content larger than MAX_MEDIA_BYTES.
  * Preserve ordinary filesystem errors.
@@ -36,6 +37,12 @@ function mimeFromExtension(filePath: string): MediaType {
 export async function encodeFile(filePath: string): Promise<DataURI> {
   const mimeType = mimeFromExtension(filePath);
   // Not caught: ENOENT/EACCES etc. propagate unchanged.
+  const { size } = await stat(filePath);
+  if (size > MAX_MEDIA_BYTES) {
+    throw new DataURIError(
+      `Content is ${size} bytes; the maximum is ${MAX_MEDIA_BYTES} bytes.`,
+    );
+  }
   const bytes = await readFile(filePath);
   return encodeBuffer(bytes, mimeType);
 }

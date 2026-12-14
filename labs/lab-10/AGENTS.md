@@ -34,3 +34,5 @@ TypeScript library plus CLI for encoding media files/bytes into Data URIs and de
 - Add JSDoc to every public function.
 - Report only the checks actually run, with their real results.
 - Never commit, merge, or push; touch nothing outside this lab directory.
+- Relative imports use `.js` extensions; use `import type` for type-only imports.
+- The CLI must never print headers or extra output; stdout/stderr are contract-bound.

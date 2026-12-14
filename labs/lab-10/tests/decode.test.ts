@@ -5,6 +5,8 @@ import {
   writeFileSync,
   readFileSync,
   existsSync,
+  lstatSync,
+  symlinkSync,
 } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -18,10 +20,22 @@ import {
   DataURIError,
   DataURISchema,
   MAX_MEDIA_BYTES,
-  getCategory,
   type DataURI,
   type MediaType,
 } from '../src/index.js';
+
+const EXPECTED_CATEGORIES: Record<MediaType, 'image' | 'audio' | 'video'> = {
+  'image/png': 'image',
+  'image/jpeg': 'image',
+  'image/gif': 'image',
+  'image/webp': 'image',
+  'image/svg+xml': 'image',
+  'audio/mpeg': 'audio',
+  'audio/wav': 'audio',
+  'audio/ogg': 'audio',
+  'video/mp4': 'video',
+  'video/webm': 'video',
+};
 
 const PNG_FIXTURE_B64 =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYPj/HwADAgH/5ncLrgAAAABJRU5ErkJggg==';
@@ -37,7 +51,7 @@ function expectDataURI(
   expect(actual.base64).toBe(expected.base64);
   expect(actual.byteLength).toBe(expected.byteLength);
   expect(actual.raw).toBe(expected.raw);
-  expect(actual.category).toBe(getCategory(expected.mediaType));
+  expect(actual.category).toBe(EXPECTED_CATEGORIES[expected.mediaType]);
   expect(() => DataURISchema.parse(actual)).not.toThrow();
 }
 
@@ -63,6 +77,18 @@ describe('parseDataURI', () => {
       byteLength: 3,
       raw: 'data:image/png;base64,YWJj',
     });
+  });
+
+  it('accepts audio/mpeg and video/mp4 URIs', () => {
+    for (const mediaType of ['audio/mpeg', 'video/mp4'] as const) {
+      const raw = `data:${mediaType};base64,YQ==`;
+      expectDataURI(parseDataURI(raw), {
+        mediaType,
+        base64: 'YQ==',
+        byteLength: 1,
+        raw,
+      });
+    }
   });
 
   it('accepts a 1-byte payload', () => {
@@ -121,6 +147,10 @@ describe('parseDataURI', () => {
 
   it('rejects a missing ;base64 marker', () => {
     expect(() => parseDataURI('data:image/png,YQ==')).toThrow(DataURIError);
+  });
+
+  it('rejects an uppercase ;BASE64 marker', () => {
+    expect(() => parseDataURI('data:image/png;BASE64,YQ==')).toThrow(DataURIError);
   });
 
   it('rejects extra parameters', () => {
@@ -184,21 +214,43 @@ describe('parseDataURI', () => {
   });
 
   it('accepts a payload exactly at the size limit', () => {
-    const big = Buffer.alloc(MAX_MEDIA_BYTES);
+    expect(MAX_MEDIA_BYTES).toBe(1_048_576);
+    const big = Buffer.alloc(1_048_576);
     const raw = `data:image/png;base64,${big.toString('base64')}`;
     const result = parseDataURI(raw);
-    expect(result.byteLength).toBe(MAX_MEDIA_BYTES);
+    expect(result.byteLength).toBe(1_048_576);
     expect(() => DataURISchema.parse(result)).not.toThrow();
   });
 
   it('rejects a payload over the size limit', () => {
-    const tooBig = Buffer.alloc(MAX_MEDIA_BYTES + 1);
+    const tooBig = Buffer.alloc(1_048_576 + 1);
     const raw = `data:image/png;base64,${tooBig.toString('base64')}`;
     expect(() => parseDataURI(raw)).toThrow(DataURIError);
+  });
+
+  it('throws DataURIError, not RangeError, for a 10,000,000-character payload', () => {
+    const uri = `data:image/png;base64,${'A'.repeat(10_000_000)}`;
+    let error: unknown;
+    try {
+      parseDataURI(uri);
+    } catch (caught) {
+      error = caught;
+    }
+    expect(error).toBeInstanceOf(DataURIError);
+    expect(error).not.toBeInstanceOf(RangeError);
   });
 });
 
 describe('decodeToBuffer', () => {
+  it('rejects an invalid URI with DataURIError', () => {
+    expect(() => decodeToBuffer('data:image/png;base64,YQ')).toThrow(DataURIError);
+  });
+
+  it('rejects an oversized URI with DataURIError', () => {
+    const payload = Buffer.alloc(1_048_576 + 1).toString('base64');
+    expect(() => decodeToBuffer(`data:image/png;base64,${payload}`)).toThrow(DataURIError);
+  });
+
   it('decodes known URIs to the original bytes', () => {
     expect(decodeToBuffer('data:image/png;base64,AAECAw==')).toEqual(
       Buffer.from([0, 1, 2, 3]),
@@ -267,21 +319,21 @@ describe('decodeToFile', () => {
   });
 
   it('writes exactly MAX_MEDIA_BYTES when decoding a URI at the size limit', async () => {
-    const original = Buffer.alloc(MAX_MEDIA_BYTES);
+    const original = Buffer.alloc(1_048_576);
     original[0] = 0xff;
-    original[MAX_MEDIA_BYTES - 1] = 0x80;
+    original[1_048_576 - 1] = 0x80;
     const uri = `data:image/png;base64,${original.toString('base64')}`;
     const outputPath = join(tmpDir, 'at-limit.png');
 
     await decodeToFile(uri, outputPath);
 
     const written = readFileSync(outputPath);
-    expect(written.byteLength).toBe(MAX_MEDIA_BYTES);
+    expect(written.byteLength).toBe(1_048_576);
     expect(written).toEqual(original);
   });
 
   it('rejects MAX_MEDIA_BYTES + 1 without creating the destination', async () => {
-    const tooBig = Buffer.alloc(MAX_MEDIA_BYTES + 1);
+    const tooBig = Buffer.alloc(1_048_576 + 1);
     const uri = `data:image/png;base64,${tooBig.toString('base64')}`;
     const outputPath = join(tmpDir, 'over-limit.png');
 
@@ -299,6 +351,19 @@ describe('decodeToFile', () => {
     expect(err).not.toBeInstanceOf(DataURIError);
     expect(err.code).toBe('EEXIST');
     expect(readFileSync(outputPath)).toEqual(sentinel);
+  });
+
+  it.skipIf(process.platform === 'win32')('rejects a dangling destination symlink without creating its target', async () => {
+    const targetPath = join(tmpDir, 'missing-target.png');
+    const outputPath = join(tmpDir, 'dangling-link.png');
+    symlinkSync(targetPath, outputPath);
+
+    const err = await decodeToFile(sampleURI, outputPath).catch((e) => e);
+    expect(err).toBeInstanceOf(Error);
+    expect(err).not.toBeInstanceOf(DataURIError);
+    expect(err.code).toBe('EEXIST');
+    expect(existsSync(targetPath)).toBe(false);
+    expect(lstatSync(outputPath).isSymbolicLink()).toBe(true);
   });
 
   it('does not create a destination when the URI is invalid', async () => {

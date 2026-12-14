@@ -9,7 +9,6 @@ import {
   DataURIError,
   DataURISchema,
   MAX_MEDIA_BYTES,
-  getCategory,
   type DataURI,
   type MediaType,
 } from '../src/index.js';
@@ -30,6 +29,19 @@ const EXTENSION_CASES: Array<{ ext: string; mediaType: MediaType }> = [
 
 const SUPPORTED_MIME_TYPES: MediaType[] = EXTENSION_CASES.map((c) => c.mediaType);
 
+const EXPECTED_CATEGORIES: Record<MediaType, 'image' | 'audio' | 'video'> = {
+  'image/png': 'image',
+  'image/jpeg': 'image',
+  'image/gif': 'image',
+  'image/webp': 'image',
+  'image/svg+xml': 'image',
+  'audio/mpeg': 'audio',
+  'audio/wav': 'audio',
+  'audio/ogg': 'audio',
+  'video/mp4': 'video',
+  'video/webm': 'video',
+};
+
 const PNG_FIXTURE_B64 =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYPj/HwADAgH/5ncLrgAAAABJRU5ErkJggg==';
 
@@ -44,11 +56,15 @@ function expectDataURI(
   expect(actual.base64).toBe(expected.base64);
   expect(actual.byteLength).toBe(expected.byteLength);
   expect(actual.raw).toBe(expected.raw);
-  expect(actual.category).toBe(getCategory(expected.mediaType));
+  expect(actual.category).toBe(EXPECTED_CATEGORIES[expected.mediaType]);
   expect(() => DataURISchema.parse(actual)).not.toThrow();
 }
 
 describe('encodeBuffer', () => {
+  it('exports the contract size limit of 1 MiB', () => {
+    expect(MAX_MEDIA_BYTES).toBe(1_048_576);
+  });
+
   it('accepts all supported MIME types', () => {
     const bytes = Buffer.from([0, 1, 2, 3]);
     for (const mediaType of SUPPORTED_MIME_TYPES) {
@@ -140,14 +156,14 @@ describe('encodeBuffer', () => {
   });
 
   it('accepts content exactly at the size limit', () => {
-    const result = encodeBuffer(Buffer.alloc(MAX_MEDIA_BYTES), 'image/png');
-    expect(result.byteLength).toBe(MAX_MEDIA_BYTES);
+    const result = encodeBuffer(Buffer.alloc(1_048_576), 'image/png');
+    expect(result.byteLength).toBe(1_048_576);
     expect(() => DataURISchema.parse(result)).not.toThrow();
   });
 
   it('rejects content over the size limit', () => {
     expect(() =>
-      encodeBuffer(Buffer.alloc(MAX_MEDIA_BYTES + 1), 'image/png'),
+      encodeBuffer(Buffer.alloc(1_048_576 + 1), 'image/png'),
     ).toThrow(DataURIError);
   });
 });
@@ -303,16 +319,16 @@ describe('encodeFile', () => {
 
   it('accepts a file exactly at the size limit', async () => {
     const filePath = join(tmpDir, 'big.png');
-    writeFileSync(filePath, Buffer.alloc(MAX_MEDIA_BYTES));
+    writeFileSync(filePath, Buffer.alloc(1_048_576));
 
     const result = await encodeFile(filePath);
-    expect(result.byteLength).toBe(MAX_MEDIA_BYTES);
+    expect(result.byteLength).toBe(1_048_576);
     expect(() => DataURISchema.parse(result)).not.toThrow();
   });
 
   it('rejects a file over the size limit', async () => {
     const filePath = join(tmpDir, 'too-big.png');
-    writeFileSync(filePath, Buffer.alloc(MAX_MEDIA_BYTES + 1));
+    writeFileSync(filePath, Buffer.alloc(1_048_576 + 1));
 
     await expect(encodeFile(filePath)).rejects.toThrow(DataURIError);
   });

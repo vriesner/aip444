@@ -201,6 +201,20 @@ describe('encodeFile', () => {
     }
   });
 
+  it('maps the uppercase final extension of a multi-dot filename', async () => {
+    const filePath = join(tmpDir, 'archive.v2.final.PNG');
+    writeFileSync(filePath, Buffer.from([0, 1, 2, 3]));
+
+    const result = await encodeFile(filePath);
+
+    expectDataURI(result, {
+      mediaType: 'image/png',
+      base64: 'AAECAw==',
+      byteLength: 4,
+      raw: 'data:image/png;base64,AAECAw==',
+    });
+  });
+
   it('rejects an unsupported extension', async () => {
     await expect(encodeFile(resolve('tests/fixtures/bytes.bin'))).rejects.toThrow(
       DataURIError,

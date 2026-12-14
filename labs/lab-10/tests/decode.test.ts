@@ -167,6 +167,14 @@ describe('parseDataURI', () => {
     expect(() => parseDataURI('data:image/png;base64,YR==')).toThrow(DataURIError);
   });
 
+  it('rejects noncanonical padding bits in a two-byte payload', () => {
+    expect(() => parseDataURI('data:image/png;base64,YWJ=')).toThrow(DataURIError);
+  });
+
+  it('rejects Base64 payloads whose length is one modulo four', () => {
+    expect(() => parseDataURI('data:image/png;base64,YQQQQ')).toThrow(DataURIError);
+  });
+
   it('rejects invalid alphabet characters', () => {
     expect(() => parseDataURI('data:image/png;base64,YQ!!')).toThrow(DataURIError);
   });
@@ -238,6 +246,49 @@ describe('decodeToFile', () => {
     expect(readFileSync(outputPath)).toEqual(sampleBytes);
   });
 
+  it('preserves every byte from a nonzero-offset subarray through file decoding', async () => {
+    const backing = new Uint8Array(258);
+    backing[0] = 0xaa;
+    backing[257] = 0xbb;
+    for (let value = 0; value < 256; value += 1) {
+      backing[value + 1] = value;
+    }
+    const view = backing.subarray(1, 257);
+    const encoded = encodeBuffer(view, 'image/png');
+    const expectedBase64 =
+      'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==';
+    const original = Buffer.from(Array.from({ length: 256 }, (_, value) => value));
+    const outputPath = join(tmpDir, 'all-byte-values.png');
+
+    expect(encoded.base64).toBe(expectedBase64);
+    expect(encoded.raw).toBe(`data:image/png;base64,${expectedBase64}`);
+    await decodeToFile(encoded.raw, outputPath);
+    expect(readFileSync(outputPath)).toEqual(original);
+  });
+
+  it('writes exactly MAX_MEDIA_BYTES when decoding a URI at the size limit', async () => {
+    const original = Buffer.alloc(MAX_MEDIA_BYTES);
+    original[0] = 0xff;
+    original[MAX_MEDIA_BYTES - 1] = 0x80;
+    const uri = `data:image/png;base64,${original.toString('base64')}`;
+    const outputPath = join(tmpDir, 'at-limit.png');
+
+    await decodeToFile(uri, outputPath);
+
+    const written = readFileSync(outputPath);
+    expect(written.byteLength).toBe(MAX_MEDIA_BYTES);
+    expect(written).toEqual(original);
+  });
+
+  it('rejects MAX_MEDIA_BYTES + 1 without creating the destination', async () => {
+    const tooBig = Buffer.alloc(MAX_MEDIA_BYTES + 1);
+    const uri = `data:image/png;base64,${tooBig.toString('base64')}`;
+    const outputPath = join(tmpDir, 'over-limit.png');
+
+    await expect(decodeToFile(uri, outputPath)).rejects.toBeInstanceOf(DataURIError);
+    expect(existsSync(outputPath)).toBe(false);
+  });
+
   it('does not overwrite an existing file and leaves it unchanged', async () => {
     const outputPath = join(tmpDir, 'existing.png');
     const sentinel = Buffer.from('original-content');
@@ -256,6 +307,17 @@ describe('decodeToFile', () => {
 
     expect(err).toBeInstanceOf(DataURIError);
     expect(existsSync(outputPath)).toBe(false);
+  });
+
+  it('leaves an existing destination unchanged when the URI is invalid', async () => {
+    const outputPath = join(tmpDir, 'existing-invalid-uri.png');
+    const original = Buffer.from('original destination bytes');
+    writeFileSync(outputPath, original);
+
+    await expect(
+      decodeToFile('data:image/png;base64,YQ', outputPath),
+    ).rejects.toBeInstanceOf(DataURIError);
+    expect(readFileSync(outputPath)).toEqual(original);
   });
 
   it('preserves ENOENT when the parent directory is missing and does not create it', async () => {

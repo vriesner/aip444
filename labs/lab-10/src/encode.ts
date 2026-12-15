@@ -1,106 +1,84 @@
-
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname } from 'node:path';
-
 import {
   DataURIError,
+  DataURISchema,
+  EXTENSION_TO_MIME,
   MAX_MEDIA_BYTES,
   MediaTypeSchema,
   getCategory,
-  type DataURI,
-  type MediaType,
 } from './types.js';
+import type { DataURI, MediaType } from './types.js';
 
-/**
- * Encode bytes into a DataURI object.
- */
-export function encodeBuffer(
-  data: Buffer | Uint8Array,
-  mimeType: string,
-): DataURI {
-  // Validate the MIME type.
-  const mediaTypeResult = MediaTypeSchema.safeParse(mimeType);
-
-  if (!mediaTypeResult.success) {
-    throw new DataURIError(`Unsupported MIME type: ${mimeType}`);
-  }
-
-  const mediaType: MediaType = mediaTypeResult.data;
-
-  // Create a Buffer containing only the supplied byte view.
-  const buffer = Buffer.from(
-    data.buffer,
-    data.byteOffset,
-    data.byteLength,
-  );
-
-  // Reject empty content.
-  if (buffer.length === 0) {
-    throw new DataURIError('Media content cannot be empty.');
-  }
-
-  // Enforce the maximum decoded media size.
-  if (buffer.length > MAX_MEDIA_BYTES) {
+/** Resolve a MIME type from the final file extension (case-insensitive). */
+function mimeFromExtension(filePath: string): MediaType {
+  const ext = extname(filePath).slice(1).toLowerCase();
+  // Map lookup is safe for names like "constructor" or "toString".
+  const mime = EXTENSION_TO_MIME.get(ext);
+  if (!mime) {
     throw new DataURIError(
-      `Media exceeds the maximum size of ${MAX_MEDIA_BYTES} bytes.`,
+      ext === ''
+        ? `File "${filePath}" has no extension; cannot determine a media type.`
+        : `Unsupported file extension ".${ext}" for "${filePath}".`,
     );
   }
-
-  // Encode the bytes using standard Base64.
-  const base64 = buffer.toString('base64');
-
-  // Construct the complete Data URI.
-  const raw = `data:${mediaType};base64,${base64}`;
-
-  return {
-    mediaType,
-    category: getCategory(mediaType),
-    base64,
-    raw,
-    byteLength: buffer.length,
-  };
+  return mime;
 }
 
 /**
  * Read a media file and return a DataURI.
  *
- * Infer MIME type from the final extension, case-insensitively.
+ * Infer MIME type from the final extension, case-insensitively. Contents are
+ * not identified or validated, and SVG content is not sanitized.
+ * Throw DataURIError for unsupported extensions, empty files,
+ * or content larger than MAX_MEDIA_BYTES.
  * Preserve ordinary filesystem errors.
  */
-export async function encodeFile(
-  filePath: string,
-): Promise<DataURI> {
-  // Extract the final file extension.
-  const extension = extname(filePath)
-    .slice(1)
-    .toLowerCase();
-
-  // Resolve the MIME type from the supported extensions.
-  const extensionToMime = new Map<string, MediaType>([
-    ['png', 'image/png'],
-    ['jpg', 'image/jpeg'],
-    ['jpeg', 'image/jpeg'],
-    ['gif', 'image/gif'],
-    ['webp', 'image/webp'],
-    ['svg', 'image/svg+xml'],
-    ['mp3', 'audio/mpeg'],
-    ['wav', 'audio/wav'],
-    ['ogg', 'audio/ogg'],
-    ['mp4', 'video/mp4'],
-    ['webm', 'video/webm'],
-  ]);
-
-  const mimeType = extensionToMime.get(extension);
-
-  if (!mimeType) {
+export async function encodeFile(filePath: string): Promise<DataURI> {
+  const mimeType = mimeFromExtension(filePath);
+  // Not caught: ENOENT/EACCES etc. propagate unchanged.
+  const { size } = await stat(filePath);
+  if (size > MAX_MEDIA_BYTES) {
     throw new DataURIError(
-      `Unsupported or missing file extension: ${extension || '(none)'}`,
+      `Content is ${size} bytes; the maximum is ${MAX_MEDIA_BYTES} bytes.`,
+    );
+  }
+  const bytes = await readFile(filePath);
+  return encodeBuffer(bytes, mimeType);
+}
+
+/**
+ * Encode raw bytes using a supported MIME type.
+ *
+ * Throw DataURIError for unsupported MIME types, empty data,
+ * or content larger than MAX_MEDIA_BYTES.
+ * Encode only the supplied view when data is a Uint8Array slice.
+ */
+export function encodeBuffer(data: Buffer | Uint8Array, mimeType: string): DataURI {
+  const parsedType = MediaTypeSchema.safeParse(mimeType);
+  if (!parsedType.success) {
+    throw new DataURIError(`Unsupported media type: "${mimeType}".`);
+  }
+  const mediaType = parsedType.data;
+
+  const byteLength = data.byteLength;
+  if (byteLength === 0) {
+    throw new DataURIError('Cannot encode empty content.');
+  }
+  if (byteLength > MAX_MEDIA_BYTES) {
+    throw new DataURIError(
+      `Content is ${byteLength} bytes; the maximum is ${MAX_MEDIA_BYTES} bytes.`,
     );
   }
 
-  // Read the file. Filesystem errors are intentionally preserved.
-  const fileData = await readFile(filePath);
+  // View over just this slice of the underlying ArrayBuffer (no copy).
+  const base64 = Buffer.from(data.buffer, data.byteOffset, byteLength).toString('base64');
 
-  // Delegate validation and encoding to encodeBuffer.
-  return encodeBuffer(fileData, mimeType);
+  return DataURISchema.parse({
+    mediaType,
+    category: getCategory(mediaType),
+    base64,
+    raw: `data:${mediaType};base64,${base64}`,
+    byteLength,
+  });
 }

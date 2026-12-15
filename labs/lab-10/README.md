@@ -150,7 +150,8 @@ Ordinary filesystem errors (`ENOENT`, `EEXIST`, `EACCES`, etc.) are preserved un
 
 ## Models used
 
-| Purpose | Model ID | Rationale |
-|---------|----------|-----------|
-| Coding agent (this session) | `moonshotai/kimi-k2.7-code` via OpenRouter | General-purpose code generation and reasoning at medium reasoning level. |
-
+| Purpose | Model ID |
+|---------|----------|
+| Initial implementation of `index`, types, `encode`, and `decode` | `deepseek/deepseek-v4.1-flash-1017` |
+| Gap review | `openai/gpt-6-luna` |
+| Final review | `openai/gpt-6.1-terra` |

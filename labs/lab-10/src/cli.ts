@@ -24,7 +24,8 @@ async function main(): Promise<void> {
       process.exit(1);
     }
     usage(true);
-    process.exit(0);
+    process.exitCode = 0;
+    return;
   }
 
   if (args.length !== 2 || (args[0] !== 'encode' && args[0] !== 'inspect')) {
@@ -38,9 +39,11 @@ async function main(): Promise<void> {
     if (command === 'encode') {
       const data = await encodeFile(operand);
       process.stdout.write(`${data.raw}\n`);
+      process.exitCode = 0;
+      return;
     } else {
       const buffer = await readFile(operand);
-      let text = new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+      let text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buffer);
 
       if (text.endsWith('\r\n')) {
         text = text.slice(0, -2);
@@ -63,6 +66,8 @@ async function main(): Promise<void> {
         sha256: createHash('sha256').update(bytes).digest('hex'),
       };
       process.stdout.write(`${JSON.stringify(result)}\n`);
+      process.exitCode = 0;
+      return;
     }
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);

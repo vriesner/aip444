@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync, copyFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, copyFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash, randomBytes } from 'node:crypto';
@@ -91,7 +91,7 @@ describe('CLI encode success', () => {
 
   it('encodes an SVG file', () => {
     const r = run(['encode', 'tests/fixtures/test.svg']);
-    const expected = `${dataURI('image/svg+xml', Buffer.from('tests/fixtures/test.svg'))}\n`;
+    const expected = `${dataURI('image/svg+xml', readFileSync('tests/fixtures/test.svg'))}\n`;
     expect(r.status).toBe(0);
     expect(r.stdout).toBe(expected);
     expect(r.stderr).toBe('');
@@ -102,7 +102,7 @@ describe('CLI encode success', () => {
     const spaced = join(tmpDir, 'my file.png');
     copyFileSync(src, spaced);
     const r = run(['encode', spaced]);
-    const bytes = Buffer.from('tests/fixtures/test.png');
+    const bytes = readFileSync(spaced);
     const expected = `${dataURI('image/png', bytes)}\n`;
     expect(r.status).toBe(0);
     expect(r.stdout).toBe(expected);

@@ -11,6 +11,7 @@ function run(args: string[]) {
   return spawnSync(process.execPath, ['--import', 'tsx', CLI, ...args], {
     encoding: 'utf8',
     shell: false,
+    maxBuffer: 16 * 1024 * 1024,
   });
 }
 
@@ -28,6 +29,13 @@ describe('CLI help / usage', () => {
     expect(r.status).toBe(0);
     expect(r.stdout).toMatch(/^usage/i);
     expect(r.stderr).toBe('');
+  });
+
+  it('--help with an extra operand prints usage to stderr and exits 1', () => {
+    const r = run(['--help', 'foo']);
+    expect(r.status).toBe(1);
+    expect(r.stdout).toBe('');
+    expect(r.stderr).toMatch(/^usage/i);
   });
 
   it('no arguments prints usage to stderr and exits 1', () => {
@@ -103,6 +111,17 @@ describe('CLI encode success', () => {
     copyFileSync(src, spaced);
     const r = run(['encode', spaced]);
     const bytes = readFileSync(spaced);
+    const expected = `${dataURI('image/png', bytes)}\n`;
+    expect(r.status).toBe(0);
+    expect(r.stdout).toBe(expected);
+    expect(r.stderr).toBe('');
+  });
+
+  it('encodes a 1 MiB file with complete stdout', () => {
+    const src = join(tmpDir, 'one-mib.png');
+    const bytes = randomBytes(1_048_576);
+    writeFileSync(src, bytes);
+    const r = run(['encode', src]);
     const expected = `${dataURI('image/png', bytes)}\n`;
     expect(r.status).toBe(0);
     expect(r.stdout).toBe(expected);
@@ -250,6 +269,38 @@ describe('CLI inspect success', () => {
     expect(r.stdout).toBe(expected);
     expect(r.stderr).toBe('');
   });
+
+  it('inspects a file at exactly 1 MiB decoded bytes', () => {
+    const bytes = randomBytes(1_048_576);
+    const uri = dataURI('image/png', bytes);
+    const file = join(tmpDir, 'one-mib.uri');
+    writeFileSync(file, uri);
+    const r = run(['inspect', file]);
+    const expected = JSON.stringify({
+      mediaType: 'image/png',
+      category: 'image',
+      byteLength: 1_048_576,
+      sha256: sha256Hex(bytes),
+    }) + '\n';
+    expect(r.status).toBe(0);
+    expect(r.stdout).toBe(expected);
+    expect(r.stderr).toBe('');
+  });
+
+  it('inspects the literal URI data:image/png;base64,AAECAw==', () => {
+    const file = join(tmpDir, 'known-answer.uri');
+    writeFileSync(file, 'data:image/png;base64,AAECAw==');
+    const r = run(['inspect', file]);
+    const expected = JSON.stringify({
+      mediaType: 'image/png',
+      category: 'image',
+      byteLength: 4,
+      sha256: '054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8',
+    }) + '\n';
+    expect(r.status).toBe(0);
+    expect(r.stdout).toBe(expected);
+    expect(r.stderr).toBe('');
+  });
 });
 
 describe('CLI inspect failure', () => {
@@ -377,6 +428,27 @@ describe('CLI inspect failure', () => {
     expect(r.status).toBe(1);
     expect(r.stdout).toBe('');
     expect(r.stderr).toMatch(/data:|invalid|whitespace/i);
+  });
+
+  it('fails for a UTF-8 BOM at the start of the file', () => {
+    const bytes = Buffer.from([0, 1, 2, 3]);
+    const uri = dataURI('image/png', bytes);
+    const file = join(tmpDir, 'bom.uri');
+    writeFileSync(file, Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from(uri)]));
+    const r = run(['inspect', file]);
+    expect(r.status).toBe(1);
+    expect(r.stdout).toBe('');
+    expect(r.stderr).toMatch(/data:|invalid|bom|utf-8/i);
+  });
+
+  it('fails when the URI is followed by \'\\n\\n\'', () => {
+    const bytes = Buffer.from([0, 1, 2, 3]);
+    const file = join(tmpDir, 'double-newline.uri');
+    writeFileSync(file, `${dataURI('image/png', bytes)}\n\n`);
+    const r = run(['inspect', file]);
+    expect(r.status).toBe(1);
+    expect(r.stdout).toBe('');
+    expect(r.stderr).toMatch(/data:|invalid|trailing|newline/i);
   });
 });
 
